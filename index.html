@@ -151,7 +151,9 @@ img { max-width:100%; display:block; }
 .cover-placeholder { position:absolute; left:16px; bottom:12px; font:900 9px Arial,sans-serif; letter-spacing:.17em; color:#fff6; }
 .cover-number { position:absolute; right:12px; top:12px; background:#211924ca; color:white; padding:6px 9px; border-radius:4px; font:900 10px Arial,sans-serif; z-index:2; }
 .music-cover-play { cursor:pointer; position:absolute; z-index:3; width:62px; height:62px; border:1px solid #fff7; border-radius:50%; background:#eb395acb; backdrop-filter:blur(8px); color:white; font-size:23px; padding-left:7px; box-shadow:0 7px 24px #0005; transition:background .2s, transform .2s; }
-.music-cover-play:hover { transform:scale(1.1); background:#f32e53; }
+.music-cover-play:hover,.music-cover-link:hover .music-cover-play { transform:scale(1.1); background:#f32e53; }
+.music-cover-link{position:absolute;inset:0;z-index:3;display:grid;place-items:center;cursor:pointer;}
+.music-cover-link:focus-visible{outline:3px solid #e84368;outline-offset:-3px;}
 .music-card-body { padding:19px 20px 23px; }
 .music-category { font:900 10px Arial,sans-serif; color:var(--red); letter-spacing:.15em; }
 .music-card-body h3 { font-size:18px; margin:10px 0; line-height:1.5; min-height:54px; }
@@ -352,6 +354,7 @@ img { max-width:100%; display:block; }
 .playlist-embed-copy span { color:#f2d8df; font-size:12px; }
 .playlist-embed-button { cursor:pointer; padding:13px 20px; border:0; border-radius:6px; background:#fff; color:#9b243f; font-weight:900; white-space:nowrap; }
 .playlist-embed-button:hover { background:#ffe5eb; }
+.playlist-embed-button { display:inline-flex;align-items:center;justify-content:center;text-decoration:none; }
 .playlist-embed-frame { aspect-ratio:16/9; width:100%; max-width:950px; background:#1c141d; border-radius:10px; overflow:hidden; margin-inline:auto; }
 .playlist-embed-frame iframe { display:block; width:100%; height:100%; border:0; }
 .playlist-embed-tools { display:flex; justify-content:flex-end; margin:12px 0; }
@@ -815,11 +818,6 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 </section>
 <section aria-labelledby="birthday-heading" class="birthday-section" id="birthday"><div aria-hidden="true" class="birthday-orbit birthday-orbit-one"></div><div aria-hidden="true" class="birthday-orbit birthday-orbit-two"></div><div class="container birthday-inner"><span class="birthday-label">SPECIAL / 2027.01.15</span><h2 id="birthday-heading">HAPPY<br/><em>BIRTHDAY!</em></h2><p>2027年1月15日。<br/>大好きな歌声に、おめでとうの気持ちを込めて。</p><div class="countdown"><span id="countdown-label">誕生日まで、あと</span><strong aria-live="off" id="countdown-number">--</strong><span id="countdown-unit">DAYS</span></div><div class="birthday-placeholder"><span aria-hidden="true">✦</span> 春歌みことの誕生日を、一緒にお祝いしよう！ <span aria-hidden="true">✦</span></div></div><div class="container overview-next-link"><a class="overview-link" href="birthday.html">誕生日特設ページを見る ↗</a></div></section>
 </main>
-<dialog aria-labelledby="video-dialog-title" class="video-dialog" id="video-dialog">
-<div class="video-dialog-header"><h2 id="video-dialog-title">動画を再生</h2><button aria-label="動画を閉じる" class="video-dialog-close" id="video-dialog-close" type="button">×</button></div>
-<div class="video-player" id="video-player"></div>
-<div class="video-dialog-bottom"><p>動画が再生できない場合はYouTubeでご覧ください。</p><a href="https://www.youtube.com/@mikoto_songs" id="video-dialog-link" rel="noopener noreferrer" target="_blank">YouTubeで視聴する ↗</a></div>
-</dialog>
 <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="#top">MIKOTO <span>FAN ARCHIVE</span></a><p>歌声から始まる、春歌みことの魅力への入口。</p><small>このサイトは個人が制作する非公式ファンサイトです。<br/>春歌みこと本人・所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="#top">BACK TO TOP ↑</a><a href="https://www.youtube.com/@mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL YOUTUBE ↗</a><a href="https://x.com/mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL X ↗</a></div></div><div class="container footer-bottom"><span>© 2026–2027 MIKOTO FAN ARCHIVE / FAN-MADE</span><span>DESIGNED WITH ♥ FOR MIKOTO</span></div></footer>
 <script>// プレイリストID設定。自動取得結果は data/*.json から読み込みます。
 window.MIKOTO_PLAYLIST_DATA = [
@@ -928,39 +926,11 @@ window.MIKOTO_PLAYLIST_DATA = [
   const status = document.querySelector('#playlist-status');
   const listLink = document.querySelector('#playlist-link');
   const playlistPlayerWrap = document.querySelector('#playlist-player-wrap');
-  const dialog = document.querySelector('#video-dialog');
-  const player = document.querySelector('#video-player');
-  const dialogTitle = document.querySelector('#video-dialog-title');
-  const dialogLink = document.querySelector('#video-dialog-link');
-  const dialogClose = document.querySelector('#video-dialog-close');
   let activeSource = 'official';
   let activeListKey = null;
   const isVideoId = id => /^[a-zA-Z0-9_-]{11}$/.test(String(id || ''));
   const isPlaylistId = id => /^[a-zA-Z0-9_-]{10,}$/.test(String(id || ''));
-
-  function openVideo(video, playlistId) {
-    if (!isVideoId(video.id)) return;
-    dialogTitle.textContent = video.title;
-    dialogLink.href = `https://www.youtube.com/watch?v=${video.id}`;
-    player.replaceChildren();
-    const iframe = document.createElement('iframe');
-    const query = isPlaylistId(playlistId) ? `?list=${encodeURIComponent(playlistId)}` : '';
-    iframe.src = `https://www.youtube-nocookie.com/embed/${video.id}${query}`;
-    iframe.title = `${video.title} — YouTube`;
-    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    iframe.setAttribute('allowfullscreen', '');
-    player.append(iframe);
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else window.open(dialogLink.href, '_blank', 'noopener,noreferrer');
-  }
-  function closeVideo() {
-    if (dialog.open) dialog.close();
-    player.replaceChildren(); // iframeを破棄し再生を停止
-  }
-  dialogClose.addEventListener('click', closeVideo);
-  dialog.addEventListener('close', () => player.replaceChildren());
-  dialog.addEventListener('click', e => { if (e.target === dialog) closeVideo(); });
+  const watchUrl = id => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
 
   function renderCard(video, index, list) {
     const card = makeElement('article', 'music-card');
@@ -978,11 +948,15 @@ window.MIKOTO_PLAYLIST_DATA = [
     }
     cover.append(makeElement('span', 'cover-number', String(index + 1).padStart(2, '0')));
     if (isVideoId(video.id)) {
-      const play = makeElement('button', 'music-cover-play', '▶');
-      play.type = 'button';
-      play.setAttribute('aria-label', `${video.title}を再生`);
-      play.addEventListener('click', () => openVideo(video, list.playlistId));
-      cover.append(play);
+      const thumbnailLink = makeElement('a', 'music-cover-link');
+      thumbnailLink.href = watchUrl(video.id);
+      thumbnailLink.target = '_blank';
+      thumbnailLink.rel = 'noopener noreferrer';
+      thumbnailLink.setAttribute('aria-label', `${video.title}をYouTubeで視聴する（新しいタブ）`);
+      const icon = makeElement('span', 'music-cover-play', '▶');
+      icon.setAttribute('aria-hidden', 'true');
+      thumbnailLink.append(icon);
+      cover.append(thumbnailLink);
     }
     const body = makeElement('div', 'music-card-body');
     body.append(makeElement('span', 'music-category', list.source === 'official' ? 'OFFICIAL PLAYLIST' : 'FAN PICK'));
@@ -1002,10 +976,9 @@ window.MIKOTO_PLAYLIST_DATA = [
     return card;
   }
 
-  // 公式リストはAPI未設定でも、YouTubeのプレイリスト埋め込みで再生できます。
-  // クリックまでiframeを作らないことで、初期表示時の不要な外部通信を避けます。
+  // 再生リストもサイト内では再生せず、公式YouTubeで開く。
   function renderPlaylistEmbed(list, hasCards) {
-    playlistPlayerWrap.replaceChildren(); // リスト変更時に再生を停止
+    playlistPlayerWrap.replaceChildren();
     if (!isPlaylistId(list.playlistId)) {
       playlistPlayerWrap.hidden = true;
       return;
@@ -1016,28 +989,14 @@ window.MIKOTO_PLAYLIST_DATA = [
     icon.setAttribute('aria-hidden', 'true');
     const texts = makeElement('div', 'playlist-embed-copy');
     texts.append(
-      makeElement('strong', '', hasCards ? '再生リストをまとめて聴く' : '公式プレイリストを今すぐ聴く'),
-      makeElement('span', '', hasCards ? '選択した再生リストを連続再生します。' : 'YouTubeのプレーヤーで視聴できます。動画の一覧はYouTubeの再生リストからご覧いただけます。')
+      makeElement('strong', '', hasCards ? '再生リストをまとめて楽しむ' : '公式プレイリストをチェック'),
+      makeElement('span', '', '動画の再生・高評価・コメントはYouTubeでお楽しみいただけます。')
     );
-    const button = makeElement('button', 'playlist-embed-button', 'ここで再生 ↗');
-    button.type = 'button';
-    button.setAttribute('aria-label', `${list.title}をサイト内で再生`);
-    button.addEventListener('click', () => {
-      const frameWrap = makeElement('div', 'playlist-embed-frame');
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed?listType=playlist&list=${encodeURIComponent(list.playlistId)}`;
-      iframe.title = `${list.title} — YouTubeプレイリスト`;
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-      iframe.setAttribute('allowfullscreen', '');
-      frameWrap.append(iframe);
-      const tools = makeElement('div', 'playlist-embed-tools');
-      const close = makeElement('button', 'playlist-embed-close', 'プレーヤーを閉じる ×');
-      close.type = 'button';
-      close.addEventListener('click', () => renderPlaylistEmbed(list, hasCards));
-      tools.append(close);
-      playlistPlayerWrap.replaceChildren(frameWrap, tools);
-    });
+    const button = makeElement('a', 'playlist-embed-button', 'YouTubeで再生リストを見る ↗');
+    button.href = `https://www.youtube.com/playlist?list=${encodeURIComponent(list.playlistId)}`;
+    button.target = '_blank';
+    button.rel = 'noopener noreferrer';
+    button.setAttribute('aria-label', `${list.title}の再生リストをYouTubeで開く（新しいタブ）`);
     panel.append(icon, texts, button);
     playlistPlayerWrap.append(panel);
   }
@@ -1071,7 +1030,7 @@ window.MIKOTO_PLAYLIST_DATA = [
       status.textContent = 'ファン厳選のおすすめは選定中です。公式プレイリストもぜひご覧ください。';
       musicGrid.hidden = true;
     } else {
-      status.textContent = '下のプレーヤーから、YouTubeの再生リストをご覧いただけます。';
+      status.textContent = '下のリンクから、YouTubeの再生リストをご覧いただけます。';
     }
     renderPlaylistEmbed(list, videos.length > 0);
     subtabs.querySelectorAll('button').forEach(button => {
@@ -1201,7 +1160,7 @@ window.MIKOTO_PLAYLIST_DATA = [
   });
 })();
 </script>
-<!-- MIKOTO_BGM_V0878: video player stays in this top-level HOME document while inner pages navigate. -->
+<!-- MIKOTO_BGM_V0881: video player stays in this top-level HOME document while inner pages navigate. -->
 <iframe class="mikoto-site-frame" id="mikoto-site-frame" title="MIKOTO FAN ARCHIVE ページ表示" hidden></iframe>
 <aside class="mikoto-bgm-choice" id="mikoto-bgm-choice" aria-labelledby="mikoto-bgm-choice-heading" hidden>
   <span class="kicker">MIKOTO MUSIC / WELCOME</span>
@@ -1333,12 +1292,26 @@ window.MIKOTO_PLAYLIST_DATA = [
       routeTo(result, true);
     },true);
   }
+  // 別タブでYouTubeを開くとき、BGMが二重に流れないよう停止する。
+  function stopBgmOnYouTubeClick(doc) {
+    doc.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href]');
+      if(!a) return;
+      let target;
+      try{target = new URL(a.href, doc.baseURI);}catch{return;}
+      if(target.protocol==='https:' && ['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtu.be'].includes(target.hostname)){
+        if(!panel.hidden) closePlayer();
+      }
+    }, true);
+  }
+  stopBgmOnYouTubeClick(document);
   handleLinks(document,location.href);
   frame.addEventListener('load',()=>{
     try {
       const doc=frame.contentDocument;
       if(!doc || !doc.body || !frame.getAttribute('src')) return;
       handleLinks(doc, frame.contentWindow.location.href);
+      stopBgmOnYouTubeClick(doc);
       document.title = doc.title || 'MIKOTO FAN ARCHIVE';
     } catch (err) {
       // Local file previews can isolate iframe documents: use GitHub Pages or local HTTP.
