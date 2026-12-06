@@ -1,0 +1,75 @@
+name: YouTube update and deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 03:17 Japan time (JST) every day, in UTC.
+    - cron: '17 18 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Get official YouTube playlists
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then
+            echo "::warning::YOUTUBE_API_KEY is not set. Keeping existing saved data."
+          else
+            python scripts/update_youtube_data.py
+          fi
+
+      - name: Save updated JSON in repository
+        run: |
+          if ! git diff --quiet -- data/; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/weekly_picks.json data/cover_top3.json
+            git commit -m "Update YouTube playlist data"
+            git push origin HEAD:main
+          fi
+
+      - name: Build publish directory
+        run: |
+          mkdir -p _site
+          cp index.html about.html charm.html guide.html history.html music.html birthday.html _site/
+          cp -R assets data _site/
+          touch _site/.nojekyll
+          python scripts/validate_site.py --site _site
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
