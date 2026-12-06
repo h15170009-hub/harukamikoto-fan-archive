@@ -821,7 +821,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 <div class="video-dialog-bottom"><p>動画が再生できない場合はYouTubeでご覧ください。</p><a href="https://www.youtube.com/@mikoto_songs" id="video-dialog-link" rel="noopener noreferrer" target="_blank">YouTubeで視聴する ↗</a></div>
 </dialog>
 <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="#top">MIKOTO <span>FAN ARCHIVE</span></a><p>歌声から始まる、春歌みことの魅力への入口。</p><small>このサイトは個人が制作する非公式ファンサイトです。<br/>春歌みこと本人・所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="#top">BACK TO TOP ↑</a><a href="https://www.youtube.com/@mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL YOUTUBE ↗</a><a href="https://x.com/mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL X ↗</a></div></div><div class="container footer-bottom"><span>© 2026–2027 MIKOTO FAN ARCHIVE / FAN-MADE</span><span>DESIGNED WITH ♥ FOR MIKOTO</span></div></footer>
-<script>// YouTube APIの取得結果。直接編集せず config/playlists.json を編集してください。
+<script>// プレイリストID設定。自動取得結果は data/*.json から読み込みます。
 window.MIKOTO_PLAYLIST_DATA = [
   {
     "key": "weekly",
@@ -1137,42 +1137,57 @@ window.MIKOTO_PLAYLIST_DATA = [
 })();
 
 </script><script>
+// Public cached JSON is generated on GitHub Actions; do not expose the YouTube API key.
 (() => {
   'use strict';
-  const region = document.querySelector('#home-weekly-videos');
-  if (!region) return;
-  const list = Array.isArray(window.MIKOTO_PLAYLIST_DATA) ?
-    window.MIKOTO_PLAYLIST_DATA.find(item => item.key === 'weekly' && item.source === 'official') : null;
-  const status = document.querySelector('#home-weekly-status');
-  const eligible = Array.isArray(list?.videos) ?
-    list.videos.filter(v => /^[A-Za-z0-9_-]{11}$/.test(String(v?.id || ''))).slice(0,3) : [];
-  // 現段階はAPIキーなしの仮組み。未取得なら、動画名は捏造せず3枠を残す。
-  if (!eligible.length) return;
-  const cards = Array.from(region.children);
-  eligible.forEach((video, index) => {
-    const card = cards[index];
-    card.classList.remove('is-placeholder');
-    card.classList.add('is-ready');
-    card.removeAttribute('aria-label');
-    const link = document.createElement('a');
-    link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
-    link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', `${video.title || 'おすすめ動画'}をYouTubeで見る`);
-    const thumb = card.querySelector('.weekly-video-thumb');
-    const img = document.createElement('img');
-    img.src = /^https:\/\//.test(video.thumbnail || '') ? video.thumbnail :
-      `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
-    img.alt = '';
-    img.loading = 'lazy';
-    thumb.append(img);
-    card.querySelector('h4').textContent = video.title || 'おすすめ動画';
-    card.querySelector('.weekly-video-meta p').textContent = 'YouTubeで見る ↗';
-    link.append(thumb,card.querySelector('.weekly-video-meta'));
-    card.replaceChildren(link);
-  });
-  if (status) status.textContent = eligible.length < 3 ?
-    `現在${eligible.length}本の動画を表示しています。その他は公式再生リストからご覧ください。` :
-    '表示内容は公式再生リストの更新データに連動します。';
+  const region = document.getElementById('home-weekly-videos');
+  const status = document.getElementById('home-weekly-status');
+  if (!region || !status) return;
+  const playlistId = 'PLH5YqDbnJYhFlowABgehNdtG1Vkd4U43j';
+  const isVideoId = id => /^[A-Za-z0-9_-]{11}$/.test(String(id || ''));
+  const fallback = '公式再生リストの自動取得を準備中です。最新の3選は上のリンクからご覧ください。';
+  status.textContent = fallback;
+
+  function render(payload) {
+    if (payload?.status !== 'ready' || payload?.playlistId !== playlistId || !Array.isArray(payload.videos)) return;
+    const eligible = payload.videos.filter(v => isVideoId(v?.id) && typeof v.title === 'string').slice(0, 3);
+    if (!eligible.length) return;
+    const cards = Array.from(region.querySelectorAll('.weekly-video-card'));
+    eligible.forEach((video, index) => {
+      const card = cards[index];
+      if (!card) return;
+      const thumb = card.querySelector('.weekly-video-thumb');
+      const meta = card.querySelector('.weekly-video-meta');
+      if (!thumb || !meta) return;
+      card.classList.remove('is-placeholder');
+      card.classList.add('is-ready');
+      card.removeAttribute('aria-label');
+      const link = document.createElement('a');
+      link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
+      link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `${video.title}をYouTubeで見る`);
+      const previousImage = thumb.querySelector('img');
+      if (previousImage) previousImage.remove();
+      const image = document.createElement('img');
+      image.src = String(video.thumbnail || '').startsWith('https://') ? video.thumbnail : `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+      image.alt = ''; image.loading = 'lazy';
+      thumb.append(image);
+      meta.querySelector('h4').textContent = video.title;
+      meta.querySelector('p').textContent = 'YouTubeで見る ↗';
+      link.append(thumb, meta);
+      card.replaceChildren(link);
+    });
+    const day = new Date(payload.updatedAt);
+    const dateText = Number.isNaN(day.getTime()) ? '' :
+      new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(day);
+    status.textContent = `公式再生リストから${eligible.length}本を自動表示しています。${dateText ? '更新日：' + dateText + '（日本時間）。' : ''}${eligible.length < 3 ? 'その他は公式再生リストをご覧ください。' : ''}`;
+  }
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    fetch('data/weekly_picks.json', { cache: 'no-store' })
+      .then(response => { if (!response.ok) throw new Error('not available'); return response.json(); })
+      .then(render)
+      .catch(() => { status.textContent = fallback; });
+  }
 })();
 </script><script>
 (function(){
