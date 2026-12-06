@@ -2,6 +2,7 @@
 
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>MUSIC | MIKOTO FAN ARCHIVE</title>
+<meta name="mikoto-build" content="0.8.82"/>
 <meta content="春歌みことのオリジナル曲、歌ってみた、ライブ歌唱をまとめた音楽専門ギャラリー。" name="description"/>
 <style>@charset "utf-8";
 :root {
@@ -854,19 +855,18 @@ img { max-width:100%; display:block; }
 </style>
 
 <style>
-/* v0.8.47: EMOTIONAL selection only; thumbnails -> privacy-enhanced video on demand */
-.music-page .fan-selection-item .fan-video-stage {position:relative;width:100%;margin:7px 0 3px;border:1px solid #e5d8e1;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 78% 18%,#5c344d 0%,transparent 55%),linear-gradient(145deg,#302337,#1d1825);aspect-ratio:16 / 9;box-shadow:0 8px 22px #28142514;isolation:isolate}
+/* v0.8.82: FAN SELECT thumbnails link directly to YouTube (no embedded player) */
+.music-page .fan-selection-item .fan-video-stage {display:block;text-decoration:none;position:relative;width:100%;margin:7px 0 3px;border:1px solid #e5d8e1;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 78% 18%,#5c344d 0%,transparent 55%),linear-gradient(145deg,#302337,#1d1825);aspect-ratio:16 / 9;box-shadow:0 8px 22px #28142514;isolation:isolate}
 .music-page .fan-video-stage>img{width:100%;height:100%;object-fit:cover;display:block}
 .music-page .fan-video-stage .fan-video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;border:0;padding:15px;background:linear-gradient(0deg,#100e1a98 0%,#100e1a12 48%,#100e1a36 100%);color:#fff;font-weight:900;font-size:13px;line-height:1.6;font-family:inherit;cursor:pointer;transition:background .2s}
 .music-page .fan-video-stage .fan-video-play{text-decoration:none;}
-.music-page .fan-video-stage .fan-video-play:hover{background:linear-gradient(0deg,#120b1da9 0%,#0e0d1a41 65%,#100e1a66 100%)}
+.music-page .fan-video-stage:hover .fan-video-play{background:linear-gradient(0deg,#120b1da9 0%,#0e0d1a41 65%,#100e1a66 100%)}
 .music-page .fan-video-play .fan-video-play-icon{width:56px;height:56px;border-radius:50%;background:#e44768;color:#fff;display:grid;place-items:center;padding-left:4px;font:900 23px Arial,sans-serif;box-shadow:0 8px 20px #12051d4c;transition:transform .2s}
-.music-page .fan-video-play:hover .fan-video-play-icon{transform:scale(1.08)}
+.music-page .fan-video-stage:hover .fan-video-play-icon{transform:scale(1.08)}
 .music-page .fan-video-play .fan-video-play-label{background:#1e1529bb;padding:8px 12px;border-radius:5px}
-.music-page .fan-video-stage iframe{width:100%;height:100%;position:absolute;inset:0;border:0;display:block}
 .music-page .fan-video-stop{position:absolute;z-index:2;right:8px;top:8px;border:1px solid #ffffff72;background:#201926dd;color:#fff;padding:7px 11px;border-radius:6px;font-size:11px;font-weight:850;cursor:pointer;box-shadow:0 3px 12px #0005}
 .music-page .fan-video-stop:hover{background:#a63555}
-.music-page .fan-video-stage a:focus-visible,.music-page .fan-video-stage button:focus-visible{outline:3px solid #ffb2c1;outline-offset:-4px}
+.music-page a.fan-video-stage:focus-visible{outline:3px solid #ffb2c1;outline-offset:2px}
 .music-page .fan-video-hint{font-size:10px;color:#897886;line-height:1.7;margin:-3px 0 0}
 @media(max-width:440px){.music-page .fan-video-play .fan-video-play-icon{height:45px;width:45px;font-size:19px}.music-page .fan-video-stage .fan-video-play{font-size:11px;gap:8px}.music-page .fan-video-stop{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.music-page .fan-video-stage .fan-video-play,.music-page .fan-video-play .fan-video-play-icon{transition:none}}
@@ -890,8 +890,6 @@ img { max-width:100%; display:block; }
   display:block;image-rendering:auto
 }
 .music-page .music-theme-body h3{margin-top:1px}
-.music-page .music-theme-visual:has(iframe){aspect-ratio:16/9;border-color:var(--fan-accent)}
-.music-page .music-theme-visual iframe{z-index:3}
 .music-page .fan-favorite-feature{display:block;background:#fff8fa;border-color:#eac7d1}
 .music-page .fan-favorite-feature-banner{width:100%;aspect-ratio:3 / 1;overflow:hidden;background:#fff4f3;border-bottom:3px solid #dc7993}
 .music-page .fan-favorite-feature-details{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
@@ -1527,16 +1525,20 @@ window.MIKOTO_FAN_SELECT={
  const yt=(value)=>{if(typeof value!=='string'||!value.trim())return null;try{const u=new URL(value);return u.protocol==='https:'&&['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtu.be'].includes(u.hostname)?u.href:null;}catch{return null;}};
  const playlist=(value)=>{const url=yt(value);if(!url)return null;const u=new URL(url);if(u.hostname==='youtu.be')return null;return u.searchParams.get('list')?url:null;};
  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
- // 動画のサムネイルはYouTubeの直接リンクとして表示。ページ内プレーヤーは作らない。
+ // v0.8.82: FAN SELECT の全34作品は「サムネイル全体＝外部リンク」。埋め込みプレーヤーは一切作らない。
  const youtubeId=(value)=>{const url=yt(value);if(!url)return null;const u=new URL(url);const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v');return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:null;};
- function restoreThumbnail(stage){
-  if(!stage)return;
-  const id=stage.dataset.videoId,name=stage.dataset.videoName||'動画',url=stage.dataset.videoUrl;
-  const img=el('img');img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>img.remove(),{once:true});
-  const a=el('a','fan-video-play');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',name+'をYouTubeで視聴する（新しいタブ）');
-  const icon=el('span','fan-video-play-icon','▶');icon.setAttribute('aria-hidden','true');
-  a.append(icon,el('span','fan-video-play-label','YouTubeで聴く ↗'));
-  stage.replaceChildren(img,a);
+ function createExternalThumbnail(id, name, url){
+  const stage=el('a','fan-video-stage');
+  stage.href=url;stage.target='_blank';stage.rel='noopener noreferrer';
+  stage.dataset.youtubeLink='external';stage.dataset.videoId=id;
+  stage.setAttribute('aria-label',name+'をYouTubeで視聴する（新しいタブ）');
+  const img=el('img');img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.addEventListener('error',()=>img.remove(),{once:true});
+  const play=el('span','fan-video-play');play.setAttribute('aria-hidden','true');
+  const icon=el('span','fan-video-play-icon','▶');
+  play.append(icon,el('span','fan-video-play-label','YouTubeで聴く ↗'));
+  stage.append(img,play);
+  return stage;
  }
  function render(key){
   const c=data[key];if(!c||!Array.isArray(c.items))return;
@@ -1591,9 +1593,8 @@ window.MIKOTO_FAN_SELECT={
    // Story order: title -> video -> selection notes -> YouTube link.
    li.append(head);if(h4)li.append(h4);
    const videoId=(['emotional','energy','cool','cute','favorites'].includes(key))?youtubeId(item.url):null;
-   if(videoId){
-    const stage=el('div','fan-video-stage');stage.dataset.videoId=videoId;stage.dataset.videoName=item.title||'動画';stage.dataset.videoUrl=target;
-    restoreThumbnail(stage);li.append(stage,el('p','fan-video-hint','▶ サムネイルを押すとYouTubeで開きます。'));
+   if(videoId && target){
+    li.append(createExternalThumbnail(videoId,item.title||'動画',target),el('p','fan-video-hint','▶ サムネイルをクリックするとYouTubeが新しいタブで開きます。'));
    }
    li.append(reasonBlock,foot);list.append(li);
   });
