@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+
+
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>FAN GUIDE | 春歌みこと 非公式ファンサイト</title><meta content="春歌みことの歌・配信・最新情報・FANBOXに迷わずアクセスできる、非公式ファンサイトのリンクポータル。" name="description"/><meta content="FAN GUIDE | MIKOTO FAN ARCHIVE" property="og:title"/><meta content="歌を聴く、配信を見る、最新情報を追う、FANBOXを読む。好きな入口から春歌みことを楽しもう！" property="og:description"/><style>@charset "utf-8";
+:root {
+  --ink:#1d1920; --muted:#66616b; --paper:#fffdfa; --cream:#f8f3ee; --red:#e63e59;
+  --red-deep:#c72849; --border:#e7e2e3; --black:#19171d; --max:1180px;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:86px; }
+body { margin:0; color:var(--ink); background:var(--paper); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans", "Yu Gothic",Meiryo,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+button, a { -webkit-tap-highlight-color:transparent; }
+a:focus-visible, button:focus-visible { outline:3px solid #ff9ba8; outline-offset:4px; }
+img { max-width:100%; display:block; }
+.container { width:min(calc(100% - 84px), var(--max)); margin-inline:auto; }
+.skip-link { position:fixed; top:-80px; left:10px; background:#fff; padding:12px 24px; z-index:999; }
+.skip-link:focus { top:10px; }
+.scroll-progress { height:3px; background:var(--red); position:fixed; z-index:110; inset:0 auto auto 0; width:0%; pointer-events:none; }
+.site-header { position:sticky; top:0; z-index:90; height:78px; background:#fffdfaf2; backdrop-filter:blur(12px); border-bottom:1px solid #e8e0e1; transition:box-shadow .2s; }
+.site-header.is-scrolled { box-shadow:0 5px 25px #1d111315; }
+.header-inner { height:100%; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+.brand { display:flex; align-items:center; gap:11px; flex-shrink:0; }
+.brand-mark { font:1000 31px/1 Arial,sans-serif; letter-spacing:-4px; color:var(--red); transform:skew(-9deg); }
+.brand-mark span { font-size:27px; margin-left:2px; }
+.brand-words { font:800 16px/1.15 Arial,sans-serif; letter-spacing:.07em; }
+.brand-words strong { color:var(--red); }
+.brand-words small { display:block; font-size:9px; margin-top:3px; font-weight:700; letter-spacing:.21em; color:#8c8588; }
+.site-nav { display:flex; align-items:center; gap:clamp(10px,2vw,30px); }
+.site-nav>a { font:800 11px/1.2 Arial,sans-serif; letter-spacing:.12em; transition:color .2s; white-space:nowrap; }
+.site-nav>a:hover { color:var(--red); }
+.site-nav .nav-birthday { background:var(--red); color:white; padding:13px 17px; border-radius:3px; }
+.site-nav .nav-birthday:hover { background:var(--red-deep); color:white; }
+.nav-birthday span { margin-left:8px; font-size:16px; }
+.menu-toggle { display:none; }
+.hero { position:relative; color:white; background:radial-gradient(ellipse at 65% 65%,#4b1b2b 0%,#211a21 48%,#171419 100%); min-height:650px; overflow:hidden; isolation:isolate; }
+.hero::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.13; background-image:radial-gradient(#fff .55px,transparent .55px); background-size:5px 5px; }
+.hero-lines { position:absolute; z-index:-1; inset:-40% -50% auto 38%; width:950px; height:950px; border-radius:50%; border:1px solid #ffffff16; box-shadow:0 0 0 90px #ffffff04,0 0 0 180px #ffffff04,0 0 0 270px #ffffff04; }
+.hero-ghost { position:absolute; right:-.08em; bottom:7px; font:900 clamp(135px,23vw,390px)/.85 Arial,sans-serif; letter-spacing:-.075em; color:#ffffff08; transform:skew(-9deg); pointer-events:none; user-select:none; }
+.hero-inner { display:grid; grid-template-columns:1fr .89fr; gap:50px; align-items:center; position:relative; min-height:610px; padding-top:45px; padding-bottom:42px; }
+.hero-copy { z-index:3; padding:15px 0 30px; }
+.hero-eyebrow { font-size:12px; letter-spacing:.14em; color:#f9ccd3; font-weight:700; display:flex; gap:12px; align-items:center; white-space:nowrap; }
+.mini-dot { width:8px; height:8px; background:#ff5d78; border-radius:50%; box-shadow:0 0 0 4px #d7365844; flex-shrink:0; }
+.hero-serial { color:#977f8a; font:700 10px Arial,sans-serif; margin-left:4px; }
+.hero-kicker { font:900 17px Arial,sans-serif; letter-spacing:.18em; margin:44px 0 8px; color:#f86f81; }
+.hero h1 { font-weight:1000; font-size:clamp(58px,6.8vw,104px); letter-spacing:-.075em; line-height:1.08; margin:0; white-space:nowrap; }
+.hero h1 em { color:#ff536d; font-style:normal; text-shadow:5px 5px 0 #661d32; }
+.exclamation { display:inline-block; transform:rotate(12deg); }
+.hero-description { margin:29px 0 29px; line-height:2.05; color:#f2e2e7; font-weight:500; font-size:15px; letter-spacing:.05em; }
+.hero-description strong { color:#fff; font-weight:900; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.button { display:inline-flex; justify-content:space-between; align-items:center; gap:32px; font-weight:850; letter-spacing:.04em; border-radius:4px; padding:16px 20px; min-width:172px; font-size:13px; transition:transform .2s,background .2s,border-color .2s; }
+.button:hover { transform:translateY(-3px); }
+.button span { font-size:17px; }
+.button-primary { background:var(--red); color:white; }
+.button-primary:hover { background:#c82c49; }
+.button-outline { border:1px solid #a98a98; color:#fff; }
+.button-outline:hover { background:#ffffff12; border-color:#fff; }
+.hero-tags { display:flex; flex-wrap:wrap; gap:16px; margin-top:41px; color:#ab95a0; font:800 11px Arial,sans-serif; letter-spacing:.09em; }
+.hero-visual { position:relative; width:100%; height:575px; display:grid; place-items:center; }
+.record { position:absolute; border-radius:50%; pointer-events:none; }
+.record-outer { width:110%; aspect-ratio:1; border:1px solid #ea748246; box-shadow:0 0 0 29px #f35e7406,0 0 0 58px #f35e7407; transform:rotate(-10deg); }
+.record-inner { width:89%; aspect-ratio:1; border:1px dashed #eea4b24f; }
+.hero-art-frame { position:relative; width:73%; height:86%; z-index:2; transform:rotate(4deg); border:8px solid #f0d5d9; border-radius:13px; box-shadow:25px 32px 0 #100e134a,0 20px 80px #e9385a2d; overflow:hidden; background:#d73354; transition:transform .4s; }
+.hero-visual:hover .hero-art-frame { transform:rotate(0deg) translateY(-5px); }
+.hero-art { height:100%; width:100%; object-fit:cover; }
+.hero-sparkle { position:absolute; font-size:70px; color:#ff667c; z-index:3; text-shadow:0 6px 20px #0003; }
+.hero-sparkle-one { top:38px; left:5%; transform:rotate(-15deg); }
+.hero-sparkle-two { right:0; bottom:74px; font-size:93px; }
+.hero-label { position:absolute; z-index:5; font:800 10px Arial,sans-serif; letter-spacing:.14em; }
+.hero-label-top { top:20px; right:1%; color:#dcacb5; writing-mode:vertical-rl; }
+.hero-label-bottom { left:2%; bottom:64px; padding:14px 17px; color:#242024; background:#fff; transform:rotate(-6deg); box-shadow:4px 6px 0 #ef5368; }
+.hero-label-bottom span { color:var(--red); margin-left:12px; }
+.hero-footer { position:relative; z-index:3; display:flex; justify-content:space-between; padding-bottom:24px; font-size:10px; letter-spacing:.16em; font-weight:750; color:#a88f9c; }
+.hero-footer span span { margin-left:10px; }
+.marquee { overflow:hidden; background:var(--red); padding:14px 0 13px; color:#fff; white-space:nowrap; }
+.marquee-track { width:max-content; font:900 14px Arial,sans-serif; letter-spacing:.16em; animation:marquee 28s linear infinite; }
+.marquee-track span { margin:0 28px; color:#ffcfda; }
+@keyframes marquee { to { transform:translateX(-50%); } }
+.section { padding:110px 0; }
+.section-index { display:block; color:var(--red); font:900 11px/1.4 Arial,sans-serif; letter-spacing:.22em; margin-bottom:20px; }
+.section-heading { margin:0; font-weight:950; letter-spacing:-.065em; font-size:clamp(39px,4.25vw,66px); line-height:1.25; }
+.section-heading em { color:var(--red); font-style:normal; }
+.heading-asterisk { color:var(--red); font-size:.52em; margin-left:12px; vertical-align:top; }
+.section-english { font:800 14px Arial,sans-serif; letter-spacing:.23em; color:#c9bbc0; margin-top:16px; }
+.about-section { background:var(--paper); }
+.about-layout { display:grid; grid-template-columns:.83fr 1.17fr; gap:80px; }
+.section-intro { position:relative; }
+.about-stamp { position:relative; display:inline-block; margin:95px 0 0 38px; border:3px solid var(--red); padding:22px; color:var(--red); font:950 16px/1.45 Arial,sans-serif; letter-spacing:.1em; transform:rotate(-9deg); }
+.about-stamp span { background:var(--red); color:white; padding:3px 5px; }
+.about-content { padding-top:33px; }
+.about-lead { font-size:clamp(22px,2.4vw,31px); line-height:1.7; font-weight:900; letter-spacing:-.04em; margin:0 0 27px; }
+.about-lead span { color:var(--red); }
+.about-content>p:not(.about-lead) { font-size:15px; line-height:2.2; color:#514950; }
+.about-content p.note { font-size:12px; color:#9e8f95; }
+.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin-top:34px; }
+.fact { display:flex; flex-direction:column; gap:6px; padding:20px 9px; }
+.fact+.fact { border-left:1px solid var(--border); padding-left:22px; }
+.fact-label { font:800 10px Arial,sans-serif; color:#b0677b; letter-spacing:.1em; }
+.fact strong { font-size:clamp(24px,2.3vw,34px); letter-spacing:-.04em; white-space:nowrap; }
+.fact small { color:#827983; font-size:11px; }
+.link-row { display:flex; gap:32px; flex-wrap:wrap; margin-top:32px; }
+.text-link { font-size:14px; font-weight:900; border-bottom:2px solid var(--red); padding-bottom:8px; }
+.text-link span { color:var(--red); margin-left:13px; }
+.charm-section { background:#f6f0ec; }
+.section-head-row { display:flex; align-items:end; justify-content:space-between; gap:40px; margin-bottom:41px; }
+.section-head-row>p { font-size:14px; line-height:2; color:#776e74; margin:0 5px 4px; }
+.charm-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.charm-card { min-height:408px; border-radius:10px; padding:29px 27px; overflow:hidden; position:relative; display:flex; flex-direction:column; isolation:isolate; transition:transform .25s; }
+.charm-card:hover { transform:translateY(-6px); }
+.charm-card-red { background:#e63e59; color:white; }
+.charm-card-cream { background:#fff8ef; color:#2c242c; border:1px solid #f1e5dc; }
+.charm-card-dark { background:#26212d; color:white; }
+.charm-number { font:900 12px Arial,sans-serif; letter-spacing:.13em; }
+.charm-icon { position:absolute; right:25px; top:36px; font-size:72px; line-height:1; opacity:.6; transform:rotate(15deg); }
+.charm-card h3 { font-size:clamp(28px,2.9vw,41px); line-height:1.44; letter-spacing:-.05em; margin:70px 0 14px; position:relative; z-index:2; }
+.charm-card p { max-width:290px; font-size:13px; line-height:2; position:relative; z-index:2; opacity:.9; }
+.charm-decoration { position:absolute; right:-5px; bottom:-27px; font:900 115px/.8 Arial,sans-serif; color:#ffffff13; letter-spacing:-.09em; pointer-events:none; }
+.charm-card-cream .charm-decoration { color:#eb4a6020; }
+.section-note { font-size:12px; margin:24px 0 0; color:#93868d; }
+.music-section { background:#fffdfa; }
+/* 公式 / ファン厳選 再生リストUI */
+.playlist-source-tabs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+.playlist-source { display:flex; align-items:center; justify-content:center; gap:12px; border:2px solid #e9dfe3; border-radius:8px; background:#fff; color:#59515b; font:900 17px Arial,sans-serif; padding:19px 12px; cursor:pointer; transition:background .2s, border-color .2s, transform .2s; }
+.playlist-source:hover { border-color:#e36e84; transform:translateY(-2px); }
+.playlist-source.is-active { background:#27212b; color:#fff; border-color:#27212b; }
+.playlist-source-icon { color:var(--red); font-size:24px; }
+.playlist-source small { font:700 12px "Yu Gothic",Meiryo,sans-serif; letter-spacing:0; }
+.playlist-source.is-active .playlist-source-icon { color:#ff7b95; }
+.playlist-toolbar { background:#f8f3f0; border:1px solid #f0e5e1; border-radius:9px; padding:19px 22px 23px; margin-bottom:14px; }
+.playlist-subtabs { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:23px; }
+.playlist-subtab { border:1px solid #dfd6d4; background:white; color:#60545c; border-radius:50px; padding:11px 20px; font-size:12px; font-weight:850; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+.playlist-subtab:hover,.playlist-subtab.is-active { background:var(--red); border-color:var(--red); color:white; }
+.playlist-intro { display:flex; justify-content:space-between; align-items:end; gap:25px; }
+.playlist-kicker { color:var(--red-deep); font:900 10px Arial,sans-serif; letter-spacing:.15em; }
+.playlist-intro h3 { margin:6px 0 7px; font-size:26px; line-height:1.25; letter-spacing:-.04em; }
+.playlist-intro p { color:#6d626b; margin:0; font-size:13px; line-height:1.9; }
+.playlist-all-link { color:var(--red-deep); font-size:12px; font-weight:900; padding-bottom:5px; border-bottom:1px solid currentColor; flex-shrink:0; }
+.playlist-all-link[hidden] { display:none; }
+.playlist-status { margin:15px 0 19px; font-size:12px; font-weight:700; color:#aa5870; min-height:20px; }
+.music-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; min-height:285px; }
+.music-card { border:1px solid #e9e4e1; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 12px 26px #33212707; }
+.music-cover { position:relative; overflow:hidden; aspect-ratio:16/9; background:linear-gradient(130deg,#30242f 10%,var(--cover-accent) 190%); display:flex; justify-content:center; align-items:center; }
+.music-cover::after { content:""; position:absolute; inset:15%; border-radius:50%; border:2px solid #ffffff21; box-shadow:0 0 0 20px #ffffff05,0 0 0 45px #ffffff08; pointer-events:none; }
+.music-cover>img { object-fit:cover; width:100%; height:100%; position:absolute; inset:0; }
+.cover-note { font:900 70px Arial,sans-serif; color:#ffffff42; transform:rotate(-9deg); }
+.cover-placeholder { position:absolute; left:16px; bottom:12px; font:900 9px Arial,sans-serif; letter-spacing:.17em; color:#fff6; }
+.cover-number { position:absolute; right:12px; top:12px; background:#211924ca; color:white; padding:6px 9px; border-radius:4px; font:900 10px Arial,sans-serif; z-index:2; }
+.music-cover-play { cursor:pointer; position:absolute; z-index:3; width:62px; height:62px; border:1px solid #fff7; border-radius:50%; background:#eb395acb; backdrop-filter:blur(8px); color:white; font-size:23px; padding-left:7px; box-shadow:0 7px 24px #0005; transition:background .2s, transform .2s; }
+.music-cover-play:hover { transform:scale(1.1); background:#f32e53; }
+.music-card-body { padding:19px 20px 23px; }
+.music-category { font:900 10px Arial,sans-serif; color:var(--red); letter-spacing:.15em; }
+.music-card-body h3 { font-size:18px; margin:10px 0; line-height:1.5; min-height:54px; }
+.music-card-body p { color:#726b72; font-size:12px; line-height:1.8; margin:7px 0; }
+.music-card-body p.music-fan-note { background:#fff3f5; color:#754353; border-left:3px solid #e97083; padding:11px 12px; }
+.music-card-link { display:inline-block; font-weight:900; font-size:12px; color:var(--red-deep); border-bottom:1px solid var(--red-deep); margin-top:11px; }
+.music-card-pending { display:inline-block; font-weight:700; font-size:11px; color:#ada4aa; margin-top:11px; }
+.music-empty { color:#897e87; font-size:14px; }
+.music-bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-top:32px; }
+.music-bottom>span { font-size:12px; color:#9d8f97; line-height:1.8; }
+.button-dark { background:#211c23; color:white; }
+.button-dark:hover { background:#45313a; }
+.video-dialog { width:min(920px,calc(100% - 24px)); max-height:calc(100dvh - 32px); border:none; border-radius:12px; background:#1e1921; color:white; padding:18px; box-shadow:0 35px 90px #0008; }
+.video-dialog::backdrop { background:#0b0b0fe0; backdrop-filter:blur(5px); }
+.video-dialog-header { display:flex; justify-content:space-between; align-items:center; gap:15px; margin:0 0 13px; }
+.video-dialog-header h2 { font-size:16px; margin:0; font-weight:850; max-width:80%; line-height:1.6; }
+.video-dialog-close { border:1px solid #ffffff40; color:white; background:none; width:36px; height:36px; border-radius:50%; font-size:23px; cursor:pointer; }
+.video-player { aspect-ratio:16/9; background:#0b080f; }
+.video-player iframe { border:0; width:100%; height:100%; display:block; }
+.video-dialog-bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; font-size:11px; }
+.video-dialog-bottom p { color:#c0b3be; }
+.video-dialog-bottom a { color:#ff8496; font-weight:900; }
+.history-section { background:#27222b; color:#fff; overflow:hidden; }
+.history-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.history-section .section-heading em { color:#ff7586; }
+.history-intro { color:#c5b8c0; margin-top:29px; line-height:2.1; font-size:14px; }
+.timeline { border-left:1px solid #715c6b; margin-left:14px; padding:2px 0 2px 32px; }
+.timeline-item { position:relative; padding-bottom:33px; display:grid; grid-template-columns:90px 1fr; gap:20px; }
+.timeline-item::before { content:""; width:11px; height:11px; border-radius:50%; background:#ff647e; position:absolute; left:-38px; top:1px; box-shadow:0 0 0 6px #ff647e22; }
+.timeline-item:last-child { padding-bottom:0; }
+.timeline-year { font:900 13px Arial,sans-serif; letter-spacing:.08em; color:#ff98a7; padding-top:2px; }
+.timeline-item h3 { font-size:16px; margin:0 0 9px; }
+.timeline-item p { font-size:13px; color:#b6aab2; line-height:1.8; margin:0; }
+.timeline-future::before { background:white; }
+.guide-section { background:var(--cream); }
+.guide-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.guide-card { padding:30px; background:white; border-radius:8px; border:1px solid #eee5e4; min-height:285px; display:flex; flex-direction:column; }
+.guide-icon { font:900 45px Arial,sans-serif; color:#f5b8c3; letter-spacing:-.1em; }
+.guide-card h3 { margin:13px 0; font-size:20px; letter-spacing:-.04em; }
+.guide-card p { font-size:12px; line-height:2.1; color:#665f65; flex:1; }
+.guide-card a { color:var(--red-deep); font-weight:900; font-size:12px; margin-top:14px; }
+.birthday-section { background:#e63d5c; color:white; text-align:center; position:relative; overflow:hidden; isolation:isolate; }
+.birthday-inner { padding:105px 20px 116px; position:relative; z-index:2; }
+.birthday-orbit { position:absolute; border:1px solid #ffffff40; border-radius:50%; pointer-events:none; }
+.birthday-orbit-one { width:650px; height:650px; top:-300px; left:-260px; box-shadow:0 0 0 48px #ffffff0d,0 0 0 98px #ffffff09; }
+.birthday-orbit-two { width:560px; height:560px; bottom:-420px; right:-130px; box-shadow:0 0 0 60px #ffffff0b,0 0 0 120px #ffffff08; }
+.birthday-label { display:inline-block; font:900 12px Arial,sans-serif; letter-spacing:.25em; border:1px solid #ffffff91; padding:12px 18px; }
+.birthday-star { display:block; color:#ffd5db; font-size:66px; margin:15px 0 0; }
+.birthday-section h2 { font:900 clamp(58px,9.5vw,130px)/.95 Arial,sans-serif; letter-spacing:-.055em; margin:4px auto 22px; }
+.birthday-section h2 em { font-style:normal; color:#ffd8df; }
+.birthday-section p { font-weight:650; font-size:15px; line-height:2.1; }
+.countdown { margin:38px auto 35px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:17px; }
+.countdown>span:first-child { font-size:14px; font-weight:850; }
+.countdown strong { font:900 clamp(40px,6vw,75px) Arial,sans-serif; letter-spacing:-.05em; }
+.countdown>span:last-child { font:900 17px Arial,sans-serif; letter-spacing:.1em; }
+.birthday-placeholder { display:inline-block; background:#ae2544; padding:17px 25px; font-size:13px; font-weight:800; border-radius:5px; }
+.birthday-placeholder span { margin:0 10px; color:#ffcbd5; }
+.site-footer { background:#171419; color:#fff; padding:61px 0 20px; }
+.footer-inner { display:flex; justify-content:space-between; gap:40px; padding-bottom:59px; }
+.footer-brand { font:900 22px Arial,sans-serif; letter-spacing:.02em; }
+.footer-brand span { color:#ff5f76; }
+.footer-inner p { color:#d2c3cc; font-size:12px; line-height:1.8; }
+.footer-inner small { color:#958792; display:block; line-height:2; font-size:11px; margin-top:28px; }
+.footer-links { display:flex; flex-direction:column; gap:20px; align-items:flex-end; font:800 11px Arial,sans-serif; letter-spacing:.13em; }
+.footer-links a:hover { color:#ff6578; }
+.footer-bottom { border-top:1px solid #37303b; padding-top:20px; display:flex; justify-content:space-between; gap:20px; font:700 9px Arial,sans-serif; letter-spacing:.1em; color:#8f828b; }
+@media (max-width:1060px) {
+  .container { width:min(calc(100% - 50px),var(--max)); }
+  .brand-words { font-size:14px; }
+  .site-nav { gap:12px; }
+  .site-nav>a { font-size:10px; }
+  .site-nav .nav-birthday { padding:12px 10px; }
+  .hero-inner { gap:10px; }
+  .hero h1 { font-size:clamp(54px,7.3vw,83px); }
+  .hero-visual { height:500px; }
+  .hero-eyebrow .hero-serial { display:none; }
+  .about-layout { gap:35px; }
+  .history-layout { gap:35px; }
+}
+@media (max-width:790px) {
+  html { scroll-padding-top:70px; }
+  .container { width:min(calc(100% - 36px),var(--max)); }
+  .site-header { height:68px; }
+  .brand-words { font-size:13px; }
+  .menu-toggle { display:flex; flex-direction:column; justify-content:center; gap:5px; align-items:center; background:none; border:0; padding:12px; cursor:pointer; width:43px; height:43px; }
+  .menu-toggle span { display:block; width:21px; height:2px; background:var(--ink); transition:transform .2s,opacity .2s; }
+  .menu-toggle.is-open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-toggle.is-open span:nth-child(2) { opacity:0; }
+  .menu-toggle.is-open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  .site-nav { display:none; position:absolute; left:0; right:0; top:68px; padding:15px 20px 24px; background:#fffdfa; box-shadow:0 16px 30px #1f12151c; border-top:1px solid var(--border); flex-direction:column; align-items:stretch; gap:0; }
+  .site-nav.is-open { display:flex; }
+  .site-nav a { padding:13px 8px; font-size:12px; }
+  .site-nav .nav-birthday { padding:13px 15px; margin-top:6px; }
+  .hero { min-height:0; }
+  .hero-inner { grid-template-columns:1fr; padding-top:62px; padding-bottom:22px; gap:20px; }
+  .hero-copy { padding:0; }
+  .hero-kicker { margin-top:30px; }
+  .hero h1 { font-size:clamp(61px,12vw,93px); }
+  .hero-visual { height:430px; max-width:540px; margin:0 auto; }
+  .hero-art-frame { width:63%; height:87%; }
+  .record-outer { width:78%; }
+  .record-inner { width:61%; }
+  .hero-sparkle-one { left:15%; }
+  .hero-sparkle-two { right:15%; bottom:40px; }
+  .hero-label-bottom { bottom:35px; left:11%; }
+  .hero-footer { padding:0 0 22px; }
+  .section { padding:75px 0; }
+  .section-heading { font-size:clamp(39px,8vw,55px); }
+  .about-layout { grid-template-columns:1fr; gap:22px; }
+  .about-stamp { display:none; }
+  .about-content { padding-top:0; }
+  .charm-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .charm-card { padding:20px 17px; min-height:360px; }
+  .charm-card h3 { font-size:24px; margin-top:65px; }
+  .charm-icon { right:8px; top:35px; font-size:52px; }
+  .music-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .history-layout { grid-template-columns:1fr; }
+  .guide-grid { grid-template-columns:1fr; }
+  .guide-card { min-height:0; }
+}
+@media (max-width:540px) {
+  .brand-mark { font-size:27px; }
+  .brand-words { font-size:11px; }
+  .brand-words small { font-size:7px; }
+  .hero-inner { padding-top:54px; }
+  .hero-eyebrow { font-size:11px; }
+  .hero-kicker { font-size:12px; margin-top:30px; }
+  .hero h1 { font-size:clamp(54px,14vw,74px); }
+  .hero-description { font-size:13px; margin-top:24px; }
+  .hero-actions { flex-wrap:nowrap; gap:8px; }
+  .button { min-width:0; font-size:11px; padding:15px 12px; gap:6px; flex:1; }
+  .hero-tags { gap:11px; margin-top:28px; font-size:9px; }
+  .hero-visual { height:355px; }
+  .hero-art-frame { width:63%; height:90%; border-width:6px; }
+  .hero-sparkle-one { font-size:49px; top:5px; left:13%; }
+  .hero-sparkle-two { font-size:60px; right:10%; bottom:35px; }
+  .hero-label-bottom { font-size:8px; bottom:25px; left:4%; padding:11px; }
+  .hero-label-top { right:5%; font-size:8px; }
+  .hero-footer { font-size:8px; }
+  .section-index { font-size:10px; }
+  .section-head-row { display:block; margin-bottom:28px; }
+  .section-head-row>p { margin-top:16px; font-size:12px; }
+  .about-lead { font-size:23px; }
+  .about-content>p:not(.about-lead) { font-size:13px; }
+  .fact { padding:15px 4px; }
+  .fact+.fact { padding-left:10px; }
+  .fact strong { font-size:clamp(20px,6vw,28px); }
+  .fact small { font-size:9px; }
+  .fact-label { font-size:8px; }
+  .charm-grid { grid-template-columns:1fr; gap:12px; }
+  .charm-card { min-height:250px; padding:22px; }
+  .charm-card h3 { font-size:30px; margin:34px 0 8px; }
+  .charm-card p { font-size:12px; max-width:330px; }
+  .charm-icon { font-size:65px; right:21px; }
+  .playlist-source { gap:5px; flex-direction:column; padding:14px 4px; font-size:12px; }
+  .playlist-source-icon { font-size:19px; }
+  .playlist-source small { font-size:10px; }
+  .playlist-toolbar { padding:15px 12px 18px; }
+  .playlist-subtabs { gap:6px; margin-bottom:16px; }
+  .playlist-subtab { font-size:11px; padding:9px 11px; }
+  .playlist-intro { display:block; }
+  .playlist-intro h3 { font-size:21px; }
+  .playlist-all-link { display:inline-block; margin-top:13px; }
+  .video-dialog { padding:11px; }
+  .video-dialog-header h2 { font-size:12px; }
+  .video-dialog-bottom { flex-direction:column; align-items:start; gap:0; }
+  .music-grid { grid-template-columns:1fr; gap:14px; }
+  .music-cover { aspect-ratio:16/8; }
+  .music-card-body { padding:16px 18px 20px; }
+  .music-bottom { flex-direction:column; align-items:stretch; }
+  .music-bottom .button { text-align:center; flex:none; justify-content:center; }
+  .timeline { margin-left:7px; padding-left:23px; }
+  .timeline-item { grid-template-columns:1fr; gap:8px; }
+  .timeline-item::before { left:-29px; }
+  .timeline-year { font-size:12px; }
+  .timeline-item h3 { font-size:15px; }
+  .birthday-inner { padding:90px 0; }
+  .birthday-section h2 { font-size:clamp(49px,12.8vw,76px); }
+  .birthday-section p { font-size:13px; }
+  .countdown { gap:12px; }
+  .countdown strong { font-size:45px; }
+  .countdown>span:first-child { width:100%; font-size:12px; }
+  .birthday-placeholder { font-size:10px; padding:14px 8px; }
+  .footer-inner { flex-direction:column; padding-bottom:33px; }
+  .footer-links { align-items:flex-start; }
+  .footer-bottom { flex-direction:column; font-size:8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+
+/* APIキー未設定でも、公式再生リストそのものはここから視聴可能 */
+.music-grid[hidden], .playlist-player-wrap[hidden] { display:none; }
+.playlist-player-wrap { margin-top:20px; }
+.playlist-embed-prompt { display:flex; align-items:center; gap:20px; padding:30px; border:1px solid #f0d7dc; border-radius:10px; background:linear-gradient(112deg,#33202d,#8c3245); color:white; min-height:180px; }
+.playlist-embed-prompt.is-compact { min-height:unset; padding:19px 24px; }
+.playlist-embed-icon { display:grid; place-items:center; flex:0 0 72px; height:72px; border-radius:50%; border:1px solid #ffffff65; background:#ffffff1a; color:white; font:900 31px Arial,sans-serif; padding-left:4px; }
+.playlist-embed-prompt.is-compact .playlist-embed-icon { flex-basis:46px; height:46px; font-size:18px; }
+.playlist-embed-copy { display:flex; flex-direction:column; gap:8px; flex:1; line-height:1.6; }
+.playlist-embed-copy strong { font-size:21px; }
+.playlist-embed-copy span { color:#f2d8df; font-size:12px; }
+.playlist-embed-button { cursor:pointer; padding:13px 20px; border:0; border-radius:6px; background:#fff; color:#9b243f; font-weight:900; white-space:nowrap; }
+.playlist-embed-button:hover { background:#ffe5eb; }
+.playlist-embed-frame { aspect-ratio:16/9; width:100%; max-width:950px; background:#1c141d; border-radius:10px; overflow:hidden; margin-inline:auto; }
+.playlist-embed-frame iframe { display:block; width:100%; height:100%; border:0; }
+.playlist-embed-tools { display:flex; justify-content:flex-end; margin:12px 0; }
+.playlist-embed-close { cursor:pointer; border:1px solid #e7c1c7; border-radius:5px; background:#fff; padding:10px 16px; font-weight:750; color:#aa364b; }
+@media (max-width:700px) { .playlist-embed-prompt { padding:22px 18px; flex-wrap:wrap; gap:12px; min-height:unset; } .playlist-embed-icon { flex-basis:52px; height:52px; font-size:20px; } .playlist-embed-copy { min-width:calc(100% - 78px); } .playlist-embed-copy strong { font-size:16px; } .playlist-embed-button { width:100%; } }
+
+/* v0.4: トップページから新しい詳細ページへ */
+.home-detail-cta { margin-top:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; }
+.home-detail-cta p { color:#746870; font-size:13px; font-weight:700; margin:0; }
+.home-detail-cta .button { min-width:245px; }
+@media (max-width:540px) { .home-detail-cta .button { width:100%; flex:none; } }
+</style><style>
+/* v0.8.38 FAN GUIDE: streamlined destination portal */
+.guide-portal{background:#fffdfa;overflow:hidden}
+.portal-hero{position:relative;isolation:isolate;background:#fff4f1;border-bottom:1px solid #f1e4e3;overflow:hidden}
+.portal-hero:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,#dc405d 0 22%,#f4a7b1 22% 34%,transparent 34%)}
+.portal-hero-inner{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.8fr);align-items:center;gap:34px;min-height:300px;padding-block:28px 32px}
+.portal-breadcrumb{font:800 10px Arial,sans-serif;letter-spacing:.15em;color:#836b73;margin:0 0 17px}.portal-breadcrumb a{color:#ab5269}.portal-breadcrumb span{margin:0 10px;color:#d6a0ad}
+.portal-eyebrow,.portal-section-kicker,.portal-label-small{font:850 11px Arial,sans-serif;letter-spacing:.16em;color:#b83c56}.portal-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 14px}.portal-eyebrow-line{height:2px;width:25px;background:#d84462}.portal-eyebrow-slash{color:#c7a4a9}
+.portal-hero h1{font-size:clamp(37px,4.6vw,61px);font-weight:900;line-height:1.2;letter-spacing:-.065em;margin:0 0 13px;color:#292126}.portal-hero h1 em{color:#cc3657;font-style:normal}
+.portal-hero-lead{font-size:clamp(14px,1.5vw,17px);font-weight:650;line-height:1.9;margin:0;color:#594953}.portal-fan-caption{font-size:11px;color:#917d86;margin:12px 0 0}
+.portal-hero-visual{height:245px;position:relative;display:grid;place-items:center}
+.portal-circle-outer{position:absolute;width:232px;height:232px;border:1px solid #efc0cb;border-radius:50%;transform:rotate(-19deg)}
+.portal-circle-outer:after{content:"";position:absolute;inset:24px;border:1px dashed #edc7cf;border-radius:50%}
+.portal-circle-mid{position:absolute;width:184px;height:184px;border-radius:50%;background:linear-gradient(135deg,#f6c4d0,#f2a1b5 68%,#df7992);box-shadow:inset 0 0 0 1px #ebabc1}
+.portal-visual-number{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff9f6;font:900 73px/.81 Arial,sans-serif;letter-spacing:-.09em;text-shadow:0 3px 17px #c2396654;transform:translateY(-1px)}
+.portal-visual-number span{display:block;padding-right:5px}
+.portal-visual-number span+span{padding-top:9px;border-top:2px solid #ffe6ecab}
+.portal-visual-caption{bottom:19px;right:0;font-size:13px;letter-spacing:.19em}
+.portal-visual-caption{position:absolute;z-index:2;bottom:21px;right:4px;font:850 11px/1.35 Arial,sans-serif;letter-spacing:.16em;color:#813749;transform:rotate(-9deg);text-align:center}
+.portal-circle-dot{position:absolute;border-radius:50%;z-index:2}.dot-a{top:25px;right:25px;width:20px;height:20px;background:#d54b67}.dot-b{left:22px;bottom:31px;width:12px;height:12px;background:#f2b4c1}
+.portal-visual-star{position:absolute;color:#d34562;font-family:Georgia,serif;z-index:3}.star-one{font-size:32px;top:21px;left:50px}.star-two{font-size:43px;bottom:22px;right:50px}
+.portal-section{padding-block:43px 55px}.portal-section-header{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:21px}
+.portal-section-kicker{margin:0 0 9px}.portal-section-kicker span{font-weight:650;color:#c8a2ab;letter-spacing:0}
+.portal-section-header h2{font-size:clamp(25px,3vw,38px);line-height:1.35;letter-spacing:-.06em;margin:0}.portal-section-header>p{font-size:13px;color:#88757b;margin:0 0 3px}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.portal-card{--accent:#c83358;--accent-dark:#912a45;--wash:#fff0f3;--line:#eed3db;display:flex;flex-direction:column;min-width:0;background:linear-gradient(128deg,#fff,var(--wash));border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 9px 24px #8835540d;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.portal-card:hover{transform:translateY(-4px);box-shadow:0 18px 30px #85395720;border-color:var(--accent)}
+.portal-stream{--accent:#715279;--accent-dark:#4d3659;--wash:#f5eef7;--line:#e6d8e9}
+.portal-follow{--accent:#ae6654;--accent-dark:#814b40;--wash:#fff3ee;--line:#eeddd5}
+.portal-fanbox{--accent:#9a5378;--accent-dark:#743a62;--wash:#f8edf4;--line:#e9d8e6}
+.portal-card-main{flex:1;display:flex;flex-direction:column;min-width:0;padding:24px 27px 20px;position:relative;text-decoration:none}
+.portal-card-main:focus-visible,.portal-hashtag-list a:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}
+.portal-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--accent-dark)}
+.portal-card-index{font:900 22px Arial,sans-serif;letter-spacing:-.07em}.portal-card-index>span{font:800 10px Arial,sans-serif;letter-spacing:.14em;margin-left:7px;vertical-align:middle;white-space:nowrap}
+.portal-arrow{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:#ffffffc9;border:1px solid var(--line);font-size:21px;transition:transform .2s ease}
+.portal-card:hover .portal-arrow{transform:translate(2px,-2px)}
+.portal-card-body{display:flex;align-items:center;gap:23px;padding:24px 0 28px}
+.portal-icon-wrap{flex:0 0 88px;width:88px;height:88px;display:grid;place-items:center;background:var(--accent);color:white;border-radius:20px;box-shadow:0 8px 16px color-mix(in srgb,var(--accent) 22%,transparent)}
+.portal-icon-wrap svg{width:46px;height:46px}
+.portal-card-copy{min-width:0;display:flex;flex-direction:column;gap:10px}
+.portal-card-copy strong{font-size:clamp(21px,2.2vw,29px);letter-spacing:-.07em;line-height:1.3;color:#30252e}
+.portal-card-copy>span{font-size:13px;line-height:1.85;color:#71646d;letter-spacing:-.014em}
+.portal-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
+.portal-card-tag{color:var(--accent-dark);font:800 10px Arial,sans-serif;letter-spacing:.1em}
+.portal-cta-label{font-size:12px;font-weight:900;color:var(--accent-dark);text-align:right;white-space:nowrap}
+.portal-card-extra{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 27px 13px;font-size:11px;color:#8a7c85;background:#ffffff80}
+.portal-card-extra a{color:var(--accent-dark);font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.portal-support-note{font-size:12px;color:#8d7781;text-align:right;margin:13px 2px 0;line-height:1.6}
+.portal-hashtags{padding:27px 32px;margin-bottom:38px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:32px;border-radius:14px;background:#faf0ef;border:1px solid #f0dfe2}
+.portal-hashtags-head h2{font-size:clamp(20px,2.2vw,27px);letter-spacing:-.04em;margin:7px 0 5px}.portal-hashtags-head p{font-size:12px;color:#766770;margin:0;line-height:1.8}
+.portal-hashtag-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.portal-hashtag-list>a{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid #f0d5dd;border-radius:9px;padding:14px 15px;text-decoration:none;transition:border-color .18s ease,transform .18s ease}.portal-hashtag-list>a:hover{border-color:#c13e5f;transform:translateY(-2px)}.portal-hashtag-list>a:focus-visible{outline:3px solid #c13e5f;outline-offset:2px}.portal-hashtag-list strong{color:#b63552;font-size:13px}.portal-hashtag-list strong span{font-size:12px;color:#b63552}.portal-hashtag-list>a>span{font-size:11px;color:#887981}
+.portal-more{padding-block:28px 51px;border-top:1px solid #f0e5e7;display:grid;grid-template-columns:1fr 1.7fr;gap:28px;align-items:start}
+.portal-more-title h2{font-size:clamp(20px,2.4vw,31px);margin:9px 0 0;line-height:1.35;letter-spacing:-.04em}
+.portal-more-links{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.portal-more-links>a{display:flex;flex-direction:column;gap:8px;border:1px solid #e8dde1;border-radius:9px;padding:17px 18px;background:#fff;min-width:0;transition:border-color .2s,background .2s}
+.portal-more-links>a:hover{border-color:#d84463;background:#fff6f7}
+.portal-more-en{display:flex;justify-content:space-between;color:#bc3e5d;font:900 12px Arial,sans-serif;letter-spacing:.09em}.portal-more-en>span{font-size:18px;line-height:10px}
+.portal-more-links strong{font-size:14px;line-height:1.5}.portal-more-desc{font-size:11px;color:#887a82}
+.portal-back{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:45px}.portal-back a{font-size:13px;font-weight:850;color:#b63d5b;border-bottom:1px solid #d54f6c;padding-bottom:7px}.portal-back span{font:800 9px Arial,sans-serif;letter-spacing:.15em;color:#a39199}
+@media(max-width:920px){.portal-hero-inner{gap:20px;grid-template-columns:minmax(0,1.5fr) minmax(210px,.8fr)}.portal-card-main{padding:22px 20px 18px}.portal-card-body{gap:16px}.portal-icon-wrap{width:70px;height:70px;flex-basis:70px;border-radius:16px}.portal-icon-wrap svg{width:40px;height:40px}.portal-card-extra{padding-inline:20px}}
+@media(max-width:720px){.portal-hero-inner{grid-template-columns:1fr;min-height:auto;padding-block:21px 26px}.portal-hero-visual{display:none}.portal-breadcrumb{margin-bottom:19px}.portal-hero h1{font-size:clamp(38px,9vw,55px)}.portal-section{padding-block:28px 43px}.portal-section-header{display:block}.portal-section-header>p{margin:10px 0 0}.portal-hashtags{grid-template-columns:1fr;gap:18px;margin-bottom:30px}.portal-more{grid-template-columns:1fr;gap:20px}}
+@media(max-width:600px){.portal-support-note{text-align:left;font-size:11px;margin:10px 3px 0}.portal-grid{grid-template-columns:1fr;gap:12px}.portal-card-main{padding:17px 18px 16px}.portal-card-body{padding:16px 0 20px;gap:18px}.portal-icon-wrap{width:66px;height:66px;flex-basis:66px;border-radius:15px}.portal-icon-wrap svg{width:37px;height:37px}.portal-card-copy strong{font-size:23px}.portal-card-copy>span{font-size:12px}.portal-card-foot{padding-top:12px}.portal-card-extra{padding:10px 18px;font-size:10px}.portal-hero-lead{font-size:14px}.portal-hashtags{padding:20px 19px}.portal-more-links{grid-template-columns:1fr 1fr}.portal-more-links>a{padding:13px 12px}.portal-more-links strong{font-size:12px}.portal-back span{display:none}}
+@media(max-width:370px){.portal-card-index>span{font-size:9px;margin-left:4px}.portal-icon-wrap{width:58px;height:58px;flex-basis:58px}.portal-card-body{gap:12px}.portal-card-copy strong{font-size:20px}.portal-hashtag-list{grid-template-columns:1fr}.portal-more-links{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.portal-card,.portal-arrow,.portal-more-links>a,.portal-hashtag-list>a{transition:none}.portal-card:hover{transform:none}}
+</style><style>
+/* LIVE & EVENTS preview: extend FAN GUIDE without altering the four destination cards. */
+.events-section{padding:36px 0 12px;background:#fffdfa}
+.events-panel{position:relative;background:#27212b;color:#fff;border-radius:17px;padding:30px 32px 33px;overflow:hidden;box-shadow:0 16px 32px #4b253018}
+.events-panel:before{content:"";position:absolute;right:-110px;top:-140px;width:370px;height:370px;border-radius:50%;border:1px solid #e6789140;box-shadow:0 0 0 44px #e6789109,0 0 0 90px #e6789107;pointer-events:none}
+.events-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;position:relative;z-index:1;margin-bottom:22px}
+.events-index{font:800 11px Arial,sans-serif;letter-spacing:.18em;color:#f89baf;margin:0 0 9px}
+.events-intro h2{font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.055em;margin:0 0 12px}
+.events-intro h2 em{color:#ff8ea5;font-style:normal}
+.events-description{font-size:13px;line-height:1.85;color:#dacbd4;margin:0}
+.events-updated{font-size:11px;color:#c4b0bb;text-align:right;line-height:1.7;white-space:nowrap}
+.events-list{position:relative;z-index:1;display:grid;gap:12px}
+.events-item{display:grid;grid-template-columns:108px minmax(0,1fr);gap:23px;background:#fffefd;color:#292229;border-radius:11px;padding:23px 24px;box-shadow:0 3px 10px #140d140e}
+.events-date{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#faedf1;color:#b33153;border-radius:9px;min-height:100px;align-self:start;padding:13px 7px;text-align:center}
+.events-date .y{font:800 11px Arial,sans-serif;letter-spacing:.04em}.events-date .md{font:900 29px Arial,sans-serif;letter-spacing:-.055em;line-height:1.1}.events-date .dow{font-size:11px;font-weight:750}
+.events-item-content{min-width:0}
+.events-item-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
+.events-chip{font:850 10px/1.3 Arial,sans-serif;letter-spacing:.08em;color:#b23553;background:#fff0f2;border-radius:4px;padding:5px 9px}
+.events-chip-cancelled{color:#934842;background:#fff0ed}
+.events-chip-demo{color:#4d5573;background:#eef1fa}
+.events-item-title{font-size:clamp(17px,2vw,22px);font-weight:900;line-height:1.45;margin:0 0 11px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.events-facts{display:flex;flex-wrap:wrap;gap:5px 21px;font-size:12px;color:#6c5d67;line-height:1.8;margin-bottom:10px}
+.events-facts strong{color:#4b3d48;margin-right:7px}
+.events-note{font-size:12px;line-height:1.85;color:#6a5e67;white-space:pre-line;margin:8px 0 13px;overflow-wrap:anywhere}
+.events-ticket-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.events-ticket{display:inline-flex;align-items:center;gap:10px;color:#fff;background:#db4262;padding:10px 16px;border-radius:6px;font-size:12px;font-weight:900;transition:background .2s,transform .2s}
+.events-ticket:hover{background:#b72c4b;transform:translateY(-2px)}
+.events-source{display:inline-flex;align-items:center;gap:5px;color:#8b4260;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.events-empty{color:#ebdce4;border:1px solid #69515e;border-radius:10px;background:#ffffff0b;padding:26px 24px;font-size:14px;line-height:1.8}
+.events-notice{position:relative;z-index:1;font-size:11px;color:#bbabb7;line-height:1.75;margin:15px 0 0}
+@media(max-width:790px){.events-section{padding-top:24px}.events-panel{padding:23px 18px 22px}.events-intro{display:block}.events-updated{text-align:left;margin:12px 0 0}.events-item{grid-template-columns:85px minmax(0,1fr);gap:14px;padding:17px 14px}.events-date{min-height:83px;padding:9px 4px}.events-date .md{font-size:23px}.events-item-title{font-size:17px}.events-facts{gap:3px 12px}.events-ticket{padding:10px 12px}}
+@media(max-width:430px){.events-item{grid-template-columns:1fr;gap:10px}.events-date{width:106px;min-height:0;padding:8px 10px;flex-direction:row;gap:6px;justify-content:flex-start}.events-date .md{font-size:20px}.events-date .dow{display:none}}
+</style></head><body class="subpage review-subpage"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words">MIKOTO <strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="history.html">HISTORY</a><a aria-current="page" href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main class="guide-portal" id="main">
+<section aria-labelledby="guide-main-title" class="portal-hero">
+<div class="container portal-hero-inner">
+<div class="portal-hero-copy">
+<p class="portal-breadcrumb"><a href="index.html">HOME</a><span aria-hidden="true">/</span> FAN GUIDE</p>
+<p class="portal-eyebrow"><span class="portal-eyebrow-line"></span>MIKOTO FAN ARCHIVE <span class="portal-eyebrow-slash">/</span> FAN GUIDE</p>
+<h1 id="guide-main-title">春歌みことを<br/><em>楽しもう！</em></h1>
+<p class="portal-hero-lead">歌も、配信も、日々の活動も。<br/>気になるところから、のぞいてみよう。</p>
+<p class="portal-fan-caption">※「みこ充」は、春歌みことのファンネームです。</p>
+</div>
+<div aria-hidden="true" class="portal-hero-visual">
+<span class="portal-circle-outer"></span><span class="portal-circle-mid"></span><span class="portal-circle-dot dot-a"></span><span class="portal-circle-dot dot-b"></span>
+<span class="portal-visual-star star-one">✦</span><span class="portal-visual-star star-two">✧</span>
+<span class="portal-visual-number"><span>35</span><span>10</span></span><span class="portal-visual-caption">MIKOTO</span>
+</div>
+</div>
+</section>
+
+<section class="events-section" aria-labelledby="events-section-title">
+  <div class="container">
+    <div class="events-panel">
+      <div class="events-intro">
+        <div>
+          <p class="events-index">LIVE &amp; EVENTS / SCHEDULE</p>
+          <h2 id="events-section-title">次のステージを、<em>見逃さない。</em></h2>
+          <p class="events-description">春歌みことの出演予定とチケット情報をまとめています。<br/>公開された情報をもとに随時更新します。</p>
+        </div>
+        <p class="events-updated" id="events-updated" aria-live="polite">開催日時は日本時間（JST）</p>
+      </div>
+      <div id="events-list" class="events-list" aria-live="polite"><p class="events-empty">イベント情報を確認しています。</p></div>
+      <p class="events-notice">※個人制作の非公式まとめです。日時・出演・チケットの最新情報は、必ず主催者・販売元の案内をご確認ください。</p>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="portal-choose-title" class="portal-section container">
+<div class="portal-section-header">
+<div><p class="portal-section-kicker">4 WAYS TO ENJOY</p><h2 id="portal-choose-title">今日は、どこから楽しむ？</h2></div>
+<p>4つの入口から、好きなものを選んでみてね。</p>
+</div>
+<div class="portal-grid">
+<article class="portal-card portal-watch">
+<a aria-label="歌を聴く。MUSICページへ" class="portal-card-main" href="music.html">
+<span class="portal-card-top"><span class="portal-card-index">01 <span>/ MUSIC</span></span><span aria-hidden="true" class="portal-arrow">↗</span></span>
+<span class="portal-card-body"><span class="portal-icon-wrap"><svg aria-hidden="true" fill="none" viewBox="0 0 48 48"><path d="M19 14 38 9v21M19 14v21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><ellipse cx="13" cy="35" fill="currentColor" rx="7" ry="4.5" transform="rotate(-20 13 35)"></ellipse><ellipse cx="32" cy="30" fill="currentColor" rx="7" ry="4.5" transform="rotate(-20 32 30)"></ellipse></svg></span><span class="portal-card-copy"><strong>歌を聴く。</strong><span>オリジナル曲や歌ってみたを、<br class="portal-desktop-break"/>気になる一曲から。</span></span></span>
+<span class="portal-card-foot"><span class="portal-card-tag">FAN ARCHIVE</span><span class="portal-cta-label">MUSICページを見る <span aria-hidden="true">→</span></span></span>
+</a>
+</article>
+<article class="portal-card portal-stream">
+<a aria-label="配信を見る。春歌みことのYouTube配信一覧を別タブで開く" class="portal-card-main" href="https://www.youtube.com/@mikoto_songs/streams" rel="noopener noreferrer" target="_blank">
+<span class="portal-card-top"><span class="portal-card-index">02 <span>/ LIVE &amp; STREAM</span></span><span aria-hidden="true" class="portal-arrow">↗</span></span>
+<span class="portal-card-body"><span class="portal-icon-wrap"><svg aria-hidden="true" fill="none" viewbox="0 0 48 48"><circle cx="24" cy="24" fill="currentColor" r="5"></circle><path d="M14 14a14 14 0 0 0 0 20M34 14a14 14 0 0 1 0 20M8 8a23 23 0 0 0 0 32M40 8a23 23 0 0 1 0 32" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path></svg></span><span class="portal-card-copy"><strong>配信を見る。</strong><span>歌枠や朝活、企画配信も。<br class="portal-desktop-break"/>アーカイブから気軽に楽しもう！</span></span></span>
+<span class="portal-card-foot"><span class="portal-card-tag">OFFICIAL YOUTUBE</span><span class="portal-cta-label">配信一覧へ <span aria-hidden="true">↗</span></span></span>
+</a>
+</article>
+<article class="portal-card portal-follow">
+<a aria-label="最新情報を追う。春歌みこと公式Xを別タブで開く" class="portal-card-main" href="https://x.com/mikoto_songs" rel="noopener noreferrer" target="_blank">
+<span class="portal-card-top"><span class="portal-card-index">03 <span>/ FOLLOW</span></span><span aria-hidden="true" class="portal-arrow">↗</span></span>
+<span class="portal-card-body"><span class="portal-icon-wrap"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.59-6.63 7.59H.48l8.599-9.826L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"></path></svg></span><span class="portal-card-copy"><strong>最新情報を追う。</strong><span>配信予定やライブの告知など、<br class="portal-desktop-break"/>新しい情報をチェック！</span></span></span>
+<span class="portal-card-foot"><span class="portal-card-tag">OFFICIAL X</span><span class="portal-cta-label">公式Xへ <span aria-hidden="true">↗</span></span></span>
+</a>
+</article>
+<article class="portal-card portal-fanbox">
+<a aria-label="FANBOXを読む。FANBOXの無料記事まとめを別タブで開く" class="portal-card-main" href="https://www.fanbox.cc/@harukamikoto/posts/12829079" rel="noopener noreferrer" target="_blank">
+<span class="portal-card-top"><span class="portal-card-index">04 <span>/ FANBOX</span></span><span aria-hidden="true" class="portal-arrow">↗</span></span>
+<span class="portal-card-body"><span class="portal-icon-wrap"><svg aria-hidden="true" fill="none" viewbox="0 0 48 48"><path d="M24 38c-7-4-14-4-18-2V10c6-2 12-1 18 3 6-4 12-5 18-3v26c-4-2-11-2-18 2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4"></path><path d="M24 13v25" stroke="currentColor" stroke-width="2.4"></path><path d="M29 21c3-5 9-1 5 3l-5 4-5-4c-4-4 2-8 5-3Z" fill="currentColor" transform="translate(3 0) scale(.9)"></path></svg></span><span class="portal-card-copy"><strong>FANBOXを読む。</strong><span>日記やボイス、ラジオなど。<br class="portal-desktop-break"/>まずは無料記事からのぞいてみよう。</span></span></span>
+<span class="portal-card-foot"><span class="portal-card-tag">FREE ARTICLES</span><span class="portal-cta-label">無料記事まとめへ <span aria-hidden="true">↗</span></span></span>
+</a>
+</article>
+</div>
+<p class="portal-support-note">※FANBOXには、無料記事のほかに支援者限定の記事もあります。</p>
+</section>
+<section aria-labelledby="portal-hashtags-title" class="portal-hashtags container">
+<div class="portal-hashtags-head"><span class="portal-label-small">SHARE &amp; DISCOVER</span><h2 id="portal-hashtags-title">ハッシュタグでも、つながろう。</h2><p>投稿や感想を探したり、ファンアートを楽しんだり。</p></div>
+<div class="portal-hashtag-list"><a href="https://x.com/search?q=%23%E6%98%A5%E6%AD%8C%E3%81%BF%E3%81%93%E3%81%A8" target="_blank" rel="noopener noreferrer" aria-label="Xでハッシュタグ 春歌みこと を検索"><strong>#春歌みこと <span aria-hidden="true">↗</span></strong><span>投稿・感想を見る</span></a><a href="https://x.com/search?q=%23%E3%81%BF%E3%81%93%E3%81%A8%E3%82%A2%E3%83%BC%E3%83%88" target="_blank" rel="noopener noreferrer" aria-label="Xでハッシュタグ みことアート を検索"><strong>#みことアート <span aria-hidden="true">↗</span></strong><span>ファンアートを見る</span></a></div>
+</section>
+<section aria-labelledby="portal-more-title" class="portal-more container">
+<div class="portal-more-title"><span class="portal-label-small">DISCOVER MORE</span><h2 id="portal-more-title">もっと知りたくなったら。</h2></div>
+<div class="portal-more-links">
+<a href="about.html"><span class="portal-more-en">ABOUT <span aria-hidden="true">↗</span></span><strong>春歌みことを知る</strong><span class="portal-more-desc">プロフィール・活動歴</span></a>
+<a href="charm.html"><span class="portal-more-en">CHARM <span aria-hidden="true">↗</span></span><strong>春歌みことの魅力に触れる</strong><span class="portal-more-desc">歌声・活動量・ライブ</span></a>
+</div>
+</section>
+<div class="portal-back container"><a href="index.html">← HOMEに戻る</a><span>MIKOTO FAN ARCHIVE / FAN GUIDE</span></div>
+</main><footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>個人制作の非公式ファンサイト。本人・所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="charm.html">CHARM ↗</a></div></div></footer><script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
+(() => {
+  'use strict';
+  const menuToggle = document.querySelector('#menu-toggle');
+  const nav = document.querySelector('#site-nav');
+  const progress = document.querySelector('#scroll-progress');
+  const header = document.querySelector('.site-header');
+  if (menuToggle && nav) {
+    const closeMenu = () => {
+      nav.classList.remove('is-open');
+      menuToggle.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'メニューを開く');
+    };
+    menuToggle.addEventListener('click', () => {
+      const opened = !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', opened);
+      menuToggle.classList.toggle('is-open', opened);
+      menuToggle.setAttribute('aria-expanded', String(opened));
+      menuToggle.setAttribute('aria-label', opened ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', event => { if (!nav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu(); });
+  }
+  let frame = false;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.width = `${max <= 0 ? 0 : window.scrollY / max * 100}%`;
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+    frame = false;
+  };
+  const schedule = () => {
+    if (!frame) { frame = true; requestAnimationFrame(onScroll); }
+  };
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  onScroll();
+})();
+</script>
+<script>
+/* LIVE & EVENTS - public read-only listing. Set EVENTS_API_URL after deployment. */
+(() => {
+  'use strict';
+  const EVENTS_API_URL = 'https://mikoto-events-public.h15170009.workers.dev/api/events'; // Set with scripts/configure-public-api.mjs after deployment
+  const list = document.getElementById('events-list');
+  const updated = document.getElementById('events-updated');
+  if (!list) return;
+  const elem = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  };
+  const appendText = (parent, tag, cls, label) => parent.appendChild(elem(tag, cls, label));
+  const validUrl = (value) => {
+    try { const u = new URL(value); return u.protocol === 'https:' ? u.href : null; }
+    catch { return null; }
+  };
+  const dateView = (value) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!m) return { y:'DATE', md:'--.--', dow:'' };
+    const dt = new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+    const dow = ['日','月','火','水','木','金','土'][dt.getUTCDay()];
+    return { y:m[1], md:m[2]+'.'+m[3], dow:dow+'曜日' };
+  };
+  function showMessage(message) {
+    list.replaceChildren(elem('p','events-empty',message));
+  }
+  function makeCard(item, isDemo) {
+    const card = elem('article','events-item');
+    const d = dateView(item.event_date);
+    const date = elem('div','events-date');
+    appendText(date,'span','y',d.y);
+    appendText(date,'span','md',d.md);
+    appendText(date,'span','dow',d.dow);
+    card.appendChild(date);
+    const content = elem('div','events-item-content');
+    const meta = elem('div','events-item-meta');
+    appendText(meta,'span','events-chip',item.status === 'cancelled' ? '開催中止' : '出演イベント');
+    if (isDemo) appendText(meta,'span','events-chip events-chip-demo','表示見本・架空の情報');
+    content.appendChild(meta);
+    appendText(content,'h3','events-item-title',item.title || 'イベント名未登録');
+    const facts = elem('div','events-facts');
+    const addFact = (label,value) => {
+      if (!value) return;
+      const span=elem('span');
+      appendText(span,'strong','',label);
+      span.appendChild(document.createTextNode(value));
+      facts.appendChild(span);
+    };
+    addFact('会場',item.venue);
+    addFact('開場',item.doors_time);
+    addFact('開演',item.start_time);
+    addFact('終演',item.end_time);
+    content.appendChild(facts);
+    if (item.description) appendText(content,'p','events-note',item.description);
+    const tickets = elem('div','events-ticket-row');
+    for (const i of [1,2]) {
+      const url=validUrl(item['ticket'+i+'_url']);
+      if (url && !isDemo && item.status !== 'cancelled') {
+        const a=elem('a','events-ticket',(item['ticket'+i+'_label'] || 'チケット'+i)+' ↗');
+        a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+        tickets.appendChild(a);
+      }
+    }
+    const source = validUrl(item.source_url);
+    if (source && !isDemo) {
+      const a=elem('a','events-source','告知・出典を確認 ↗');
+      a.href=source;a.target='_blank';a.rel='noopener noreferrer';
+      tickets.appendChild(a);
+    }
+    if (tickets.childNodes.length) content.appendChild(tickets);
+    card.appendChild(content);
+    return card;
+  }
+  function render(items,isDemo=false) {
+    list.replaceChildren();
+    if (!Array.isArray(items) || !items.length) {
+      showMessage('現在掲載中の出演予定はありません。新しい情報が発表されたら更新します。');
+      return;
+    }
+    for (const item of items) list.appendChild(makeCard(item,isDemo));
+  }
+  if (!EVENTS_API_URL) {
+    showMessage('イベント情報は準備中です。公開API接続後、登録済みの出演予定がここに表示されます。');
+    updated.textContent='開催日時は日本時間（JST）';
+    return;
+  }
+  fetch(EVENTS_API_URL, {cache:'no-store'})
+    .then(r=> { if (!r.ok) throw new Error('イベント情報を取得できません'); return r.json(); })
+    .then(result=> {
+      render(result.events || []);
+      updated.textContent='開催日時は日本時間（JST）';
+    })
+    .catch(()=>showMessage('現在、イベント情報を取得できません。時間を置いて再度お試しください。'));
+})();
+</script>
+</body></html>
