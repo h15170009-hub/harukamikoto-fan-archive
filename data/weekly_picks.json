@@ -1,25 +1,6 @@
 {
-  "status": "ready",
+  "status": "pending",
   "playlistId": "PLH5YqDbnJYhFlowABgehNdtG1Vkd4U43j",
-  "updatedAt": "2026-12-06T22:58:08Z",
-  "videos": [
-    {
-      "id": "9xCyhqXmlNU",
-      "title": "【大流行】初めてでも安心！おすすめ具材・注文方法まで全解説！君も麻辣湯を食べよう！！🔥【楊国福】",
-      "thumbnail": "https://i.ytimg.com/vi/9xCyhqXmlNU/hqdefault.jpg",
-      "viewCount": 2992
-    },
-    {
-      "id": "7PAxw0SKJSE",
-      "title": "【スカイダイビング】高所恐怖症、VRで克服できる説",
-      "thumbnail": "https://i.ytimg.com/vi/7PAxw0SKJSE/hqdefault.jpg",
-      "viewCount": 2258
-    },
-    {
-      "id": "GtJcbnl3edw",
-      "title": "【禊】真冬に滝行をしてきました。 【春歌みこと/VTuber】",
-      "thumbnail": "https://i.ytimg.com/vi/GtJcbnl3edw/hqdefault.jpg",
-      "viewCount": 2172
-    }
-  ]
+  "updatedAt": null,
+  "videos": []
 }
