@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mikoto-build" content="0.8.90">
+<meta name="mikoto-build" content="0.8.92">
 <meta name="theme-color" content="#17131d">
 <meta name="description" content="歌声も、笑顔も、全力で。VSinger 春歌みことの魅力を伝える非公式ファンサイト。今週のおすすめ動画も紹介します。">
 <meta property="og:title" content="MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト">
@@ -57,13 +57,15 @@ button,a {-webkit-tap-highlight-color:transparent;}
 .home-title em{font-style:normal;color:#ff6186;text-shadow:3px 4px 0 #5e1b37;}
 .home-description{font-size:clamp(12px,1vw,15px);font-weight:550;line-height:1.85;color:#e1cdd7;margin:clamp(14px,2.25vh,28px) 0 clamp(18px,2.6vh,27px);}
 .home-description strong{color:white;}
-.home-actions{display:flex;flex-wrap:wrap;gap:10px;}
-.home-cta{padding:13px 19px;min-width:172px;display:inline-flex;justify-content:space-between;align-items:center;gap:16px;border-radius:7px;font-size:12px;font-weight:900;letter-spacing:.02em;transition:transform .2s,background .2s;}
-.home-cta:hover{transform:translateY(-3px);}
-.home-cta-primary{background:#ee4d73;color:white;box-shadow:0 9px 29px #ff2f6a30;}
-.home-cta-primary:hover{background:#ff6385;}
-.home-cta-ghost{border:1px solid #c59eaf;background:#ffffff08;}
-.home-cta-ghost:hover{background:#ffffff17;}
+/* v0.8.92: Five direct entry links. Icons, English name and a short Japanese caption.
+   Compact enough for the one-viewport desktop hero and touch-friendly on mobile. */
+.home-quicklinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:740px;}
+.home-quicklink{min-width:0;min-height:75px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:9px 3px 8px;border:1px solid #775468;background:linear-gradient(150deg,#35202fdf,#221924e8);border-radius:9px;box-shadow:0 5px 18px #10081330;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;}
+.home-quicklink svg{width:19px;height:19px;stroke:#ff91b0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0;transition:stroke .18s;}
+.home-quicklink .quicklink-name{font:900 clamp(9px,.89vw,12px)/1.15 Arial,sans-serif;letter-spacing:.04em;white-space:nowrap;color:#fff6fa;}
+.home-quicklink .quicklink-desc{font-size:clamp(8px,.75vw,10px);font-weight:650;line-height:1.25;color:#d3b3c3;white-space:nowrap;}
+.home-quicklink:hover,.home-quicklink:focus-visible{transform:translateY(-3px);border-color:#ff8caf;background:linear-gradient(150deg,#5d2846,#2d1c2d);box-shadow:0 9px 24px #ee47764b;}
+.home-quicklink:hover svg,.home-quicklink:focus-visible svg{stroke:#ffbfd1;}
 .home-art-visual{height:100%;max-height:510px;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:visible;}
 .home-art-halo{position:absolute;width:min(91%,490px);aspect-ratio:1;border-radius:50%;border:1px dashed #ff96af53;box-shadow:0 0 0 21px #fa67810b,0 0 0 52px #fa67810a;transform:rotate(15deg);pointer-events:none;}
 .home-art-card{height:min(100%,495px);max-height:100%;aspect-ratio:.91;max-width:100%;border:6px solid #fbd9e1;border-radius:11px;position:relative;overflow:hidden;background:#bc305b;box-shadow:17px 19px 0 #10091360,0 27px 67px #f0558130;}
@@ -127,7 +129,8 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
  .weekly-video-card a{min-height:96px;}
  .weekly-video-thumb{min-height:95px;}
  .home-description{margin:10px 0 15px;line-height:1.6;}
- .home-actions .home-cta{padding:10px 15px;}
+ .home-quicklink{min-height:61px;padding:6px 3px 5px;gap:2px;}
+ .home-quicklink svg{width:16px;height:16px;}
  .home-kicker{margin-bottom:12px;}
  .hero-identity{margin-bottom:10px;}
 }
@@ -154,8 +157,12 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   .home-title .title-line-one{font-size:clamp(27px,7vw,36px);}
   .home-title .title-line-two{font-size:clamp(36px,9vw,48px);}
   .home-description{font-size:12px;margin:15px 0 19px;}
-  .home-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-  .home-cta{padding:13px 10px;min-width:0;font-size:11px;gap:6px;}
+  .home-quicklinks{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:none;}
+  .home-quicklink{grid-column:span 2;min-height:76px;padding:10px 5px 9px;gap:4px;}
+  .home-quicklink:nth-child(4),.home-quicklink:nth-child(5){grid-column:span 3;}
+  .home-quicklink svg{width:19px;height:19px;}
+  .home-quicklink .quicklink-name{font-size:10px;}
+  .home-quicklink .quicklink-desc{font-size:10px;}
   .home-art-visual{height:330px;max-height:none;}
   .home-art-card{height:100%;aspect-ratio:.92;max-width:100%;border-width:4px;}
   .home-art-halo{width:310px;}
@@ -257,7 +264,28 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 <div class="hero-identity"><span class="hero-identity-role">VSINGER</span><strong class="hero-identity-name">春歌みこと</strong></div>
 <h1 class="home-title" id="hero-title"><span class="title-line-one"><b>魂を、</b>震わせろ。</span><span class="title-line-two">心ごと、<em>歌え！</em></span></h1>
 <p class="home-description">多彩な表現力で魅せる歌声と、はじける笑顔。<br>トップオブリア充を目指して、今日も全力邁進中！<br><strong>そんな春歌みことの魅力を、あなたに。</strong></p>
-<div class="home-actions"><a class="home-cta home-cta-primary" href="about.html">春歌みことを知る <span aria-hidden="true">↗</span></a><a class="home-cta home-cta-ghost" href="music.html">まず歌を聴く <span aria-hidden="true">↗</span></a></div>
+<nav class="home-quicklinks" aria-label="春歌みことをもっと知る・各ページへ移動">
+<a class="home-quicklink" href="about.html" aria-label="ABOUT 人物紹介へ">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20v-2.2c0-3.1 3-5 7-5s7 1.9 7 5V20"/></svg>
+<span class="quicklink-name">ABOUT</span><span class="quicklink-desc">人物紹介</span>
+</a>
+<a class="home-quicklink" href="charm.html" aria-label="CHARM 春歌みことの魅力へ">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.2c0 5-8.8 11-8.8 11s-8.8-6-8.8-11a4.8 4.8 0 0 1 8.8-2.5 4.8 4.8 0 0 1 8.8 2.5Z"/></svg>
+<span class="quicklink-name">CHARM</span><span class="quicklink-desc">魅力を知る</span>
+</a>
+<a class="home-quicklink" href="music.html" aria-label="MUSIC 歌と動画へ">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18.2V5l10-2v13.2"/><ellipse cx="6.5" cy="18.3" rx="3.5" ry="2.3"/><ellipse cx="16.5" cy="16.3" rx="3.5" ry="2.3"/></svg>
+<span class="quicklink-name">MUSIC</span><span class="quicklink-desc">歌と動画</span>
+</a>
+<a class="home-quicklink" href="history.html" aria-label="HISTORY 活動の歩みへ">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.6c-3-2.2-6.2-2.4-9-1.5V19c3.3-1 6.4-.8 9 1.1 2.6-1.9 5.7-2.1 9-1.1V4.1c-2.8-.9-6-.7-9 1.5ZM12 5.6v14.5"/></svg>
+<span class="quicklink-name">HISTORY</span><span class="quicklink-desc">活動の歩み</span>
+</a>
+<a class="home-quicklink" href="guide.html" aria-label="FAN GUIDE 応援ガイドへ">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.5 5-4.7 2.2 2.5-4.9z"/></svg>
+<span class="quicklink-name">FAN GUIDE</span><span class="quicklink-desc">応援ガイド</span>
+</a>
+</nav>
 </div>
 <div class="home-art-visual" aria-label="春歌みことのメインイラスト">
 <div class="home-art-halo" aria-hidden="true"></div>
