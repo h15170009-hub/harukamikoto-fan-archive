@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mikoto-build" content="0.8.92">
+<meta name="mikoto-build" content="0.8.95">
 <meta name="theme-color" content="#17131d">
 <meta name="description" content="歌声も、笑顔も、全力で。VSinger 春歌みことの魅力を伝える非公式ファンサイト。今週のおすすめ動画も紹介します。">
-<meta property="og:title" content="MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト">
+<meta property="og:title" content="HARUKA MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト">
 <meta property="og:description" content="魂を、震わせろ。心ごと、歌え！ 春歌みことの魅力を、もっと多くの人へ。">
-<title>MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト</title>
+<title>HARUKA MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト</title>
 <style>@charset "utf-8";
 :root { --pink:#ff6187; --rose:#e4476b; --pale:#ffd4de; --dark:#17131d; --panel:#241b28; --line:#ffffff28; }
 * { box-sizing:border-box; }
@@ -352,14 +352,48 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   .home-quicknav strong{font-size:10px;}
   .home-quicknav small{font-size:8px;}
 }
+
+/* v0.8.94: Align the opening eyebrow with the portrait top and place the
+   quick-navigation immediately above WEEKLY PICKS on one-screen desktops. */
+@media (min-width:1080px) and (min-height:700px){
+  .home-copy{
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:0;
+  }
+  .home-kicker{margin-top:0;}
+  .home-quicknav{margin-top:0;}
+  /* The art frame fills the right grid column rather than stopping at 680px.
+     This keeps its top at the eyebrow and its bottom at WEEKLY PICKS. */
+  .home-art-card{width:100%;height:100%;max-width:100%;max-height:100%;aspect-ratio:auto;}
+}
+
+/* v0.8.95 — unified HARUKA MIKOTO FAN ARCHIVE masthead */
+.brand-words{display:block;white-space:nowrap;line-height:1.12;}
+.brand-words .brand-primary{display:block;font:850 13px/1.16 Arial,sans-serif;letter-spacing:.075em;color:inherit;white-space:nowrap;}
+.brand-words strong{display:block;font:900 14px/1.12 Arial,sans-serif;letter-spacing:.085em;white-space:nowrap;}
+.brand-words small{display:block;font-size:7px;letter-spacing:.14em;margin-top:2px;white-space:nowrap;}
+.footer-brand{font-size:clamp(15px,1.7vw,21px);line-height:1.35;letter-spacing:-.015em;}
+@media (max-width:370px){
+ .brand{gap:7px;}
+ .brand-mark{font-size:27px;}
+ .brand-words .brand-primary{font-size:11px;letter-spacing:.05em;}
+ .brand-words strong{font-size:12px;letter-spacing:.07em;}
+ .brand-words small{font-size:6.5px;letter-spacing:.075em;}
+ .footer-brand{font-size:15px;}
+}
+
 </style>
+<meta property="og:site_name" content="HARUKA MIKOTO FAN ARCHIVE">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header id="top" class="site-header"><div class="container header-inner">
-<a class="brand" href="#top" aria-label="MIKOTO FAN ARCHIVE ホーム">
+<a class="brand" href="#top" aria-label="HARUKA MIKOTO FAN ARCHIVE ホーム">
   <span class="brand-mark" aria-hidden="true">M<span>!</span></span>
-  <span class="brand-words">MIKOTO <strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span>
+  <span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span>
 </a>
 <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
 <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
@@ -411,10 +445,10 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 </div>
 <p class="weekly-data-note" id="home-weekly-status" aria-live="polite">公式再生リストの動画を読み込み中…</p>
 </section>
-<div class="home-foot"><p><strong>MIKOTO FAN ARCHIVE</strong> ／ 春歌みこと非公式ファンサイト</p><p>歌声から始まる、春歌みことの魅力への入口。</p></div>
+<div class="home-foot"><p><strong>HARUKA MIKOTO FAN ARCHIVE</strong> ／ 春歌みこと非公式ファンサイト</p><p>歌声から始まる、春歌みことの魅力への入口。</p></div>
 </div></section>
 </main>
-<iframe class="mikoto-site-frame" id="mikoto-site-frame" title="MIKOTO FAN ARCHIVE ページ表示" hidden></iframe>
+<iframe class="mikoto-site-frame" id="mikoto-site-frame" title="HARUKA MIKOTO FAN ARCHIVE ページ表示" hidden></iframe>
 <div class="mikoto-bgm-dock" id="mikoto-bgm-dock">
 <button type="button" class="mikoto-bgm-launch" id="mikoto-bgm-launch" aria-controls="mikoto-bgm-panel" aria-expanded="false">♫ BGMを聴く <span aria-hidden="true">▶</span></button>
 <section class="mikoto-bgm-panel" id="mikoto-bgm-panel" aria-label="春歌みこと YouTube BGMプレーヤー" hidden>
@@ -541,7 +575,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
       frame.hidden = true;
       frame.removeAttribute('src');
       currentRoute = null;
-      document.title = 'MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト';
+      document.title = 'HARUKA MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト';
           window.scrollTo({top:0,behavior:'instant'});
     }
   }
@@ -586,7 +620,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
       if(!doc || !doc.body || !frame.getAttribute('src')) return;
       handleLinks(doc, frame.contentWindow.location.href);
       stopBgmOnYouTubeClick(doc);
-      document.title = doc.title || 'MIKOTO FAN ARCHIVE';
+      document.title = doc.title || 'HARUKA MIKOTO FAN ARCHIVE';
     } catch (err) {
       // Local file previews can isolate iframe documents: use GitHub Pages or local HTTP.
     }

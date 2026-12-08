@@ -1,4 +1,4 @@
-# MIKOTO FAN ARCHIVE v0.8.80 — YouTube自動取得・公開設定
+# HARUKA MIKOTO FAN ARCHIVE v0.8.80 — YouTube自動取得・公開設定
 
 対象リポジトリ：https://github.com/h15170009-hub/harukamikoto-fan-archive
 公開予定URL：https://h15170009-hub.github.io/harukamikoto-fan-archive/

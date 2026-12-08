@@ -3,13 +3,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/>
-<meta name="mikoto-build" content="0.8.83"/>
+<meta name="mikoto-build" content="0.8.95"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#fffdfa" name="theme-color"/>
 <meta content="春歌みことのプロフィールと活動の歩みを紹介します。" name="description"/>
-<meta content="ABOUT | 春歌みこと非公式ファンサイト" property="og:title"/>
+<meta content="ABOUT | 春歌みこと非公式ファンサイト | HARUKA MIKOTO FAN ARCHIVE" property="og:title"/>
 <meta content="春歌みことを知っていますか？ プロフィールと活動の歩みをご紹介します。" property="og:description"/>
-<title>ABOUT | 春歌みことを知っていますか？ | MIKOTO FAN ARCHIVE</title>
+<title>ABOUT | 春歌みことを知っていますか？ | HARUKA MIKOTO FAN ARCHIVE</title>
 <style>@charset "utf-8";
 :root {
   --ink:#1d1920; --muted:#66616b; --paper:#fffdfa; --cream:#f8f3ee; --red:#e63e59;
@@ -404,6 +404,22 @@ img { max-width:100%; display:block; }
   .about-page .profile-text > .profile-description { font-size: 14px; line-height: 1.95; }
   .about-page .about-milestones .number-tile > small { font-size: 14px; }
 }
+
+/* v0.8.95 — unified HARUKA MIKOTO FAN ARCHIVE masthead */
+.brand-words{display:block;white-space:nowrap;line-height:1.12;}
+.brand-words .brand-primary{display:block;font:850 13px/1.16 Arial,sans-serif;letter-spacing:.075em;color:inherit;white-space:nowrap;}
+.brand-words strong{display:block;font:900 14px/1.12 Arial,sans-serif;letter-spacing:.085em;white-space:nowrap;}
+.brand-words small{display:block;font-size:7px;letter-spacing:.14em;margin-top:2px;white-space:nowrap;}
+.footer-brand{font-size:clamp(15px,1.7vw,21px);line-height:1.35;letter-spacing:-.015em;}
+@media (max-width:370px){
+ .brand{gap:7px;}
+ .brand-mark{font-size:27px;}
+ .brand-words .brand-primary{font-size:11px;letter-spacing:.05em;}
+ .brand-words strong{font-size:12px;letter-spacing:.07em;}
+ .brand-words small{font-size:6.5px;letter-spacing:.075em;}
+ .footer-brand{font-size:15px;}
+}
+
 </style>
 <style>/* v0.4: ABOUT / CHARM page-specific styles, loaded after style.css */
 :root { --pink-light:#ffdae1; }
@@ -863,13 +879,14 @@ img { max-width:100%; display:block; }
 }
 
 </style>
+<meta property="og:site_name" content="HARUKA MIKOTO FAN ARCHIVE">
 </head>
 <body class="subpage about-page">
 <a class="skip-link" href="#main">本文へスキップ</a>
 <div aria-hidden="true" class="scroll-progress" id="scroll-progress"></div>
 <header class="site-header" id="top">
 <div class="header-inner container">
-<a aria-label="MIKOTO FAN ARCHIVE トップへ" class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">M<span>!</span></span><span class="brand-words">MIKOTO <strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a>
+<a aria-label="HARUKA MIKOTO FAN ARCHIVE トップへ" class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a>
 <button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button>
 <nav aria-label="メインナビゲーション" class="site-nav" id="site-nav">
 <a aria-current="page" href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY <span aria-hidden="true">↗</span></a>
@@ -899,7 +916,7 @@ img { max-width:100%; display:block; }
 </div>
 <span aria-hidden="true" class="about-hero-ghost">HELLO!</span>
 </section>
-<div aria-hidden="true" class="ticker-line">MIKOTO HARUKA <span>★</span> ABOUT MIKOTO <span>★</span> SHEER MUSIC V <span>★</span> MIKOTO HARUKA</div>
+<div aria-hidden="true" class="ticker-line">HARUKA MIKOTO <span>★</span> ABOUT MIKOTO <span>★</span> SHEER MUSIC V <span>★</span> MIKOTO HARUKA</div>
 <section aria-labelledby="profile-title" class="detail-section" id="profile">
 <div class="container profile-grid">
 <div class="detail-heading-col">
@@ -1050,7 +1067,7 @@ img { max-width:100%; display:block; }
 </section>
 <section aria-label="次のページへ" class="next-page-strip"><div class="container next-strip-inner"><div><p>NEXT / CHARM</p><h2>ファンが語る、<span>3つの魅力。</span></h2></div><a aria-label="CHARMページへ" class="next-round" href="charm.html">↗</a></div></section>
 </main>
-<footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">MIKOTO <span>FAN ARCHIVE</span></a><p>歌声から始まる、春歌みことの魅力への入口。</p><small>このサイトは個人が制作する非公式ファンサイトです。<br/>春歌みこと本人・所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">BACK TO HOME ↗</a><a href="https://www.youtube.com/@mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL YOUTUBE ↗</a><a href="https://x.com/mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL X ↗</a></div></div><div class="container footer-bottom"><span>© 2026–2027 MIKOTO FAN ARCHIVE / FAN-MADE</span><span>DESIGNED WITH ♥ FOR MIKOTO</span></div></footer>
+<footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>歌声から始まる、春歌みことの魅力への入口。</p><small>このサイトは個人が制作する非公式ファンサイトです。<br/>春歌みこと本人・所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">BACK TO HOME ↗</a><a href="https://www.youtube.com/@mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL YOUTUBE ↗</a><a href="https://x.com/mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL X ↗</a></div></div><div class="container footer-bottom"><span>© 2026–2027 HARUKA MIKOTO FAN ARCHIVE / FAN-MADE</span><span>DESIGNED WITH ♥ FOR MIKOTO</span></div></footer>
 <script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
 (() => {
   'use strict';
