@@ -87,7 +87,7 @@
     <form id="birthday-message-form" class="community-form">
      <label for="birthday-nickname">ニックネーム（1〜20文字）</label><input id="birthday-nickname" name="nickname" maxlength="20" autocomplete="nickname" required placeholder="お名前・ハンドルネーム">
      <label for="birthday-message-body">お祝いメッセージ（1〜200文字）</label><textarea id="birthday-message-body" name="message" maxlength="200" required placeholder="春歌みことへのお祝いの言葉を入力"></textarea>
-     <div class="community-turnstile" id="birthday-turnstile">投稿認証の準備中…</div>
+     <div class="community-turnstile" id="birthday-turnstile">投稿認証を読み込んでいます…</div>
      <button type="submit" id="birthday-submit-button" class="button" disabled>お祝いメッセージを送信する ♡</button>
     </form>
     <p id="birthday-submit-status" class="community-status" role="status" aria-live="polite">投稿受付状況を確認中…</p>
@@ -232,14 +232,14 @@ const total=document.getElementById('birthday-message-total');
 const board=document.getElementById('birthday-board-list');
 const more=document.getElementById('birthday-board-more');
 let postingEnabled=false, widgetId=null,offset=0,widgetLoading=false,widgetInitialized=false;
-const errors={MESSAGES_CLOSED:'現在、メッセージの受付は停止しています。',INVALID_MESSAGE:'入力文字数をご確認ください。',TURNSTILE_REQUIRED:'認証が完了していません。',TURNSTILE_FAILED:'認証に失敗しました。もう一度お試しください。',MESSAGE_RATE_LIMITED:'短時間に投稿が集中しています。少し経ってからお試しください。',MESSAGE_SECURITY_NOT_CONFIGURED:'投稿機能は準備中です。',ORIGIN_OR_CONTENT_TYPE_NOT_ALLOWED:'この公開URLではまだ投稿できません。'};
+const errors={MESSAGES_CLOSED:'現在、メッセージの受付は停止しています。',INVALID_MESSAGE:'入力文字数をご確認ください。',TURNSTILE_REQUIRED:'認証が完了していません。',TURNSTILE_FAILED:'認証に失敗しました。もう一度お試しください。',MESSAGE_RATE_LIMITED:'短時間に投稿が集中しています。少し経ってからお試しください。',MESSAGE_SECURITY_NOT_CONFIGURED:'投稿認証を利用できません。時間を置いて再度お試しください。',ORIGIN_OR_CONTENT_TYPE_NOT_ALLOWED:'このページからは投稿できません。'};
 function addMessage(m){const card=document.createElement('article');card.className='board-card';const h=document.createElement('strong');h.textContent=m.nickname;const t=document.createElement('time');if(m.publishedAt){const raw=m.publishedAt;const iso=/[zZ]|[+-]\d{2}:?\d{2}$/.test(raw)?raw:raw.replace(' ','T')+'Z';const dt=new Date(iso);t.textContent=Number.isNaN(dt.getTime())?raw:dt.toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'long',day:'numeric'});}const p=document.createElement('p');p.textContent=m.message;card.append(h,t,p);board.append(card);}
 async function loadMessages(reset=true){if(reset){offset=0;board.replaceChildren();}
  try{const r=await fetch(PUBLIC_API+'/api/messages?limit=8&offset='+offset,{cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error||'表示できません');total.textContent=Number(data.total).toLocaleString('ja-JP');for(const m of data.messages)addMessage(m);offset+=data.messages.length;more.hidden=offset>=data.total;if(!offset){const p=document.createElement('p');p.className='board-empty';p.textContent='まだ公開されたメッセージはありません。最初の「おめでとう」をお待ちしています！';board.append(p);}}
  catch(e){const p=document.createElement('p');p.className='board-empty';p.textContent='メッセージの読み込みに失敗しました。';board.append(p);console.warn('Birthday messages unavailable:',e);}}
 async function init(){if(location.protocol==='file:'){status.textContent='このファイルはデザイン確認用です。投稿はGitHub Pages公開後に利用できます。';slot.textContent='ローカルHTMLでは認証を実行できません。';loadMessages();return;}
  try{const r=await fetch(PUBLIC_API+'/api/config',{cache:'no-store'}),data=await r.json();if(!r.ok)throw Error(data.error||'設定を取得できません');postingEnabled=data.messagesEnabled===true;submit.disabled=true;status.textContent=postingEnabled?'メッセージ受付中。投稿後、管理者による確認を行います。':data.schedule?.phase==='before'?'2027年1月15日 0:00（日本時間）からメッセージを受け付けます。':data.schedule?.phase==='after'?'メッセージ受付は終了しました。承認済みの投稿は引き続き閲覧できます。':'現在、メッセージ受付を一時停止しています。';
- if(!data.turnstileSiteKey){slot.textContent='投稿認証を準備中です。';return;}
+ if(!data.turnstileSiteKey){slot.textContent='投稿認証を利用できません。時間を置いて再度お試しください。';return;}
  if(!widgetLoading){widgetLoading=true;const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.onload=()=>{slot.textContent='';try{widgetId=window.turnstile.render(slot,{sitekey:data.turnstileSiteKey,action:'birthday_message'});widgetInitialized=true;submit.disabled=!postingEnabled;}catch(e){slot.textContent='認証を表示できませんでした。ページを再読み込みしてください。';submit.disabled=true;console.warn('Turnstile error',e);}};script.onerror=()=>{slot.textContent='認証を読み込めませんでした。再読み込みしてください。';submit.disabled=true;};document.head.append(script);}
  }catch(e){status.textContent='現在、投稿受付状況を確認できません。';console.warn(e);}finally{loadMessages();}}
 

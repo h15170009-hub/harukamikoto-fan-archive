@@ -586,10 +586,10 @@ img { max-width:100%; display:block; }
 })();
 </script>
 <script>
-/* LIVE & EVENTS - public read-only listing. Set EVENTS_API_URL after deployment. */
+/* LIVE & EVENTS - public read-only event listing. */
 (() => {
   'use strict';
-  const EVENTS_API_URL = 'https://mikoto-events-public.h15170009.workers.dev/api/events'; // Set with scripts/configure-public-api.mjs after deployment
+  const EVENTS_API_URL = 'https://mikoto-events-public.h15170009.workers.dev/api/events'; // Official public event API endpoint
   const list = document.getElementById('events-list');
   const updated = document.getElementById('events-updated');
   if (!list) return;
@@ -670,7 +670,7 @@ img { max-width:100%; display:block; }
     for (const item of items) list.appendChild(makeCard(item,isDemo));
   }
   if (!EVENTS_API_URL) {
-    showMessage('イベント情報は準備中です。公開API接続後、登録済みの出演予定がここに表示されます。');
+    showMessage('現在、出演予定を読み込めません。時間を置いて再度お試しください。');
     updated.textContent='開催日時は日本時間（JST）';
     return;
   }
