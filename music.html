@@ -786,6 +786,10 @@ img { max-width:100%; display:block; }
 .fan-selection-close{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid #ead9df;border-radius:100px;padding:9px 13px;color:#745768;font-size:12px;font-weight:850;white-space:nowrap;cursor:pointer}
 .fan-selection-close span{font-size:19px;line-height:1}
 .fan-selection-close:hover{border-color:var(--panel-accent);color:var(--panel-accent)}
+.fan-selection-close-footer{display:flex;justify-content:center;padding:0 30px 22px;background:#faf5f6}
+.fan-selection-close.fan-selection-close-bottom{justify-content:center;min-height:44px;min-width:220px;padding:11px 24px;font-size:13px;gap:14px;color:var(--panel-accent);border-color:var(--panel-accent)}
+.fan-selection-close.fan-selection-close-bottom:hover{background:var(--panel-accent);color:#fff}
+@media(max-width:680px){.fan-selection-close-footer{padding:0 20px 18px}.fan-selection-close.fan-selection-close-bottom{width:100%;min-width:0}}
 .fan-selection-sample{margin:21px 30px 0;padding:11px 16px;border-radius:8px;background:#fbf8f7;border:1px solid #f0e7e7;color:#897782;font-size:11px;line-height:1.8}
 .fan-selection-sample strong{color:#b14662}
 .fan-selection-items{padding:22px 30px 29px;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -1122,6 +1126,7 @@ img { max-width:100%; display:block; }
  <div class="fan-selection-sample">5カテゴリ・全34作品の選曲理由を公開しています。気になる作品はYouTubeで楽しんでください。</div>
  <ol class="fan-selection-items" id="fan-selection-items"></ol>
  <div class="fan-selection-bottom"><div><span>CURATED BY FAN / UNOFFICIAL</span><p>各カテゴリの再生リストには、歌ってみた5曲と歌枠アーカイブ1本が入ります。</p></div><span class="fan-selection-list-placeholder" id="fan-selection-playlist-placeholder" hidden></span><a id="fan-selection-playlist-link" class="fan-selection-playlist-link" href="#" target="_blank" rel="noopener noreferrer" hidden>再生リストを聴く <span aria-hidden="true">↗</span></a></div>
+ <div class="fan-selection-close-footer"><button type="button" class="fan-selection-close fan-selection-close-bottom" id="fan-selection-close-bottom" aria-label="選曲ノートを閉じる">選曲ノートを閉じる <span aria-hidden="true">×</span></button></div>
 </div>
 <div class="music-fan-foot"><span>SELECTED BY FAN / UNOFFICIAL</span><p>ここで紹介する全34作品は、サイト制作者がファンの視点で選んだ非公式のおすすめです。楽曲や歌枠への思いを綴っています。</p></div>
 </div></section><section class="music-finale"><div class="container music-finale-inner"><div><span>KEEP LISTENING</span><h2>お気に入りの<br/>一曲に出会えたら。</h2><p>もっと春歌みことの魅力を知りたい方へ。</p></div><a class="music-btn music-btn-primary" href="charm.html">春歌みことの魅力を知る <span>↗</span></a></div></section></main><footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>個人制作の非公式ファンサイト。本人・所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="charm.html">CHARM ↗</a></div></div></footer><script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
@@ -1450,7 +1455,7 @@ window.MIKOTO_FAN_SELECT={
       "title": "【 #UTAUTSURE歌枠リレー 】移ろう季節の中で、君の心をチャージするビタミンボイス！✨Singing Stream【 #春歌みこと / #VTuber 】",
       "url": "https://www.youtube.com/watch?v=fzRcIqzshfs&list=PLa1SPjyk5d-c&index=6",
       "reason": "春歌みことの「かわいい」って、何だろう？\n\nちょっぴりあざとく、思わずキュンキュンしてしまうようなみこちゃんも、もちろん可愛い！\nでも、春歌みことならではの可愛さは、もっと別のところにあるのではないかと思いました。\n\n自分の好きなことに夢中になり、思いっきりはしゃぐ無邪気な姿。\n楽しいことを全力で楽しみ、自分の気持ちに素直でいられる純粋さ。\nそんな春歌みこと自身の愛らしさこそが、彼女ならではの「かわいい」なのだと思います。\n\n平成を感じさせる電波ソング、大好きなハロウィンにウキウキしながら歌う「仮装狂騒曲」、超高音のボーカロイド曲、かわいいアニソンなど、春歌みことの個性が存分に発揮されたセトリ！\n\nそして、オリジナルソング「歌え！～5th Anniversary Ver.～」。\n原曲とはまた違った、みこちゃんらしい元気さ、明るさ、素直さがあふれるアレンジは、まさに春歌みことらしい可愛さの詰まった一曲ではないでしょうか！\n\n可愛らしい歌声はもちろん、大好きな歌を全力で楽しむ姿まで、春歌みことの魅力と可愛さがギュッと凝縮された、最高の30分間です！",
-      "reasonAside": "……っていうかハム充！！ハム充が可愛すぎるんじゃあああああ！！！\n\nしゃべってる！可愛い！！\nいろんなポーズしてる！可愛い！！\nみこちゃんの相方をしっかり務めてる！可愛い！！\nさらっと「みこと」って呼び捨てにしてる！そこがまた可愛いんじゃあああ！！\n\nなんなんだこの可愛すぎるコンビは！！！\nみこちゃんも可愛い！ハム充も可愛い！\n右を見ても左を見ても可愛い！可愛いの大渋滞！！\n\nああもう、語彙力なんて知らん！！\nんぎゃわいいいいいいい！！！"
+      "reasonAside": "……っていうかハム充！！ハム充が可愛すぎるんじゃい！！！"
     }
   ]
 },
@@ -1568,7 +1573,7 @@ window.MIKOTO_FAN_SELECT={
  'use strict';
  const panel=document.getElementById('fan-selection-panel');
  const list=document.getElementById('fan-selection-items');
- const close=document.getElementById('fan-selection-close');
+ const closeButtons=panel.querySelectorAll('.fan-selection-close');
  const buttons=[...document.querySelectorAll('[data-open-fan]')];
  const data=window.MIKOTO_FAN_SELECT;
  const yt=(value)=>{if(typeof value!=='string'||!value.trim())return null;try{const u=new URL(value);return u.protocol==='https:'&&['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtu.be'].includes(u.hostname)?u.href:null;}catch{return null;}};
@@ -1695,7 +1700,7 @@ window.MIKOTO_FAN_SELECT={
   window.scrollTo({top:window.scrollY+rect.top-wanted,behavior:'instant'});
  }
  buttons.forEach(b=>b.addEventListener('click',()=>setOpen(b.dataset.openFan,b)));
- close.addEventListener('click',()=>{const active=buttons.find(b=>b.getAttribute('aria-expanded')==='true');hide(active);});
+ closeButtons.forEach(close=>close.addEventListener('click',()=>{const active=buttons.find(b=>b.getAttribute('aria-expanded')==='true');hide(active);}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){const active=buttons.find(b=>b.getAttribute('aria-expanded')==='true');hide(active);}});
  document.querySelectorAll('.fan-playlist-status').forEach(st=>{const c=data[st.dataset.playlistKey];if(c&&playlist(c.playlistUrl)){st.textContent='選曲ノート公開中';st.classList.add('is-ready');}});
  // Add external links to each confirmed playlist.
