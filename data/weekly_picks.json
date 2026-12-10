@@ -1,6 +1,25 @@
 {
-  "status": "pending",
+  "status": "ready",
   "playlistId": "PLH5YqDbnJYhFlowABgehNdtG1Vkd4U43j",
-  "updatedAt": null,
-  "videos": []
+  "updatedAt": "2026-12-10T11:52:37Z",
+  "videos": [
+    {
+      "id": "cHZiH07QbkY",
+      "title": "【紅白】津軽海峡・冬景色 - 石川さゆり ／ 春歌みこと cover【演歌 歌ってみた】",
+      "thumbnail": "https://i.ytimg.com/vi/cHZiH07QbkY/hqdefault.jpg",
+      "viewCount": 59226
+    },
+    {
+      "id": "JD-Vyv5MzUo",
+      "title": "好き！雪！本気マジック／春歌みこと cover【歌ってみた】",
+      "thumbnail": "https://i.ytimg.com/vi/JD-Vyv5MzUo/hqdefault.jpg",
+      "viewCount": 3595
+    },
+    {
+      "id": "GtJcbnl3edw",
+      "title": "【禊】真冬に滝行をしてきました。 【春歌みこと/VTuber】",
+      "thumbnail": "https://i.ytimg.com/vi/GtJcbnl3edw/hqdefault.jpg",
+      "viewCount": 2175
+    }
+  ]
 }
