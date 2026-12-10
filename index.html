@@ -93,19 +93,19 @@ button,a {-webkit-tap-highlight-color:transparent;}
 .weekly-video-meta h4{color:#241b26;line-height:1.5;font-size:clamp(10px,.87vw,12px);margin:5px 0 5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere;}
 .weekly-video-meta p{color:#aa4363;font:800 10px/1.4 Arial,sans-serif;margin:0;}
 .weekly-data-note{margin:7px 0 0;color:#8d6777;font-size:9px;line-height:1.5;}
-.home-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:144px;color:#b59cae;font-size:10px;letter-spacing:.05em;}
+.home-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:210px;color:#b59cae;font-size:10px;letter-spacing:.05em;}
 .home-foot strong{color:#ead1da;font-weight:800;}
 .home-foot p{margin:0;}
 /* Discreet, opt-in BGM UI: no intrusive initial consent card. */
 .mikoto-bgm-dock{position:fixed;right:16px;bottom:14px;z-index:310;max-width:calc(100vw - 24px);}
 .mikoto-bgm-launch{border:1px solid #f29cb4;background:#e7456d;border-radius:999px;padding:10px 15px;color:white;font-family:inherit;font-weight:850;font-size:12px;line-height:1.4;display:flex;align-items:center;gap:8px;box-shadow:0 8px 25px #38101f55;}
 .mikoto-bgm-launch:hover{background:#f6577a;}
-.mikoto-bgm-panel{background:#fffafc;color:#31212b;border:1px solid #f4b4c7;border-radius:14px;box-shadow:0 14px 50px #0006;width:355px;max-width:calc(100vw - 22px);padding:12px;}
+.mikoto-bgm-panel{background:#fffafc;color:#31212b;border:1px solid #f4b4c7;border-radius:14px;box-shadow:0 14px 50px #0006;width:360px;max-width:calc(100vw - 32px);padding:12px;max-height:calc(100dvh - 30px);overflow:auto;}
 .mikoto-bgm-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px;}
 .mikoto-bgm-heading-kicker{color:#c34462;font:900 9px/1.4 Arial,sans-serif;letter-spacing:.12em;}
 .mikoto-bgm-heading-title{font-size:13px;margin:3px 0 0;line-height:1.5;}
-.mikoto-bgm-close{border:1px solid #e6bbc7;background:white;color:#673246;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:850;}
-.mikoto-bgm-video{height:190px;border-radius:8px;background:#19131b;overflow:hidden;}
+.mikoto-bgm-close{flex-shrink:0;white-space:nowrap;border:1px solid #e6bbc7;background:white;color:#673246;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:850;}
+.mikoto-bgm-video{height:200px;border-radius:8px;background:#19131b;overflow:hidden;}
 .mikoto-bgm-video iframe{display:block;border:0;width:100%;height:100%;}
 .mikoto-bgm-foot{display:flex;justify-content:space-between;gap:9px;align-items:center;margin-top:8px;}
 .mikoto-bgm-foot-note{color:#6d5a65;font-size:10px;line-height:1.4;margin:0;}
@@ -169,7 +169,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   .weekly-video-card a{grid-template-columns:40% 1fr;min-height:110px;}
   .weekly-video-thumb{min-height:108px;}
   .weekly-video-meta h4{font-size:12px;}
-  .home-foot{display:block;padding:2px 110px 2px 0;font-size:9px;line-height:1.8;}
+  .home-foot{display:block;padding:2px 174px 2px 0;font-size:9px;line-height:1.8;}
   .home-foot p{margin:0 0 3px;}
   .mikoto-bgm-dock{right:9px;bottom:9px;}
   .mikoto-bgm-launch{padding:9px 13px;}
@@ -450,11 +450,11 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 </main>
 <iframe class="mikoto-site-frame" id="mikoto-site-frame" title="HARUKA MIKOTO FAN ARCHIVE ページ表示" hidden></iframe>
 <div class="mikoto-bgm-dock" id="mikoto-bgm-dock">
-<button type="button" class="mikoto-bgm-launch" id="mikoto-bgm-launch" aria-controls="mikoto-bgm-panel" aria-expanded="false">♫ BGMを聴く <span aria-hidden="true">▶</span></button>
-<section class="mikoto-bgm-panel" id="mikoto-bgm-panel" aria-label="春歌みこと YouTube BGMプレーヤー" hidden>
-<div class="mikoto-bgm-heading"><div><div class="mikoto-bgm-heading-kicker">MIKOTO MUSIC · LOOP</div><h2 class="mikoto-bgm-heading-title" id="mikoto-bgm-song-title">歌え！ / 春歌みこと</h2></div><button type="button" class="mikoto-bgm-close" id="mikoto-bgm-close" aria-label="再生を停止して閉じる">× 停止</button></div>
+<button type="button" class="mikoto-bgm-launch" id="mikoto-bgm-launch" aria-controls="mikoto-bgm-panel" aria-expanded="false">♫ オリジナル曲を聴く <span aria-hidden="true">▶</span></button>
+<section class="mikoto-bgm-panel" id="mikoto-bgm-panel" aria-label="春歌みこと オリジナル曲プレーヤー" hidden>
+<div class="mikoto-bgm-heading"><div><div class="mikoto-bgm-heading-kicker">ORIGINAL SONGS · SHUFFLE</div><h2 class="mikoto-bgm-heading-title" id="mikoto-bgm-song-title">オリジナル曲</h2></div><button type="button" class="mikoto-bgm-close" id="mikoto-bgm-close" aria-label="再生を停止して閉じる">× 停止</button></div>
 <div class="mikoto-bgm-video" id="mikoto-bgm-video"></div>
-<div class="mikoto-bgm-foot"><p class="mikoto-bgm-foot-note">操作して再生。ページ間でも継続します。</p><a class="mikoto-bgm-youtube" id="mikoto-bgm-youtube-link" href="https://www.youtube.com/watch?v=-im74RG0jO0" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a></div>
+<div class="mikoto-bgm-foot"><p class="mikoto-bgm-foot-note" id="mikoto-bgm-status" role="status">再生リストを読み込み中…</p><a class="mikoto-bgm-youtube" id="mikoto-bgm-youtube-link" href="https://www.youtube.com/playlist?list=PLH5YqDbnJYhGRQdF_2ocOddpPXlBnRb1b" target="_blank" rel="noopener noreferrer">再生リストを開く ↗</a></div>
 </section>
 </div>
 <script>(() => {
@@ -507,9 +507,8 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 <script id="mikoto-bgm-script">
 (() => {
   'use strict';
-  const BGM_VIDEO_ID = '-im74RG0jO0';
-  const BGM_SONG_TITLE = '歌え！ / 春歌みこと';
-  const BGM_WATCH_URL = 'https://www.youtube.com/watch?v=-im74RG0jO0&list=PLH5YqDbnJYhGRQdF_2ocOddpPXlBnRb1b';
+  const ORIGINAL_PLAYLIST_ID = 'PLH5YqDbnJYhGRQdF_2ocOddpPXlBnRb1b';
+  const BGM_WATCH_URL = `https://www.youtube.com/playlist?list=${ORIGINAL_PLAYLIST_ID}`;
   const launch = document.getElementById('mikoto-bgm-launch');
   const panel = document.getElementById('mikoto-bgm-panel');
   const close = document.getElementById('mikoto-bgm-close');
@@ -518,33 +517,111 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   const link = document.getElementById('mikoto-bgm-youtube-link');
   const frame = document.getElementById('mikoto-site-frame');
   const routes = new Set(['about.html','charm.html','music.html','history.html','guide.html','birthday.html']);
-  title.textContent = BGM_SONG_TITLE;
+  const status = document.getElementById('mikoto-bgm-status');
+  const setStatus = text => { status.textContent = text; };
   link.href = BGM_WATCH_URL;
-
-  function openPlayer() {
-    if (!panel.hidden) return;
-    panel.hidden = false;
-    launch.hidden = true;
-    launch.setAttribute('aria-expanded', 'true');
-    const video = document.createElement('iframe');
-    // One specified video loops; the original playlist URL is kept only as the YouTube link.
-    const id = encodeURIComponent(BGM_VIDEO_ID);
-    video.src = `https://www.youtube.com/embed/${id}?autoplay=1&loop=1&playlist=${id}&playsinline=1&rel=0`;
-    video.title = `${BGM_SONG_TITLE} - YouTube 動画をループ再生`;
-    video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    video.referrerPolicy = 'strict-origin-when-cross-origin';
-    video.allowFullscreen = true;
-    slot.replaceChildren(video);
+  let player = null, session = 0, apiPromise = null, timeout = null, poll = null;
+  let initialIndex = null;
+  // Load the official player only after the visitor explicitly opts in.
+  function loadPlayerApi() {
+    if (window.YT && typeof window.YT.Player === 'function') return Promise.resolve();
+    if (apiPromise) return apiPromise;
+    apiPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      const timer = setTimeout(() => { script.remove(); reject(new Error('API timeout')); }, 15000);
+      window.onYouTubeIframeAPIReady = () => { clearTimeout(timer); resolve(); };
+      script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error('API unavailable')); };
+      document.head.appendChild(script);
+    }).catch(err => { apiPromise = null; throw err; });
+    return apiPromise;
+  }
+  function clearTimers() {
+    clearTimeout(timeout); clearInterval(poll); timeout = poll = null;
   }
   function closePlayer() {
+    session++;
+    clearTimers();
+    if (player) { try { player.destroy(); } catch (_) {} }
+    player = null;
+    initialIndex = null;
     slot.replaceChildren();
     panel.hidden = true;
     launch.hidden = false;
     launch.setAttribute('aria-expanded', 'false');
   }
+  async function openPlayer() {
+    if (!panel.hidden) return;
+    const token = ++session;
+    const active = () => token === session && !panel.hidden && !document.hidden;
+    let started = false, shuffled = false;
+    panel.hidden = false;
+    launch.hidden = true;
+    launch.setAttribute('aria-expanded', 'true');
+    title.textContent = 'オリジナル曲';
+    setStatus('再生リストを読み込み中…');
+    try {
+      await loadPlayerApi();
+      if (!active()) return;
+      const mount = document.createElement('div');
+      slot.replaceChildren(mount);
+      const vars = { autoplay:0, controls:1, playsinline:1, rel:0, listType:'playlist', list:ORIGINAL_PLAYLIST_ID };
+      if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+      function startRandom(p) {
+        if (!active() || started) return;
+        const ids = p.getPlaylist();
+        if (!Array.isArray(ids) || !ids.length) return;
+        started = true;
+        clearTimers();
+        initialIndex = Math.floor(Math.random() * ids.length);
+        p.setLoop(true);
+        // Pick the first track uniformly; shuffle the remaining playlist once it starts.
+        p.playVideoAt(initialIndex);
+        setStatus('ランダムに選曲しました。再生されない場合は動画の再生ボタンを押してください。');
+      }
+      timeout = setTimeout(() => {
+        if (!active() || started) return;
+        clearTimers();
+        setStatus('再生リストを取得できませんでした。停止して再試行するか、YouTubeで開いてください。');
+      }, 18000);
+      player = new YT.Player(mount, {
+        width:'100%', height:'100%', playerVars:vars,
+        events:{
+          onReady(e) {
+            if (!active() || !timeout || started) return;
+            poll = setInterval(() => startRandom(e.target), 250);
+            e.target.cuePlaylist({listType:'playlist', list:ORIGINAL_PLAYLIST_ID});
+          },
+          onStateChange(e) {
+            if (!active()) return;
+            if (e.data === 5 && !started) startRandom(e.target);
+            if (e.data === 1 && started) {
+              if (!shuffled) { e.target.setShuffle(true); shuffled = true; }
+              setStatus('シャッフル再生中・サイト内のページ移動でも継続します。');
+            }
+            if (e.data === 2) setStatus('一時停止中。動画の再生ボタンで再開できます。');
+          },
+          onAutoplayBlocked() {
+            if (active()) setStatus('自動再生が制限されています。動画の再生ボタンを押してください。');
+          },
+          onError() {
+            if (!active()) return;
+            clearTimers();
+            setStatus('再生できない動画があります。プレーヤーで別の曲を選ぶか、YouTubeで開いてください。');
+          }
+        }
+      });
+    } catch (_) {
+      if (!active()) return;
+      clearTimers();
+      setStatus('プレーヤーを読み込めませんでした。停止して再試行するか、YouTubeで開いてください。');
+    }
+  }
   launch.addEventListener('click', openPlayer);
-  close.addEventListener('click', closePlayer);
+  close.addEventListener('click', () => { closePlayer(); launch.focus({preventScroll:true}); });
   document.addEventListener('keydown', e => {if(e.key === 'Escape' && !panel.hidden) closePlayer()});
+  // Do not play an unseen YouTube player when the visitor switches tabs/apps.
+  document.addEventListener('visibilitychange', () => { if(document.hidden && !panel.hidden) closePlayer(); });
 
   // Experimental persistent listening mode: keep the YouTube iframe in the
   // HOME top-level document and show other independent HTML pages in a same-origin frame.
@@ -628,7 +705,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   window.addEventListener('popstate',()=>routeTo(routeFromLocation(), false));
   if(routeFromLocation()) routeTo(routeFromLocation(),false);
   // Availability for local testing without external YouTube requests.
-  window.MIKOTO_BGM_TEST = {get selectedVideoId(){return BGM_VIDEO_ID}, get currentPage(){return currentRoute}};
+  window.MIKOTO_BGM_TEST = {get playlistId(){return ORIGINAL_PLAYLIST_ID}, get initialIndex(){return initialIndex}, get currentPage(){return currentRoute}};
 })();
 </script>
 </body></html>
