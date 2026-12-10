@@ -3,7 +3,7 @@
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>MUSIC | HARUKA MIKOTO FAN ARCHIVE</title>
 <meta property="og:title" content="MUSIC | 春歌みことの歌・動画 | HARUKA MIKOTO FAN ARCHIVE">
-<meta name="mikoto-build" content="0.8.95"/>
+<meta name="mikoto-build" content="0.8.99"/>
 <meta content="春歌みことのオリジナル曲・歌ってみた・歌枠を紹介。公式動画へのリンクと、ファンが選んだ全34作品の選曲理由を掲載しています。" name="description"/>
 <style>@charset "utf-8";
 :root {
@@ -1022,6 +1022,37 @@ img { max-width:100%; display:block; }
 }
 </style>
 <meta property="og:site_name" content="HARUKA MIKOTO FAN ARCHIVE">
+
+<style id="music-v0899-ui">
+/* v0.8.99 — simplify hero and keep the existing section shortcuts directly below it. */
+@media(min-width:781px){
+ .music-page .music-hero-grid{min-height:400px}
+}
+@media(max-width:780px){
+ .music-page .music-hero-grid{padding-block:16px 24px}
+ .music-page .music-hero-copy{padding:16px 0 16px}
+ .music-page .music-breadcrumb{margin-bottom:26px}
+ .music-page .music-hero-copy>p:not(.music-breadcrumb):not(.music-eyebrow){margin-bottom:0}
+}
+/* Native details/summary: no separate JS state, keyboard-accessible and independent per song. */
+.music-page .fan-selection-item .fan-song-notes{width:100%;min-width:0;margin-top:2px;border:1px solid #ebdce3;background:#fffafd;border-radius:8px;overflow:hidden}
+.music-page .fan-song-notes-trigger{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;color:var(--panel-accent);font-size:13px;font-weight:900;cursor:pointer;list-style:none;min-height:44px;transition:background .18s}
+.music-page .fan-song-notes-trigger::-webkit-details-marker{display:none}
+.music-page .fan-song-notes-trigger::marker{content:""}
+.music-page .fan-song-notes-trigger:hover{background:var(--panel-pale)}
+.music-page .fan-song-notes-trigger:focus-visible{outline:3px solid var(--panel-accent);outline-offset:-3px}
+.music-page .fan-song-notes-trigger .fan-song-notes-close{display:none}
+.music-page .fan-song-notes[open] .fan-song-notes-trigger .fan-song-notes-open{display:none}
+.music-page .fan-song-notes[open] .fan-song-notes-trigger .fan-song-notes-close{display:inline}
+.music-page .fan-song-notes-chevron{display:inline-block;flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transition:transform .2s;transform:rotate(45deg) translateY(-2px)}
+.music-page .fan-song-notes[open] .fan-song-notes-chevron{transform:rotate(225deg) translateY(-2px)}
+.music-page .fan-song-notes .fan-selection-reason-block{border-top:1px solid #eadde3;margin:0;padding:15px 16px 17px;background:#fff}
+.music-page .fan-song-notes .fan-selection-reason-block .fan-selection-reason{margin-bottom:0}
+@media(max-width:680px){
+ .music-page .fan-song-notes-trigger{padding:13px 14px;font-size:13px}
+ .music-page .fan-song-notes .fan-selection-reason-block{padding:15px 14px 17px}
+}
+</style>
 </head>
 <body class="subpage music-page"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main id="main">
 <section class="music-hero"><div class="container music-hero-grid"><div class="music-hero-copy">
@@ -1029,7 +1060,7 @@ img { max-width:100%; display:block; }
 <p class="music-eyebrow">HARUKA MIKOTO FAN ARCHIVE / MUSIC</p>
 <h1>その歌声を、<br/><em>聴いて！</em></h1>
 <p>力強く、かわいく、時に優しく。<br/>オリジナル曲から歌ってみた、歌枠やライブまで。<br/>春歌みことの多彩な歌声から、あなたの心に残る一曲を見つけてください。</p>
-<div class="music-hero-actions"><a class="music-btn music-btn-primary" href="#originals">オリジナル曲を聴く <span>↓</span></a><a class="music-btn music-btn-outline" href="#fan-select">ファンのおすすめへ <span>↓</span></a></div>
+
 </div><div aria-hidden="true" class="music-hero-art"><div class="music-vinyl"><div class="music-vinyl-center"><span class="vinyl-label-overline">HARUKA</span><strong>MIKOTO</strong><span class="vinyl-label-sub">MUSIC ARCHIVE</span><i class="vinyl-spindle"></i></div></div><span class="music-hero-note note-a">♫</span><span class="music-hero-note note-b">♪</span><span class="music-hero-ghost">SING.</span></div></div></section>
 <div aria-label="ページ内の移動" class="music-shortcuts container"><a href="#originals">01 <strong>オリジナル曲</strong></a><a href="#covers">02 <strong>歌ってみた</strong></a><a href="#fan-select">03 <strong>ファンのおすすめ</strong></a></div>
 <section class="music-weekly-spotlight" aria-label="公式プレイリスト 今週のおすすめ3選">
@@ -1614,21 +1645,55 @@ window.MIKOTO_FAN_SELECT={
    if(videoId && target){
     li.append(createExternalThumbnail(videoId,item.title||'動画',target),el('p','fan-video-hint','▶ サムネイルをクリックするとYouTubeが新しいタブで開きます。'));
    }
-   li.append(reasonBlock,foot);list.append(li);
+   // Keep the FAN'S FAVORITES finale's standalone typography; other notes open independently.
+   if(item.featureQuote){
+    li.append(reasonBlock,foot);
+   }else{
+    const notes=el('details','fan-song-notes');
+    const summary=el('summary','fan-song-notes-trigger');
+    const labelOpen=el('span','fan-song-notes-open','選曲理由を読む');
+    const labelClose=el('span','fan-song-notes-close','選曲理由を閉じる');
+    const symbol=el('span','fan-song-notes-chevron');symbol.setAttribute('aria-hidden','true');
+    summary.append(labelOpen,labelClose,symbol);
+    notes.append(summary,reasonBlock);
+    li.append(notes,foot);
+   }
+   list.append(li);
   });
   const link=document.getElementById('fan-selection-playlist-link');
   const place=document.getElementById('fan-selection-playlist-placeholder');
   const url=playlist(c.playlistUrl);
   if(url){link.href=url;link.textContent='再生リストを開く ↗';link.hidden=false;place.hidden=true;}else{link.hidden=true;place.hidden=true;}
  }
+ // v0.9.0: remember the opening button's viewport position, not the panel's position.
+ let returnPosition=null;
+ let openFrame=0;
  function setOpen(key,origin){
   const already=panel.hidden===false&&panel.dataset.theme===key;
   if(already){hide(origin);return;}
+  if(!data[key]||!Array.isArray(data[key].items))return;
+  returnPosition={button:origin,top:origin.getBoundingClientRect().top};
+  cancelAnimationFrame(openFrame);
   render(key);panel.hidden=false;
   buttons.forEach(b=>{const active=b.dataset.openFan===key;b.setAttribute('aria-expanded',String(active));b.textContent=active?'選曲ノートを閉じる':(b.dataset.openFan==='favorites'?'10選と選曲理由を見る':'6選と選曲理由を見る');const arrow=el('span','','↓');arrow.setAttribute('aria-hidden','true');b.append(' ',arrow);});
-  requestAnimationFrame(()=>{panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+  openFrame=requestAnimationFrame(()=>{openFrame=0;if(!panel.hidden&&panel.dataset.theme===key)panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});
  }
- function hide(origin){panel.hidden=true;panel.removeAttribute('data-theme');buttons.forEach(b=>{b.setAttribute('aria-expanded','false');b.textContent=b.dataset.openFan==='favorites'?'10選と選曲理由を見る':'6選と選曲理由を見る';const ar=el('span','','↓');ar.setAttribute('aria-hidden','true');b.append(' ',ar);});if(origin)origin.focus({preventScroll:true});}
+ function hide(origin){
+  cancelAnimationFrame(openFrame);openFrame=0;
+  const saved=returnPosition;returnPosition=null;
+  panel.hidden=true;panel.removeAttribute('data-theme');
+  buttons.forEach(b=>{b.setAttribute('aria-expanded','false');b.textContent=b.dataset.openFan==='favorites'?'10選と選曲理由を見る':'6選と選曲理由を見る';const ar=el('span','','↓');ar.setAttribute('aria-hidden','true');b.append(' ',ar);});
+  const target=saved?.button||origin;
+  if(!target||!target.isConnected)return;
+  target.focus({preventScroll:true});
+  const rect=target.getBoundingClientRect();
+  const header=document.querySelector('.site-header');
+  const headerBottom=header?Math.max(0,header.getBoundingClientRect().bottom):0;
+  const minTop=Math.min(headerBottom+12,Math.max(0,window.innerHeight-rect.height));
+  const maxTop=Math.max(minTop,window.innerHeight-rect.height-12);
+  const wanted=saved?Math.max(minTop,Math.min(saved.top,maxTop)):minTop;
+  window.scrollTo({top:window.scrollY+rect.top-wanted,behavior:'instant'});
+ }
  buttons.forEach(b=>b.addEventListener('click',()=>setOpen(b.dataset.openFan,b)));
  close.addEventListener('click',()=>{const active=buttons.find(b=>b.getAttribute('aria-expanded')==='true');hide(active);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){const active=buttons.find(b=>b.getAttribute('aria-expanded')==='true');hide(active);}});
