@@ -7,7 +7,7 @@ p=argparse.ArgumentParser()
 p.add_argument('--site',type=Path,required=True)
 a=p.parse_args()
 root=a.site
-pages=['index.html','about.html','charm.html','guide.html','history.html','music.html','birthday.html']
+pages=['index.html','about.html','charm.html','guide.html','history.html','music.html','birthday.html','kotomi.html','kotomi-about.html']
 required=[*pages,'data/weekly_picks.json','data/cover_top3.json',
           'assets/history/koaku_profile.webp','assets/history/lara_profile.webp',
           'assets/history/yukko_profile.webp','assets/history/kasumi_profile.webp',
@@ -25,4 +25,8 @@ for pg in pages:
         # Every referenced local image must be included in build.
         if not (root/ref).is_file():
             raise ValueError(f'Broken local asset: {pg} -> {ref}')
+for pg, target in [('history.html','kotomi.html'), ('kotomi.html','kotomi-about.html'), ('kotomi-about.html','kotomi.html')]:
+    html=(root/pg).read_text(encoding='utf-8')
+    if not re.search(r'href=["\']'+re.escape(target)+r'["\']',html):
+        raise ValueError(f'Missing hidden page link: {pg} -> {target}')
 print('Site validation passed:',len(pages),'pages and JSONs present')
