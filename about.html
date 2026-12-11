@@ -880,6 +880,17 @@ img { max-width:100%; display:block; }
 
 </style>
 <meta property="og:site_name" content="HARUKA MIKOTO FAN ARCHIVE">
+
+<style id="back-to-top-style">
+/* v0.9.10: page-local scroll control, separate from the HOME BGM dock */
+.site-back-to-top{position:fixed;left: max(16px, env(safe-area-inset-left));bottom: max(16px, env(safe-area-inset-bottom));z-index:140;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;height:54px;padding:0;border:1px solid #ffffffba;border-radius:14px;background:#b72f50;color:#fff;box-shadow:0 5px 18px #0003;font:800 10px/1.15 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:opacity .18s,transform .18s;touch-action:manipulation}
+.site-back-to-top[hidden],html.mikoto-subpage-active .site-back-to-top{display:none!important}
+.site-back-to-top:hover{transform:translateY(-3px)}
+.site-back-to-top:focus-visible{outline:3px solid #b72f50;outline-offset:4px}
+.site-back-to-top svg{display:block;width:22px;height:22px;flex:none}
+@media(max-width:560px){.site-back-to-top{left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.site-back-to-top{transition:none}}
+</style>
 </head>
 <body class="subpage about-page">
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -1106,6 +1117,20 @@ img { max-width:100%; display:block; }
   window.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', schedule);
   onScroll();
+})();
+</script>
+
+<button type="button" class="site-back-to-top" id="site-back-to-top" aria-label="ページの一番上へ戻る" title="ページの一番上へ戻る" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14l7-7 7 7"/><path d="M12 7v12"/></svg><span aria-hidden="true">TOP</span></button>
+<script id="back-to-top-script">
+(() => {
+  const button=document.getElementById('site-back-to-top');
+  if(!button)return;
+  let scheduled=false;
+  const refresh=()=>{scheduled=false;const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);button.hidden=max<=0||window.scrollY<Math.min(280,Math.max(1,max/2));};
+  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(refresh);}};
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('pageshow',refresh);
+  button.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+  refresh();
 })();
 </script>
 </body>
