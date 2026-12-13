@@ -2,7 +2,7 @@
 
 
 <html lang="ja"><head><meta charset="utf-8"/>
-<meta name="mikoto-build" content="0.8.95"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>FAN GUIDE | 春歌みこと 非公式ファンサイト | HARUKA MIKOTO FAN ARCHIVE</title><meta content="春歌みことの歌・配信・最新情報・FANBOXに迷わずアクセスできる、非公式ファンサイトのリンクポータル。" name="description"/><meta content="FAN GUIDE | HARUKA MIKOTO FAN ARCHIVE" property="og:title"/><meta content="歌を聴く、配信を見る、最新情報を追う、FANBOXを読む。好きな入口から春歌みことを楽しもう！" property="og:description"/><style>@charset "utf-8";
+<meta name="mikoto-build" content="0.9.19"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>FAN GUIDE | 春歌みこと 非公式ファンサイト | HARUKA MIKOTO FAN ARCHIVE</title><meta content="春歌みことの歌・配信・最新情報・FANBOXに迷わずアクセスできる、非公式ファンサイトのリンクポータル。" name="description"/><meta content="FAN GUIDE | HARUKA MIKOTO FAN ARCHIVE" property="og:title"/><meta content="歌を聴く、配信を見る、最新情報を追う、FANBOXを読む。好きな入口から春歌みことを楽しもう！" property="og:description"/><style>@charset "utf-8";
 :root {
   --ink:#1d1920; --muted:#66616b; --paper:#fffdfa; --cream:#f8f3ee; --red:#e63e59;
   --red-deep:#c72849; --border:#e7e2e3; --black:#19171d; --max:1180px;
@@ -490,6 +490,76 @@ img { max-width:100%; display:block; }
 @media(max-width:560px){.site-back-to-top{left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.site-back-to-top{transition:none}}
 </style>
+<style>
+/* v0.9.19 FAN GUIDE: compact entry-first layout */
+.guide-portal section[id]{scroll-margin-top:12px}
+.guide-portal .portal-hero-inner{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);min-height:0;gap:clamp(24px,5vw,72px);padding-block:26px 30px}
+.portal-quick{min-width:0;display:grid;gap:0;padding:15px 20px 8px;background:#fffdfc;border:1px solid #ead4da;border-radius:15px;box-shadow:0 9px 25px #84314f09}
+.portal-quick-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 10px;color:#a63b56;font:850 10px/1.3 Arial,sans-serif;letter-spacing:.15em}
+.portal-quick-mark{font:900 18px/1 Arial,sans-serif;letter-spacing:-.05em;color:#be4c67}
+.portal-quick a{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #eddee2;padding:9px 4px;min-height:48px;color:#a63352;transition:background .2s}
+.portal-quick a:hover{background:#fff1f4}
+.portal-quick a>span:first-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.portal-quick a small{font:800 9px/1.4 Arial,sans-serif;letter-spacing:.08em;color:#a63b56;min-width:114px}
+.portal-quick a strong{font-size:13px;color:#352831;line-height:1.5}
+.portal-quick a>span:last-child{font-weight:900;font-size:17px;flex:none}
+.guide-portal .portal-section{padding-block:32px 26px}
+.guide-portal .portal-section-header{margin-bottom:18px}
+.guide-portal .portal-section-header>p{max-width:420px;color:#66555e;line-height:1.7}
+.guide-portal .portal-grid{gap:14px}
+.guide-portal .portal-card{border-radius:13px}
+.guide-portal .portal-watch{border-color:#d65b79;box-shadow:0 7px 20px #a5325314}
+.guide-portal .portal-card-main{padding:19px 19px 16px}
+.guide-portal .portal-card-body{gap:14px;padding:16px 0 20px}
+.guide-portal .portal-icon-wrap{flex-basis:60px;width:60px;height:60px;border-radius:14px}
+.guide-portal .portal-icon-wrap svg{width:34px;height:34px}
+.guide-portal .portal-card-copy strong{font-size:clamp(20px,2vw,25px)}
+.guide-portal .portal-card-copy>span{font-size:13px;line-height:1.75}
+.guide-portal .portal-card-foot{gap:6px;flex-wrap:wrap}
+.guide-portal .portal-card-tag{font-size:9px}
+.guide-portal .portal-cta-label{white-space:normal}
+.guide-portal .portal-card-index>span{margin-left:4px;letter-spacing:.08em}
+.guide-portal .portal-support-note{color:#735f69}
+.guide-portal .events-section{padding:6px 0 32px}
+.guide-portal .events-panel{padding:25px 28px;border-radius:14px}
+.guide-portal .events-intro{margin-bottom:16px}
+.guide-portal .events-intro h2{font-size:clamp(25px,3vw,35px);margin-bottom:8px}
+.guide-portal .events-intro h2 em{display:inline-block;white-space:nowrap}
+.guide-portal .events-empty{margin:0;padding:17px 19px}
+.guide-portal .portal-hashtags{margin-bottom:28px}
+.guide-portal .portal-more{padding-block:25px 36px}
+@media(min-width:1100px){
+ .guide-portal .portal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .guide-portal .portal-card-body{flex-direction:column;align-items:flex-start;gap:14px;padding:14px 0 18px}
+ .guide-portal .portal-card-copy{gap:7px}
+ .guide-portal .portal-desktop-break{display:none}
+ .guide-portal .portal-card-foot{align-items:flex-start;flex-direction:column;gap:7px}
+ .guide-portal .portal-cta-label{text-align:left}
+}
+@media(max-width:920px){.guide-portal .portal-hero-inner{gap:20px}.portal-quick{padding-inline:15px}.portal-quick a>span:first-child{gap:3px;flex-direction:column;align-items:flex-start}.portal-quick a small{min-width:0}}
+@media(max-width:720px){
+ .guide-portal .portal-hero-inner{grid-template-columns:1fr;gap:18px;padding-block:22px 23px}
+ .guide-portal .portal-hero h1{font-size:clamp(36px,9vw,52px)}
+ .portal-quick{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;padding:12px 14px 5px}
+ .portal-quick-head{grid-column:1/-1;padding-bottom:8px}
+ .portal-quick a{padding:8px 1px;gap:4px;min-height:52px}
+ .portal-quick a strong{font-size:12px;overflow-wrap:anywhere}
+ .portal-quick a small{font-size:8px}
+ .guide-portal .portal-section{padding-block:25px 22px}
+ .guide-portal .portal-section-header>p{margin-top:8px}
+ .guide-portal .events-section{padding-bottom:25px}
+ .guide-portal .events-panel{padding:20px 16px}
+ .guide-portal .portal-card-main{padding:15px 16px 13px}
+ .guide-portal .portal-card-body{padding:11px 0 14px}
+ .guide-portal .portal-arrow{width:30px;height:30px;font-size:18px}
+ .guide-portal .portal-card-foot{padding-top:10px}
+ .guide-portal .portal-card-copy strong{font-size:22px}
+ .guide-portal .portal-card-copy>span{font-size:12px}
+ .guide-portal .portal-desktop-break{display:none}
+}
+@media(max-width:370px){.guide-portal .portal-card-copy strong{font-size:20px}.guide-portal .portal-icon-wrap{width:50px;height:50px;flex-basis:50px}.guide-portal .portal-icon-wrap svg{width:29px;height:29px}}
+@media(prefers-reduced-motion:reduce){.portal-quick a{transition:none}}
+</style>
 </head><body class="subpage review-subpage"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="history.html">HISTORY</a><a aria-current="page" href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main class="guide-portal" id="main">
 <section aria-labelledby="guide-main-title" class="portal-hero">
 <div class="container portal-hero-inner">
@@ -500,34 +570,21 @@ img { max-width:100%; display:block; }
 <p class="portal-hero-lead">歌も、配信も、日々の活動も。<br/>気になるところから、のぞいてみよう。</p>
 <p class="portal-fan-caption">※「みこ充」は、春歌みことのファンネームです。</p>
 </div>
-<div aria-hidden="true" class="portal-hero-visual">
-<span class="portal-circle-outer"></span><span class="portal-circle-mid"></span><span class="portal-circle-dot dot-a"></span><span class="portal-circle-dot dot-b"></span>
-<span class="portal-visual-star star-one">✦</span><span class="portal-visual-star star-two">✧</span>
-<span class="portal-visual-number"><span>35</span><span>10</span></span><span class="portal-visual-caption">MIKOTO</span>
-</div>
+<nav class="portal-quick" aria-label="FAN GUIDEの目次">
+<div class="portal-quick-head"><span>QUICK NAVIGATION</span><span class="portal-quick-mark" aria-hidden="true">3510</span></div>
+<a href="#guide-start"><span><small>01 / START HERE</small><strong>4つの楽しみ方</strong></span><span aria-hidden="true">↓</span></a>
+<a href="#guide-events"><span><small>02 / LIVE &amp; EVENTS</small><strong>ライブ・イベント情報</strong></span><span aria-hidden="true">↓</span></a>
+<a href="#guide-community"><span><small>03 / COMMUNITY</small><strong>ハッシュタグ</strong></span><span aria-hidden="true">↓</span></a>
+<a href="#guide-more"><span><small>04 / DISCOVER</small><strong>もっと知る</strong></span><span aria-hidden="true">↓</span></a>
+</nav>
 </div>
 </section>
 
-<section class="events-section" aria-labelledby="events-section-title">
-  <div class="container">
-    <div class="events-panel">
-      <div class="events-intro">
-        <div>
-          <p class="events-index">LIVE &amp; EVENTS / SCHEDULE</p>
-          <h2 id="events-section-title">次のステージを、<em>見逃さない。</em></h2>
-          <p class="events-description">発表された出演予定やチケット情報を、ひと目で確認できるようまとめています。</p>
-        </div>
-        <p class="events-updated" id="events-updated" aria-live="polite">開催日時は日本時間（JST）</p>
-      </div>
-      <div id="events-list" class="events-list" aria-live="polite"><p class="events-empty">イベント情報を確認しています。</p></div>
-      <p class="events-notice">※個人制作の非公式まとめです。日時・出演・チケットの最新情報は、必ず主催者・販売元の案内をご確認ください。</p>
-    </div>
-  </div>
-</section>
-<section aria-labelledby="portal-choose-title" class="portal-section container">
+
+<section aria-labelledby="portal-choose-title" class="portal-section container" id="guide-start">
 <div class="portal-section-header">
 <div><p class="portal-section-kicker">4 WAYS TO ENJOY</p><h2 id="portal-choose-title">今日は、どこから楽しむ？</h2></div>
-<p>4つの入口から、気になるものを選んでみよう。</p>
+<p>初めての方は「歌を聴く」から。もちろん、好きな入口から楽しんでOK！</p>
 </div>
 <div class="portal-grid">
 <article class="portal-card portal-watch">
@@ -561,11 +618,27 @@ img { max-width:100%; display:block; }
 </div>
 <p class="portal-support-note">※FANBOXには、無料記事のほかに支援者限定の記事もあります。</p>
 </section>
-<section aria-labelledby="portal-hashtags-title" class="portal-hashtags container">
+<section class="events-section" id="guide-events" aria-labelledby="events-section-title">
+  <div class="container">
+    <div class="events-panel">
+      <div class="events-intro">
+        <div>
+          <p class="events-index">LIVE &amp; EVENTS / SCHEDULE</p>
+          <h2 id="events-section-title">次のステージを、<em>見逃さない。</em></h2>
+          <p class="events-description">発表された出演予定やチケット情報を、ひと目で確認できるようまとめています。</p>
+        </div>
+        <p class="events-updated" id="events-updated" aria-live="polite">開催日時は日本時間（JST）</p>
+      </div>
+      <div id="events-list" class="events-list" aria-live="polite"><p class="events-empty">イベント情報を確認しています。</p></div>
+      <p class="events-notice">※個人制作の非公式まとめです。日時・出演・チケットの最新情報は、必ず主催者・販売元の案内をご確認ください。</p>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="portal-hashtags-title" class="portal-hashtags container" id="guide-community">
 <div class="portal-hashtags-head"><span class="portal-label-small">SHARE &amp; DISCOVER</span><h2 id="portal-hashtags-title">ハッシュタグでも、つながろう。</h2><p>投稿や感想を探したり、ファンアートを楽しんだり。</p></div>
 <div class="portal-hashtag-list"><a href="https://x.com/search?q=%23%E6%98%A5%E6%AD%8C%E3%81%BF%E3%81%93%E3%81%A8" target="_blank" rel="noopener noreferrer" aria-label="Xでハッシュタグ 春歌みこと を検索"><strong>#春歌みこと <span aria-hidden="true">↗</span></strong><span>投稿・感想を見る</span></a><a href="https://x.com/search?q=%23%E3%81%BF%E3%81%93%E3%81%A8%E3%82%A2%E3%83%BC%E3%83%88" target="_blank" rel="noopener noreferrer" aria-label="Xでハッシュタグ みことアート を検索"><strong>#みことアート <span aria-hidden="true">↗</span></strong><span>ファンアートを見る</span></a></div>
 </section>
-<section aria-labelledby="portal-more-title" class="portal-more container">
+<section aria-labelledby="portal-more-title" class="portal-more container" id="guide-more">
 <div class="portal-more-title"><span class="portal-label-small">DISCOVER MORE</span><h2 id="portal-more-title">もっと知りたくなったら。</h2></div>
 <div class="portal-more-links">
 <a href="about.html"><span class="portal-more-en">ABOUT <span aria-hidden="true">↗</span></span><strong>春歌みことを知る</strong><span class="portal-more-desc">プロフィール・活動歴</span></a>
