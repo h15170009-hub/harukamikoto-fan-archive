@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mikoto-build" content="0.8.95">
+<meta name="mikoto-build" content="0.9.14">
 <meta name="theme-color" content="#17131d">
 <meta name="description" content="歌声も、笑顔も、全力で。VSinger 春歌みことの魅力を伝える非公式ファンサイト。今週のおすすめ動画も紹介します。">
 <meta property="og:title" content="HARUKA MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト">
@@ -385,6 +385,44 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
  .footer-brand{font-size:15px;}
 }
 
+
+/* v0.9.14: first-time visitors are the primary HOME entry. */
+.first-visit{min-width:0;border:1px solid #e98caa99;border-radius:10px;background:linear-gradient(105deg,#63334b70,#38263877);padding:10px 12px;box-shadow:0 6px 22px #170e1950;margin:0 0 14px;}
+.first-visit-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px;}
+.first-visit-heading>span{font:900 10px/1.3 Arial,sans-serif;letter-spacing:.13em;color:#ffabc1;white-space:nowrap;}
+.first-visit-heading h2{font-size:clamp(12px,1.1vw,15px);line-height:1.4;margin:0;color:#fff;font-weight:850;}
+.first-visit-actions{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:8px;}
+.first-visit-actions>button,.first-visit-actions>a{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;padding:7px 12px;border-radius:7px;text-align:left;color:#fff;transition:background .2s,box-shadow .2s;}
+.first-visit-play{border:1px solid #ff9ab5;background:#c9335b;box-shadow:0 4px 12px #d72c5a35;}
+.first-visit-play:hover{background:#e0446b;}
+.first-visit-play:disabled{cursor:wait;opacity:.85;}
+.first-visit-about{border:1px solid #c28ca9;background:#ffffff0c;}
+.first-visit-about:hover{background:#ffffff22;}
+.first-visit-symbol{font:700 16px/1 Arial,sans-serif;display:grid;place-items:center;width:22px;flex:none;}
+.first-visit-about svg{width:22px;height:22px;flex:none;color:#ffb4cb;}
+.first-visit-actions strong{display:block;font-size:clamp(12px,1.12vw,15px);font-weight:900;line-height:1.25;}
+.first-visit-actions small{display:block;color:#ffdae5;font:800 8px/1.4 Arial,sans-serif;letter-spacing:.08em;margin-top:3px;}
+.first-visit-arrow{margin-left:auto;font-size:14px;color:#ffdfeb;flex:none;}
+@media(min-width:1080px) and (min-height:700px){
+ .first-visit{margin:0;padding:8px 11px;}
+ .home-copy{gap:5px;justify-content:space-between;}
+ .home-kicker{margin:0;}.hero-identity{margin:0;}
+ .home-description{margin:0;line-height:1.7;}
+ .home-quicknav{margin:0;}
+ /* Let the newcomer actions lead visually, not the MUSIC directory tile. */
+ .home-quicknav a.home-quicknav-featured{background:linear-gradient(160deg,#47273885,#30233388);border-color:#b888a68a;box-shadow:none;}
+}
+@media(min-width:1080px) and (min-height:700px) and (max-height:850px){
+ .home-title .title-line-one{font-size:clamp(30px,3vw,46px);}
+ .home-title .title-line-two{font-size:clamp(40px,4.1vw,60px);margin-top:2px;}
+ .home-copy{gap:4px;}
+ .home-description{font-size:clamp(12px,.95vw,14px);line-height:1.55;}
+ .first-visit{padding:7px 10px;}.first-visit-heading{margin-bottom:5px;}
+ .first-visit-actions>button,.first-visit-actions>a{min-height:44px;padding:5px 10px;}
+ .home-quicknav a{min-height:57px;}
+}
+@media(max-width:720px){.first-visit{margin-bottom:0;padding:10px;}.first-visit-heading{gap:3px 8px;}.first-visit-actions>button,.first-visit-actions>a{gap:6px;padding:8px;}.first-visit-actions strong{font-size:12px;}.first-visit-arrow{display:none;}.first-visit-actions small{font-size:7px;}.first-visit-symbol,.first-visit-about svg{width:18px;}}
+
 </style>
 <meta property="og:site_name" content="HARUKA MIKOTO FAN ARCHIVE">
 
@@ -420,6 +458,13 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 <h1 class="home-title" id="hero-title"><span class="title-line-one"><b>魂を、</b>震わせろ。</span><span class="title-line-two">心ごと、<em>歌え！</em></span></h1>
 <p class="home-description">多彩な表現力で魅せる歌声と、はじける笑顔。<br>トップオブリア充を目指して、今日も全力邁進中！<br><strong>そんな春歌みことの魅力を、あなたに。</strong></p>
 
+<section class="first-visit" aria-labelledby="first-visit-heading">
+<div class="first-visit-heading"><span>FIRST TIME HERE?</span><h2 id="first-visit-heading">春歌みことを初めて知るあなたへ。</h2></div>
+<div class="first-visit-actions">
+<button type="button" id="first-visit-play" class="first-visit-play" aria-controls="mikoto-bgm-panel"><span class="first-visit-symbol" aria-hidden="true" id="first-visit-symbol">▶</span><span><strong id="first-visit-play-label">まずは曲を聴く</strong><small>START WITH MUSIC</small></span><span class="first-visit-arrow" aria-hidden="true">↗</span></button>
+<a class="first-visit-about" href="about.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2"/></svg><span><strong>どんな人？</strong><small>ABOUT MIKOTO</small></span><span class="first-visit-arrow" aria-hidden="true">→</span></a>
+</div>
+</section>
 <nav class="home-quicknav" aria-label="春歌みことの紹介メニュー">
   <a href="about.html"><svg class="home-quicknav-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2"/></svg><strong>ABOUT</strong><small>人物紹介</small></a>
   <a href="charm.html"><svg class="home-quicknav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 5a5.5 5.5 0 0 0-7.8 0L12 6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.2A5.5 5.5 0 0 0 20.8 5Z"/></svg><strong>CHARM</strong><small>魅力を知る</small></a>
@@ -483,14 +528,19 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
  const playlistId = 'PLH5YqDbnJYhFlowABgehNdtG1Vkd4U43j';
  const isVideoId = id => /^[A-Za-z0-9_-]{11}$/.test(String(id || ''));
  const fallback = '公式再生リストの最新情報を取得できませんでした。YouTubeからご覧ください。';
+ function showFallback(){
+   region.style.display='none';
+   document.getElementById('weekly-heading').textContent='今週のおすすめ';
+   status.textContent=fallback;
+ }
  function render(payload){
    if(payload?.status !== 'ready' || payload?.playlistId !== playlistId || !Array.isArray(payload.videos)) return;
    const items=payload.videos.filter(v => isVideoId(v?.id) && typeof v.title === 'string').slice(0,3);
-   if(!items.length) return;
+   if(items.length !== 3) return;
    const cards=Array.from(region.querySelectorAll('.weekly-video-card'));
    items.forEach((v,i)=>{
      const card=cards[i];if(!card)return;
-     card.classList.remove('is-placeholder');
+     card.classList.remove('is-placeholder');card.classList.add('is-ready');
      const anchor=card.querySelector('a');
      anchor.href=`https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
      anchor.setAttribute('aria-label',`${v.title}をYouTubeで見る（新しいタブ）`);
@@ -509,11 +559,11 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
    return true;
  }
  if(['https:','http:'].includes(location.protocol)){
-   fetch('data/weekly_picks.json',{cache:'no-store'})
+   fetch('data/weekly_picks.json',{cache:'no-store',signal:typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined})
      .then(r=>{if(!r.ok)throw new Error('fetch failed');return r.json();})
-     .then(payload=>{if(!render(payload))status.textContent=fallback;})
-     .catch(()=>{status.textContent=fallback;});
- }
+     .then(payload=>{if(!render(payload))showFallback();})
+      .catch(showFallback);
+ }else showFallback();
 })();</script>
 <script id="mikoto-bgm-script">
 (() => {
@@ -529,6 +579,17 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   const frame = document.getElementById('mikoto-site-frame');
   const routes = new Set(['about.html','charm.html','music.html','history.html','guide.html','birthday.html']);
   const status = document.getElementById('mikoto-bgm-status');
+  const firstPlay = document.getElementById('first-visit-play');
+  const firstLabel = document.getElementById('first-visit-play-label');
+  const firstSymbol = document.getElementById('first-visit-symbol');
+  let firstState = 'idle';
+  function syncFirst(state) {
+    firstState = state;
+    const labels = {idle:'まずは曲を聴く',loading:'読み込み中…',playing:'曲を一時停止',paused:'曲を再開',ready:'曲を再生する',error:'再生を試す'};
+    firstLabel.textContent = labels[state];
+    firstSymbol.textContent = state === 'playing' ? 'Ⅱ' : '▶';
+    firstPlay.disabled = state === 'loading';
+  }
   const setStatus = text => { status.textContent = text; };
   link.href = BGM_WATCH_URL;
   let player = null, session = 0, apiPromise = null, timeout = null, poll = null;
@@ -560,6 +621,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
     panel.hidden = true;
     launch.hidden = false;
     launch.setAttribute('aria-expanded', 'false');
+    syncFirst('idle');
   }
   async function openPlayer() {
     if (!panel.hidden) return;
@@ -571,6 +633,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
     launch.setAttribute('aria-expanded', 'true');
     title.textContent = 'オリジナル曲';
     setStatus('再生リストを読み込み中…');
+    syncFirst('loading');
     try {
       await loadPlayerApi();
       if (!active()) return;
@@ -588,11 +651,13 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
         p.setLoop(true);
         // Pick the first track uniformly; shuffle the remaining playlist once it starts.
         p.playVideoAt(initialIndex);
+        syncFirst('ready');
         setStatus('ランダムに選曲しました。再生されない場合は動画の再生ボタンを押してください。');
       }
       timeout = setTimeout(() => {
         if (!active() || started) return;
         clearTimers();
+        syncFirst('error');
         setStatus('再生リストを取得できませんでした。停止して再試行するか、YouTubeで開いてください。');
       }, 18000);
       player = new YT.Player(mount, {
@@ -606,18 +671,21 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
           onStateChange(e) {
             if (!active()) return;
             if (e.data === 5 && !started) startRandom(e.target);
+            if (e.data === 1) syncFirst('playing');
             if (e.data === 1 && started) {
               if (!shuffled) { e.target.setShuffle(true); shuffled = true; }
               setStatus('シャッフル再生中・サイト内のページ移動でも継続します。');
             }
-            if (e.data === 2) setStatus('一時停止中。動画の再生ボタンで再開できます。');
+            if (e.data === 2) { syncFirst('paused'); setStatus('一時停止中。動画の再生ボタンで再開できます。'); }
+            if (e.data === 0) syncFirst('ready');
           },
           onAutoplayBlocked() {
-            if (active()) setStatus('自動再生が制限されています。動画の再生ボタンを押してください。');
+            if (active()) { syncFirst('ready'); setStatus('自動再生が制限されています。動画の再生ボタンを押してください。'); }
           },
           onError() {
             if (!active()) return;
             clearTimers();
+            syncFirst('error');
             setStatus('再生できない動画があります。プレーヤーで別の曲を選ぶか、YouTubeで開いてください。');
           }
         }
@@ -625,10 +693,19 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
     } catch (_) {
       if (!active()) return;
       clearTimers();
+      syncFirst('error');
       setStatus('プレーヤーを読み込めませんでした。停止して再試行するか、YouTubeで開いてください。');
     }
   }
   launch.addEventListener('click', openPlayer);
+  firstPlay.addEventListener('click', () => {
+    if (panel.hidden) { openPlayer(); return; }
+    if (firstState === 'error') { closePlayer(); openPlayer(); return; }
+    try {
+      if (firstState === 'playing') player.pauseVideo();
+      else if (player && (firstState === 'paused' || firstState === 'ready')) player.playVideo();
+    } catch (_) { syncFirst('error'); setStatus('再生できませんでした。もう一度お試しください。'); }
+  });
   close.addEventListener('click', () => { closePlayer(); launch.focus({preventScroll:true}); });
   document.addEventListener('keydown', e => {if(e.key === 'Escape' && !panel.hidden) closePlayer()});
   // Do not play an unseen YouTube player when the visitor switches tabs/apps.
