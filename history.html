@@ -989,6 +989,52 @@ img { max-width:100%; display:block; }
 @media(max-width:560px){.site-back-to-top{left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.site-back-to-top{transition:none}}
 </style>
+<style>
+/* v0.9.18: HISTORY / compact chronological overview */
+#hx-story .hx-timeline-tools{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:0 0 14px}
+#hx-story .hx-timeline-kicker{font:900 11px/1.5 Arial,sans-serif;letter-spacing:.16em;color:#a33d5c}
+#hx-story .hx-timeline-tools p{margin:5px 0 0;font-size:13px;color:#6d5b65;line-height:1.6}
+#hx-story .hx-year-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 14px;scroll-margin-top:20px}
+#hx-story .hx-year-nav a{position:relative;display:flex;align-items:center;gap:11px;min-height:62px;padding:10px 13px;text-align:left;border-radius:7px;color:#8e2f50;background:#fff;border-color:#e5d4dc}
+#hx-story .hx-year-nav strong{font:900 clamp(19px,2.1vw,28px)/1 Arial,sans-serif;letter-spacing:-.04em}
+#hx-story .hx-year-nav small{font:750 12px/1.5 system-ui,sans-serif;letter-spacing:0;color:#68525e;overflow-wrap:anywhere}
+#hx-story .hx-year-nav .hx-year-arrow{margin-left:auto;color:#a84b65;font-size:15px}
+#hx-story .hx-year-nav .hx-year-featured{background:#fff0f3;border-color:#e6b0bf}
+#hx-story .hx-year-nav a:hover,#hx-story .hx-year-nav a:focus-visible{background:#a93757;color:#fff}
+#hx-story .hx-year-nav a:hover small,#hx-story .hx-year-nav a:focus-visible small,#hx-story .hx-year-nav a:hover .hx-year-arrow,#hx-story .hx-year-nav a:focus-visible .hx-year-arrow{color:#fff}
+#hx-story .hx-timeline-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 25px}
+#hx-story .hx-timeline-controls p{margin:0;font-size:12px;color:#6e5b65;line-height:1.7}
+#hx-story .hx-highlight-key{color:#a73557;font-weight:900}
+#hx-story #hx-expand-all{border:1px solid #d9bac7;border-radius:5px;background:#fff;color:#932e4e;font-size:12px;font-weight:800;padding:9px 12px;cursor:pointer}
+#hx-story #hx-expand-all:hover{background:#fff0f3}
+#hx-story .hx-epoch{grid-template-columns:112px minmax(0,1fr);gap:24px;padding:19px 0;scroll-margin-top:16px}
+#hx-story .hx-date{padding-top:17px}
+#hx-story .hx-year{font-size:clamp(34px,3.5vw,48px)}
+#hx-story .hx-events{min-width:0}
+#hx-story .hx-events>.hx-epoch-card{padding:20px 24px;background:#fff;border:1px solid #ebdfe3;border-radius:9px}
+#hx-story .hx-featured .hx-events>.hx-epoch-card{background:#fff5f6;border-color:#eac6d2}
+#hx-story .hx-epoch h3{font-size:clamp(21px,2.2vw,29px);margin:0 0 16px;line-height:1.45}
+#hx-story .hx-milestone-title{margin:0 0 9px}
+#hx-story .hx-milestones{margin:0 0 14px;border:0;display:grid;gap:2px}
+#hx-story .hx-milestones li{grid-template-columns:70px minmax(0,1fr);padding:8px 10px;gap:12px;border:0;border-radius:4px;color:#51454e;font-size:14px;line-height:1.75}
+#hx-story .hx-milestones li:nth-child(odd){background:#faf6f7}
+#hx-story .hx-featured .hx-milestones li:nth-child(odd){background:#fffafb}
+#hx-story .hx-milestones li.hx-milestone-featured{background:#f9e4eb;border-left:3px solid #b94768;padding-left:7px;color:#652943;font-weight:750}
+#hx-story .hx-milestone-star{color:#a73557;margin-right:6px;font-size:12px}
+#hx-story .hx-year-details{border:1px solid #e8d5dd;border-radius:6px;background:#fff;margin:8px 0 0;overflow:hidden}
+#hx-story .hx-year-details summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:12px 14px;font-size:13px;font-weight:800;color:#963958;cursor:pointer;line-height:1.5}
+#hx-story .hx-year-details summary::-webkit-details-marker{display:none}
+#hx-story .hx-year-details summary::after{content:'+';font:700 19px/1 Arial,sans-serif;flex-shrink:0}
+#hx-story .hx-year-details[open] summary::after{content:'−'}
+#hx-story .hx-year-details summary:hover{background:#fff3f6}
+#hx-story .hx-year-details[open] summary{border-bottom:1px solid #efdee4}
+#hx-story .hx-year-details-body{padding:16px 14px}
+#hx-story .hx-year-details-body .hx-epoch-narrative{max-width:none;margin-bottom:15px}
+#hx-story .hx-year-details-body .hx-source-links{margin-top:15px}
+#hx-story .hx-index-return{display:table;margin:12px 0 0 auto;padding:5px 0;color:#8d3552;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){#hx-story .hx-year-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#hx-story .hx-epoch{grid-template-columns:1fr;gap:8px;padding:19px 0}#hx-story .hx-date{border:0;padding:0;margin:0;display:flex;flex-direction:row}#hx-story .hx-date::after{display:none}#hx-story .hx-events{padding:0;border:0}#hx-story .hx-events>.hx-epoch-card::before{display:none}#hx-story .hx-events>.hx-epoch-card{padding:16px 14px}#hx-story .hx-milestones li{grid-template-columns:48px minmax(0,1fr);gap:7px;font-size:13px;padding:8px 7px}#hx-story .hx-milestones li.hx-milestone-featured{padding-left:4px}#hx-story .hx-milestones li>span:first-child{font-size:11px}#hx-story .hx-year-nav a{min-height:54px;padding:9px;gap:7px}#hx-story .hx-year-nav strong{font-size:22px}#hx-story .hx-year-nav small{font-size:11px}#hx-story .hx-year-nav .hx-year-arrow{font-size:12px}#hx-story .hx-controls-separator{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head><body class="subpage review-subpage"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header>
 <main class="hx-page" id="main">
 <section aria-labelledby="hx-main-title" class="hx-hero"><div aria-hidden="true" class="hx-hero-mobile-motif">✳</div>
@@ -1007,163 +1053,163 @@ img { max-width:100%; display:block; }
 <nav aria-label="HISTORYページの目次" class="hx-local-nav"><div class="container"><span>EXPLORE HISTORY</span><a href="#hx-story">01 / HISTORY</a><a href="#hx-keywords">02 / KEYWORDS</a><a href="#hx-people">03 / PEOPLE</a></div></nav>
 <section aria-labelledby="hx-story-heading" class="hx-story-section container" id="hx-story">
 <div class="hx-heading"><span class="hx-label">01 / HISTORY</span><h2 id="hx-story-heading">春歌みことの、<br/><em>これまで。</em></h2><p>2019年の活動開始から2026年まで。歌、楽器、ライブ、そして新しい活動の場へ。春歌みことの歩みを、年ごとの節目から振り返ります。</p></div>
-<nav class="hx-year-nav" aria-label="年別の活動へ移動"><a href="#hx-2019">2019</a><a href="#hx-2020">2020</a><a href="#hx-2021">2021</a><a href="#hx-2022">2022</a><a href="#hx-2023">2023</a><a href="#hx-2024">2024</a><a href="#hx-2025">2025</a><a href="#hx-2026">2026</a></nav>
+<div class="hx-timeline-tools"><div><span class="hx-timeline-kicker">YEAR INDEX / 2019–2026</span><p>気になる年を選んで、その年の歩みへ。</p></div></div><nav aria-label="年別の活動へ移動" class="hx-year-nav" id="hx-year-index"><a class="hx-year-featured" href="#hx-2019"><strong>2019</strong><small>原点</small><span aria-hidden="true" class="hx-year-arrow">↓</span></a><a href="#hx-2020"><strong>2020</strong><small>楽曲制作</small><span aria-hidden="true" class="hx-year-arrow">↓</span></a><a class="hx-year-featured" href="#hx-2021"><strong>2021</strong><small>転機</small><span aria-hidden="true" class="hx-year-arrow">↓</span></a><a href="#hx-2022"><strong>2022</strong><small>新たな挑戦</small><span aria-hidden="true" class="hx-year-arrow">↓</span></a><a href="#hx-2023"><strong>2023</strong><small>活動の広がり</small><span aria-hidden="true" class="hx-year-arrow">↓</span></a><a class="hx-year-featured" href="#hx-2024"><strong>2024</strong><small>飛躍</small><span aria-hidden="true" class="hx-year-arrow">↓</span></a><a href="#hx-2025"><strong>2025</strong><small>ライブ表現</small><span aria-hidden="true" class="hx-year-arrow">↓</span></a><a class="hx-year-featured" href="#hx-2026"><strong>2026</strong><small>新しい世界</small><span aria-hidden="true" class="hx-year-arrow">↓</span></a></nav><div class="hx-timeline-controls"><p><span aria-hidden="true" class="hx-highlight-key">★</span> 注目の出来事 <span class="hx-controls-separator">／</span> 詳しい解説・参考リンクは各年から開けます。</p><button hidden="" id="hx-expand-all" type="button">すべての解説を開く</button></div>
 <div class="hx-timeline">
 <article class="hx-epoch hx-featured" id="hx-2019">
 <div class="hx-date"><span class="hx-year">2019</span></div>
 <div class="hx-events"><div class="hx-epoch-card">
 <div class="hx-epoch-top"><div class="hx-entry-overline"><span class="hx-tiny-tag">原点</span></div><span class="hx-event-mark">START</span></div>
 <h3>春歌みことの物語が、動き出す。</h3>
-<div class="hx-epoch-narrative">
-<p>音羽ララとともに「ウタゴエ放送部♪」として活動を開始。謎の学校から歌を届けるという世界観のもと、6月にVTuberとして正式デビューしました。</p>
-<p>同年、自ら作詞した初のオリジナル曲「歌え！」を発表。自分の言葉と歌声で想いを届ける、アーティストとしての原点が形になりました。</p>
-</div>
+
 <div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
 <ul class="hx-milestones">
 <li><span>04.20</span><span>ビジュアル公開。音羽ララと「ウタゴエ放送部♪」として活動開始。</span></li>
-<li><span>06.08</span><span>VTuberとして正式デビュー。「This game」を公開。</span></li>
+<li class="hx-milestone-featured"><span>06.08</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>VTuberとして正式デビュー。「This game」を公開。</span></li>
 <li><span>07.23</span><span>三拍ユッコがウタゴエ放送部♪に加入。3人での活動へ。</span></li>
-<li><span>12.20</span><span>初のオリジナル曲「歌え！」のMVを公開。</span></li>
+<li class="hx-milestone-featured"><span>12.20</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>初のオリジナル曲「歌え！」のMVを公開。</span></li>
 <li><span>12.21</span><span>1stマキシシングルCD「これから、はじまり。」頒布。</span></li>
 </ul>
-<div class="hx-source-links"><a class="hx-evidence" href="https://www.moguravr.com/vtuber-haruka-mikoto/" target="_blank" rel="noopener noreferrer">活動開始報道 <span aria-hidden="true">↗</span></a><a class="hx-evidence" href="https://www.moguravr.com/vtuber-haruka-mikoto-2/" target="_blank" rel="noopener noreferrer">デビュー報道<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://linkco.re/AFqdafy9?lang=ja" target="_blank" rel="noopener noreferrer">楽曲配信情報<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://panora.tokyo/archives/3744" target="_blank" rel="noopener noreferrer">当時の楽曲報道<span aria-hidden="true"> ↗</span></a></div>
-</div></div></article>
+
+<details class="hx-year-details"><summary>この年の詳しい解説・参考リンク</summary><div class="hx-year-details-body"><div class="hx-epoch-narrative">
+<p>音羽ララとともに「ウタゴエ放送部♪」として活動を開始。謎の学校から歌を届けるという世界観のもと、6月にVTuberとして正式デビューしました。</p>
+<p>同年、自ら作詞した初のオリジナル曲「歌え！」を発表。自分の言葉と歌声で想いを届ける、アーティストとしての原点が形になりました。</p>
+</div><div class="hx-source-links"><a class="hx-evidence" href="https://www.moguravr.com/vtuber-haruka-mikoto/" rel="noopener noreferrer" target="_blank">活動開始報道 <span aria-hidden="true">↗</span></a><a class="hx-evidence" href="https://www.moguravr.com/vtuber-haruka-mikoto-2/" rel="noopener noreferrer" target="_blank">デビュー報道<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://linkco.re/AFqdafy9?lang=ja" rel="noopener noreferrer" target="_blank">楽曲配信情報<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://panora.tokyo/archives/3744" rel="noopener noreferrer" target="_blank">当時の楽曲報道<span aria-hidden="true"> ↗</span></a></div></div></details><a aria-label="2019年から年別目次へ戻る" class="hx-index-return" href="#hx-year-index">↑ 年別目次へ</a></div></div></article>
 <article class="hx-epoch" id="hx-2020">
 <div class="hx-date"><span class="hx-year">2020</span></div>
 <div class="hx-events"><div class="hx-epoch-card">
 <div class="hx-epoch-top"><div class="hx-entry-overline"><span class="hx-tiny-tag">楽曲制作</span></div><span class="hx-event-mark">CREATION</span></div>
 <h3>仲間と紡ぐ、ひとつの歌。</h3>
-<div class="hx-epoch-narrative">
-<p>音羽ララ、三拍ユッコとともに、歌唱だけでなく楽曲制作にも取り組んだ一年。3人が作詞・作曲に携わった「ウタノフラワー」を発表しました。</p>
-<p>オリジナルCD制作のクラウドファンディングは目標額の259％を達成。仲間とファンの支援によって、音楽を作品として届ける活動が広がっていきます。</p>
-</div>
+
 <div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
 <ul class="hx-milestones">
 <li><span>11–12</span><span>オリジナルCD制作クラウドファンディングを実施。</span></li>
-<li><span>12.01</span><span>2ndシングル「ウタノフラワー」配信開始。</span></li>
-<li><span>12.03</span><span>CD制作支援募集が終了。目標額の259％を達成。</span></li>
+<li class="hx-milestone-featured"><span>12.01</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>2ndシングル「ウタノフラワー」配信開始。</span></li>
+<li class="hx-milestone-featured"><span>12.03</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>CD制作支援募集が終了。目標額の259％を達成。</span></li>
 </ul>
-<div class="hx-source-links"><a class="hx-evidence" href="https://prtimes.jp/main/html/rd/p/000000005.000036253.html" target="_blank" rel="noopener noreferrer">楽曲公式発表<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://camp-fire.jp/projects/214776/view" target="_blank" rel="noopener noreferrer">CD制作プロジェクト<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://panora.tokyo/archives/25899" target="_blank" rel="noopener noreferrer">達成実績・アルバム報道<span aria-hidden="true"> ↗</span></a></div>
-</div></div></article>
+
+<details class="hx-year-details"><summary>この年の詳しい解説・参考リンク</summary><div class="hx-year-details-body"><div class="hx-epoch-narrative">
+<p>音羽ララ、三拍ユッコとともに、歌唱だけでなく楽曲制作にも取り組んだ一年。3人が作詞・作曲に携わった「ウタノフラワー」を発表しました。</p>
+<p>オリジナルCD制作のクラウドファンディングは目標額の259％を達成。仲間とファンの支援によって、音楽を作品として届ける活動が広がっていきます。</p>
+</div><div class="hx-source-links"><a class="hx-evidence" href="https://prtimes.jp/main/html/rd/p/000000005.000036253.html" rel="noopener noreferrer" target="_blank">楽曲公式発表<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://camp-fire.jp/projects/214776/view" rel="noopener noreferrer" target="_blank">CD制作プロジェクト<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://panora.tokyo/archives/25899" rel="noopener noreferrer" target="_blank">達成実績・アルバム報道<span aria-hidden="true"> ↗</span></a></div></div></details><a aria-label="2020年から年別目次へ戻る" class="hx-index-return" href="#hx-year-index">↑ 年別目次へ</a></div></div></article>
 <article class="hx-epoch hx-featured" id="hx-2021">
 <div class="hx-date"><span class="hx-year">2021</span></div>
 <div class="hx-events"><div class="hx-epoch-card">
 <div class="hx-epoch-top"><div class="hx-entry-overline"><span class="hx-tiny-tag">転機</span></div><span class="hx-event-mark">NEW CHAPTER</span></div>
 <h3>仲間とともに、次のステージへ。</h3>
-<div class="hx-epoch-narrative">
+
+<div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
+<ul class="hx-milestones">
+<li class="hx-milestone-featured"><span>05.08</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>1stワンマンオンラインライブを開催。</span></li>
+<li><span>05.24</span><span>1stアルバム「La Muse Ment！！」発売。</span></li>
+<li><span>夏</span><span>活動継続を目指すクラウドファンディングを実施。</span></li>
+<li class="hx-milestone-featured"><span>12.01</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>シアーミュージックVでの活動へ。</span></li>
+<li><span>12</span><span>個人チャンネルを軸とした活動と、楽器練習を開始。</span></li>
+</ul>
+
+<details class="hx-year-details"><summary>この年の詳しい解説・参考リンク</summary><div class="hx-year-details-body"><div class="hx-epoch-narrative">
 <p>初のワンマンオンラインライブと1stアルバム発売を実現する一方、夏には活動継続を目指すクラウドファンディングを実施。大きな転機を迎えました。</p>
 <p>12月には音羽ララ、三拍ユッコとともにウタゴエ放送部♪を卒業し、シアーミュージックVへ。個人チャンネルを軸とする活動が始まります。</p>
 <p>この時期、ウタゴエ放送部♪時代は実際には楽器を演奏していなかったことを明かし、本格的な練習を開始。翌年のバンド活動につながる挑戦が動き出しました。</p>
-</div>
-<div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
-<ul class="hx-milestones">
-<li><span>05.08</span><span>1stワンマンオンラインライブを開催。</span></li>
-<li><span>05.24</span><span>1stアルバム「La Muse Ment！！」発売。</span></li>
-<li><span>夏</span><span>活動継続を目指すクラウドファンディングを実施。</span></li>
-<li><span>12.01</span><span>シアーミュージックVでの活動へ。</span></li>
-<li><span>12</span><span>個人チャンネルを軸とした活動と、楽器練習を開始。</span></li>
-</ul>
-<div class="hx-source-links"><a class="hx-evidence" href="https://panora.tokyo/archives/25899" target="_blank" rel="noopener noreferrer">1stライブ・アルバム報道<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://camp-fire.jp/projects/464389/view" target="_blank" rel="noopener noreferrer">活動継続プロジェクト<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://www.youtube.com/channel/UCkZif4byA067Xl_c199w3BQ" target="_blank" rel="noopener noreferrer">本人チャンネル<span aria-hidden="true"> ↗</span></a></div>
-</div></div></article>
+</div><div class="hx-source-links"><a class="hx-evidence" href="https://panora.tokyo/archives/25899" rel="noopener noreferrer" target="_blank">1stライブ・アルバム報道<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://camp-fire.jp/projects/464389/view" rel="noopener noreferrer" target="_blank">活動継続プロジェクト<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://www.youtube.com/channel/UCkZif4byA067Xl_c199w3BQ" rel="noopener noreferrer" target="_blank">本人チャンネル<span aria-hidden="true"> ↗</span></a></div></div></details><a aria-label="2021年から年別目次へ戻る" class="hx-index-return" href="#hx-year-index">↑ 年別目次へ</a></div></div></article>
 <article class="hx-epoch" id="hx-2022">
 <div class="hx-date"><span class="hx-year">2022</span></div>
 <div class="hx-events"><div class="hx-epoch-card">
 <div class="hx-epoch-top"><div class="hx-entry-overline"><span class="hx-tiny-tag">新たな挑戦</span></div><span class="hx-event-mark">CHALLENGE</span></div>
 <h3>歌うだけじゃない。ギターボーカルへ。</h3>
-<div class="hx-epoch-narrative">
-<p>個人チャンネルで歌配信や歌ってみたを続けながら、音羽ララ、三拍ユッコと楽器演奏に挑戦。春歌みことはギターボーカルを担当しました。</p>
-<p>4月にバンドとして初のオンラインライブに出演。夏に「まって！レイニーレタス」（まれれ）という名前が決まり、9月には1stバンドライブを開催しました。</p>
-</div>
-<aside class="hx-epoch-note"><strong>✦ 「まれれ」名前の由来</strong><p>3人で好きなものを表す言葉を同時に出し、それらを組み合わせてバンド名にすることに。春歌みことと音羽ララが「雨」「レタス」を口にしようとしたところ、三拍ユッコが「待って！ 待って！」と制止。その一言まで組み合わさって、「まって！レイニーレタス」が誕生しました。</p></aside>
+
+
 <div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
 <ul class="hx-milestones">
 <li><span>通年</span><span>個人チャンネルでの音楽活動とギター練習を継続。</span></li>
-<li><span>04.10</span><span>バンド初のオンラインライブ「-Planet Station- STAGE.2」に出演。</span></li>
+<li class="hx-milestone-featured"><span>04.10</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>バンド初のオンラインライブ「-Planet Station- STAGE.2」に出演。</span></li>
 <li><span>夏</span><span>バンド名が「まって！レイニーレタス」に決定。</span></li>
-<li><span>09.22</span><span>「#まれれ1stバンドライブ はじめてのまちあわせ ～Happy Birthday ララ!!～」を開催。</span></li>
+<li class="hx-milestone-featured"><span>09.22</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>「#まれれ1stバンドライブ はじめてのまちあわせ ～Happy Birthday ララ!!～」を開催。</span></li>
 <li><span>11.02</span><span>オリジナル曲「Ghost Halloween Night!!」配信リリース。</span></li>
 </ul>
-<div class="hx-source-links"><a class="hx-evidence" href="https://www.tunecore.co.jp/artists/MikotoHaruka" target="_blank" rel="noopener noreferrer">本人アーティスト情報<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://www.tunecore.co.jp/the-magazine/newreleases/256661" target="_blank" rel="noopener noreferrer">楽曲配信情報<span aria-hidden="true"> ↗</span></a></div>
-</div></div></article>
+
+<details class="hx-year-details"><summary>この年の詳しい解説・参考リンク</summary><div class="hx-year-details-body"><div class="hx-epoch-narrative">
+<p>個人チャンネルで歌配信や歌ってみたを続けながら、音羽ララ、三拍ユッコと楽器演奏に挑戦。春歌みことはギターボーカルを担当しました。</p>
+<p>4月にバンドとして初のオンラインライブに出演。夏に「まって！レイニーレタス」（まれれ）という名前が決まり、9月には1stバンドライブを開催しました。</p>
+</div><aside class="hx-epoch-note"><strong>✦ 「まれれ」名前の由来</strong><p>3人で好きなものを表す言葉を同時に出し、それらを組み合わせてバンド名にすることに。春歌みことと音羽ララが「雨」「レタス」を口にしようとしたところ、三拍ユッコが「待って！ 待って！」と制止。その一言まで組み合わさって、「まって！レイニーレタス」が誕生しました。</p></aside><div class="hx-source-links"><a class="hx-evidence" href="https://www.tunecore.co.jp/artists/MikotoHaruka" rel="noopener noreferrer" target="_blank">本人アーティスト情報<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://www.tunecore.co.jp/the-magazine/newreleases/256661" rel="noopener noreferrer" target="_blank">楽曲配信情報<span aria-hidden="true"> ↗</span></a></div></div></details><a aria-label="2022年から年別目次へ戻る" class="hx-index-return" href="#hx-year-index">↑ 年別目次へ</a></div></div></article>
 <article class="hx-epoch" id="hx-2023">
 <div class="hx-date"><span class="hx-year">2023</span></div>
 <div class="hx-events"><div class="hx-epoch-card">
 <div class="hx-epoch-top"><div class="hx-entry-overline"><span class="hx-tiny-tag">活動の広がり</span></div><span class="hx-event-mark">EXPANSION</span></div>
 <h3>歌声を、もっと多くの人へ。</h3>
-<div class="hx-epoch-narrative">
-<p>リクエストや耐久企画を交えた歌枠、歌ってみた、ショート動画など、音楽の届け方を広げていきました。シアーミュージックとの歌唱コラボやバンド練習配信も継続。</p>
-<p>ゲーム実況や流行の企画にも取り組み、歌だけにとどまらない活動の幅を見せた一年です。</p>
-</div>
+
 <div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
 <ul class="hx-milestones">
 <li><span>通年</span><span>歌枠・歌ってみた・ショート動画・コラボ企画を積極的に展開。バンド練習やゲーム配信も継続。</span></li>
 <li><span>04.09</span><span>高評価400耐久歌枠を配信。</span></li>
-<li><span>06.07</span><span>デビュー4周年記念配信で、クイズ企画「ミコトネア」を実施。</span></li>
+<li class="hx-milestone-featured"><span>06.07</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>デビュー4周年記念配信で、クイズ企画「ミコトネア」を実施。</span></li>
 <li><span>09.29</span><span>話題の「スイカゲーム」をプレイ。</span></li>
-<li><span>10.14</span><span>まれれのミニライブを開催。</span></li>
+<li class="hx-milestone-featured"><span>10.14</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>まれれのミニライブを開催。</span></li>
 </ul>
-<div class="hx-source-links"><a class="hx-evidence" href="https://www.youtube.com/watch?v=4Nq4DpFa2Fg" target="_blank" rel="noopener noreferrer">本人の歌枠・活動紹介<span aria-hidden="true"> ↗</span></a></div>
-</div></div></article>
+
+<details class="hx-year-details"><summary>この年の詳しい解説・参考リンク</summary><div class="hx-year-details-body"><div class="hx-epoch-narrative">
+<p>リクエストや耐久企画を交えた歌枠、歌ってみた、ショート動画など、音楽の届け方を広げていきました。シアーミュージックとの歌唱コラボやバンド練習配信も継続。</p>
+<p>ゲーム実況や流行の企画にも取り組み、歌だけにとどまらない活動の幅を見せた一年です。</p>
+</div><div class="hx-source-links"><a class="hx-evidence" href="https://www.youtube.com/watch?v=4Nq4DpFa2Fg" rel="noopener noreferrer" target="_blank">本人の歌枠・活動紹介<span aria-hidden="true"> ↗</span></a></div></div></details><a aria-label="2023年から年別目次へ戻る" class="hx-index-return" href="#hx-year-index">↑ 年別目次へ</a></div></div></article>
 <article class="hx-epoch hx-featured" id="hx-2024">
 <div class="hx-date"><span class="hx-year">2024</span></div>
 <div class="hx-events"><div class="hx-epoch-card">
 <div class="hx-epoch-top"><div class="hx-entry-overline"><span class="hx-tiny-tag">飛躍</span></div><span class="hx-event-mark">BREAKTHROUGH</span></div>
 <h3>積み重ねた努力が、確かな成果に。</h3>
-<div class="hx-epoch-narrative">
-<p>シアーミュージックV初のリアルワンマンライブで、練習を重ねた仲間たちと生演奏を披露。ファンと直接交流するイベントやオフラインライブへの出演も増えました。</p>
-<p>「CSP歌枠フェス2024夏」では98.142点を記録し、最優秀歌唱賞を獲得。演奏と歌唱の両面で、積み重ねてきた努力が実を結びます。</p>
-</div>
+
 <div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
 <ul class="hx-milestones">
 <li><span>05.18</span><span>第1回シアーミュージックV Cafeを開催。</span></li>
 <li><span>06</span><span>活動5周年。</span></li>
-<li><span>07.06</span><span>「シアーミュージックV 1st Real Live」を開催。</span></li>
+<li class="hx-milestone-featured"><span>07.06</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>「シアーミュージックV 1st Real Live」を開催。</span></li>
 <li><span>07</span><span>ともに活動してきたバンドメンバー・三拍ユッコが卒業。</span></li>
-<li><span>08.17</span><span>「CSP歌枠フェス2024夏」で98.142点を記録し、最優秀歌唱賞を獲得。</span></li>
+<li class="hx-milestone-featured"><span>08.17</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>「CSP歌枠フェス2024夏」で98.142点を記録し、最優秀歌唱賞を獲得。</span></li>
 <li><span>10.06</span><span>第2回シアーミュージックV Cafeを開催。</span></li>
 </ul>
-<div class="hx-source-links"><a class="hx-evidence" href="https://www.youtube.com/watch?v=6xS8z6Vo9wY" target="_blank" rel="noopener noreferrer">本人のライブ告知<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://prtimes.jp/main/html/rd/p/000015284.000007006.html" target="_blank" rel="noopener noreferrer">主催者の受賞結果発表<span aria-hidden="true"> ↗</span></a></div>
-</div></div></article>
+
+<details class="hx-year-details"><summary>この年の詳しい解説・参考リンク</summary><div class="hx-year-details-body"><div class="hx-epoch-narrative">
+<p>シアーミュージックV初のリアルワンマンライブで、練習を重ねた仲間たちと生演奏を披露。ファンと直接交流するイベントやオフラインライブへの出演も増えました。</p>
+<p>「CSP歌枠フェス2024夏」では98.142点を記録し、最優秀歌唱賞を獲得。演奏と歌唱の両面で、積み重ねてきた努力が実を結びます。</p>
+</div><div class="hx-source-links"><a class="hx-evidence" href="https://www.youtube.com/watch?v=6xS8z6Vo9wY" rel="noopener noreferrer" target="_blank">本人のライブ告知<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://prtimes.jp/main/html/rd/p/000015284.000007006.html" rel="noopener noreferrer" target="_blank">主催者の受賞結果発表<span aria-hidden="true"> ↗</span></a></div></div></details><a aria-label="2024年から年別目次へ戻る" class="hx-index-return" href="#hx-year-index">↑ 年別目次へ</a></div></div></article>
 <article class="hx-epoch" id="hx-2025">
 <div class="hx-date"><span class="hx-year">2025</span></div>
 <div class="hx-events"><div class="hx-epoch-card">
 <div class="hx-epoch-top"><div class="hx-entry-overline"><span class="hx-tiny-tag">ライブ表現</span></div><span class="hx-event-mark">LIVE</span></div>
 <h3>歌と演奏で、心をつかむ。その先へ。</h3>
-<div class="hx-epoch-narrative">
-<p>バースデーライブでは全編をバンドの生演奏で届け、ゲストとも共演。自身初の「かっこいい女のコ歌枠リレー」では、チャンネル登録者数10万人という目標を掲げました。</p>
-<p>ライブ出演やMCなど、歌うことに加えてステージ全体で観客を楽しませる場が広がっていきます。</p>
-</div>
+
 <div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
 <ul class="hx-milestones">
 <li><span>通年</span><span>歌枠企画やライブ出演など、さまざまなイベントへの参加を継続。</span></li>
-<li><span>01.15</span><span>全編バンド生演奏のバースデーライブを開催。</span></li>
-<li><span>03.30</span><span>自身初の「かっこいい女のコ歌枠リレー」を主催。</span></li>
+<li class="hx-milestone-featured"><span>01.15</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>全編バンド生演奏のバースデーライブを開催。</span></li>
+<li class="hx-milestone-featured"><span>03.30</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>自身初の「かっこいい女のコ歌枠リレー」を主催。</span></li>
 <li><span>11.16</span><span>「ぶいかふぇ♪」で昼夜2公演のMCを担当し、ライブにも出演。</span></li>
 <li><span>12.06</span><span>「vortex Award 2025」。</span></li>
 </ul>
-<div class="hx-source-links"><a class="hx-evidence" href="https://www.foriio.com/works/1493107" target="_blank" rel="noopener noreferrer">バースデーライブ関連記録<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://www.youtube.com/@mikoto_songs" target="_blank" rel="noopener noreferrer">本人チャンネル<span aria-hidden="true"> ↗</span></a></div>
-</div></div></article>
+
+<details class="hx-year-details"><summary>この年の詳しい解説・参考リンク</summary><div class="hx-year-details-body"><div class="hx-epoch-narrative">
+<p>バースデーライブでは全編をバンドの生演奏で届け、ゲストとも共演。自身初の「かっこいい女のコ歌枠リレー」では、チャンネル登録者数10万人という目標を掲げました。</p>
+<p>ライブ出演やMCなど、歌うことに加えてステージ全体で観客を楽しませる場が広がっていきます。</p>
+</div><div class="hx-source-links"><a class="hx-evidence" href="https://www.foriio.com/works/1493107" rel="noopener noreferrer" target="_blank">バースデーライブ関連記録<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://www.youtube.com/@mikoto_songs" rel="noopener noreferrer" target="_blank">本人チャンネル<span aria-hidden="true"> ↗</span></a></div></div></details><a aria-label="2025年から年別目次へ戻る" class="hx-index-return" href="#hx-year-index">↑ 年別目次へ</a></div></div></article>
 <article class="hx-epoch hx-featured" id="hx-2026">
 <div class="hx-date"><span class="hx-year">2026</span></div>
 <div class="hx-events"><div class="hx-epoch-card">
 <div class="hx-epoch-top"><div class="hx-entry-overline"><span class="hx-tiny-tag">新しい世界</span></div><span class="hx-event-mark">NEXT WORLD</span></div>
 <h3>好きなものが、次の夢につながる。</h3>
-<div class="hx-epoch-narrative">
-<p>Virtual Sanrio Puroland公式アンバサダー2期生として、VRChatでの交流やライブに活動を拡大。海外イベントやAWAの音楽番組にも出演しました。</p>
-<p>配信と現地イベントの両方で歌を届け、歌唱レパートリーは1,200曲以上と紹介されるほどに。好きなものと音楽を結びつけ、新しい活動の場へ踏み出した一年です。</p>
-</div>
+
 <div class="hx-milestone-title">MILESTONES <span>主な出来事</span></div>
 <ul class="hx-milestones">
 <li><span>03.29</span><span>第2回「かっこいい女のコ歌枠リレー」を主催。</span></li>
-<li><span>06</span><span>活動7周年。バーチャルピューロ公式アンバサダー2期生として活動。</span></li>
+<li class="hx-milestone-featured"><span>06</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>活動7周年。バーチャルピューロ公式アンバサダー2期生として活動。</span></li>
 <li><span>07.25</span><span>「V祭LIVE in OffKai EXPO」（アメリカ）に出演。</span></li>
 <li><span>08.09</span><span>「ミニえるすりー vol.1 in えるすりーアイランド」昼公演に出演。</span></li>
 <li><span>10.10</span><span>夢羽ヒメ 1st Oneman Live「Miracle World」にゲスト出演。</span></li>
 <li><span>10.16</span><span>AWA「アワステ」第85回に出演。</span></li>
-<li><span>11.27</span><span>アンバサダー自主制作ライブ「MemoLink」に出演。</span></li>
+<li class="hx-milestone-featured"><span>11.27</span><span><span aria-hidden="true" class="hx-milestone-star">★</span>アンバサダー自主制作ライブ「MemoLink」に出演。</span></li>
 </ul>
-<div class="hx-source-links"><a class="hx-evidence" href="https://v-puroland.sanrio.co.jp/contents/ambassador" target="_blank" rel="noopener noreferrer">バーチャルピューロ公式<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://awa-news.squarespace.com/jpn/20261016/awastage" target="_blank" rel="noopener noreferrer">AWA公式紹介<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://www.youtube.com/watch?v=K2V5842baU0" target="_blank" rel="noopener noreferrer">MemoLink公式配信<span aria-hidden="true"> ↗</span></a></div>
-</div></div></article>
+
+<details class="hx-year-details"><summary>この年の詳しい解説・参考リンク</summary><div class="hx-year-details-body"><div class="hx-epoch-narrative">
+<p>Virtual Sanrio Puroland公式アンバサダー2期生として、VRChatでの交流やライブに活動を拡大。海外イベントやAWAの音楽番組にも出演しました。</p>
+<p>配信と現地イベントの両方で歌を届け、歌唱レパートリーは1,200曲以上と紹介されるほどに。好きなものと音楽を結びつけ、新しい活動の場へ踏み出した一年です。</p>
+</div><div class="hx-source-links"><a class="hx-evidence" href="https://v-puroland.sanrio.co.jp/contents/ambassador" rel="noopener noreferrer" target="_blank">バーチャルピューロ公式<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://awa-news.squarespace.com/jpn/20261016/awastage" rel="noopener noreferrer" target="_blank">AWA公式紹介<span aria-hidden="true"> ↗</span></a><a class="hx-evidence" href="https://www.youtube.com/watch?v=K2V5842baU0" rel="noopener noreferrer" target="_blank">MemoLink公式配信<span aria-hidden="true"> ↗</span></a></div></div></details><a aria-label="2026年から年別目次へ戻る" class="hx-index-return" href="#hx-year-index">↑ 年別目次へ</a></div></div></article>
 </div><div class="hx-story-finale"><span>THE STORY CONTINUES</span><h3>その歌声は、まだ見ぬ未来へ。</h3><p>歌と仲間への想いを胸に、活動の場を広げてきた春歌みこと。目指すはトップオブリア充。その物語は、これからも続いていきます。</p></div><p class="hx-editor-note">※2026年12月7日時点の主な活動を抜粋した年表です。すべての出演・配信を網羅するものではありません。</p></section>
 <section class="hx-keywords-section hx-keywords-compact" id="hx-keywords" aria-labelledby="hx-keywords-heading">
       <div class="container hx-keywords-inner">
@@ -1305,6 +1351,18 @@ img { max-width:100%; display:block; }
   const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(refresh);}};
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('pageshow',refresh);
   button.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+  refresh();
+})();
+</script>
+<script>
+(() => {
+  const button = document.getElementById('hx-expand-all');
+  const details = Array.from(document.querySelectorAll('#hx-story .hx-year-details'));
+  if (!button || !details.length) return;
+  const refresh = () => { button.textContent = details.every(d => d.open) ? 'すべての解説を閉じる' : 'すべての解説を開く'; };
+  button.hidden = false;
+  button.addEventListener('click', () => { const open = !details.every(d => d.open); details.forEach(d => { d.open = open; }); refresh(); });
+  details.forEach(d => d.addEventListener('toggle', refresh));
   refresh();
 })();
 </script>
