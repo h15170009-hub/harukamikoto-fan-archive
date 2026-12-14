@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mikoto-build" content="0.9.14">
+<meta name="mikoto-build" content="0.9.22">
 <meta name="theme-color" content="#17131d">
 <meta name="description" content="歌声も、笑顔も、全力で。VSinger 春歌みことの魅力を伝える非公式ファンサイト。今週のおすすめ動画も紹介します。">
 <meta property="og:title" content="HARUKA MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト">
@@ -436,6 +436,25 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 @media(max-width:560px){.site-back-to-top{left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.site-back-to-top{transition:none}}
 </style>
+
+<!-- v0.9.20: shared OGP and X card -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://h15170009-hub.github.io/harukamikoto-fan-archive/">
+<meta property="og:image" content="https://h15170009-hub.github.io/harukamikoto-fan-archive/assets/ogp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="春歌みことのイラストとサイト名、キャッチコピー「魂を、震わせろ。心ごと、歌え！」">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HARUKA MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト">
+<meta name="twitter:description" content="魂を、震わせろ。心ごと、歌え！ 春歌みことの魅力を、もっと多くの人へ。">
+<meta name="twitter:image" content="https://h15170009-hub.github.io/harukamikoto-fan-archive/assets/ogp/ogp.png">
+<meta name="twitter:image:alt" content="春歌みことのイラストとサイト名、キャッチコピー「魂を、震わせろ。心ごと、歌え！」">
+<link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -456,7 +475,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 <p class="home-kicker">HARUKA MIKOTO · UNOFFICIAL FAN ARCHIVE</p>
 <div class="hero-identity"><span class="hero-identity-role">VSINGER</span><strong class="hero-identity-name">春歌みこと</strong></div>
 <h1 class="home-title" id="hero-title"><span class="title-line-one"><b>魂を、</b>震わせろ。</span><span class="title-line-two">心ごと、<em>歌え！</em></span></h1>
-<p class="home-description">多彩な表現力で魅せる歌声と、はじける笑顔。<br>トップオブリア充を目指して、今日も全力邁進中！<br><strong>そんな春歌みことの魅力を、あなたに。</strong></p>
+<p class="home-description">多彩な歌声と豊かな表現力、そしてはじける笑顔。<br>トップオブリア充を目指して、今日も全力邁進中！<br><strong>そんな春歌みことの魅力を、あなたに。</strong></p>
 
 <section class="first-visit" aria-labelledby="first-visit-heading">
 <div class="first-visit-heading"><span>FIRST TIME HERE?</span><h2 id="first-visit-heading">春歌みことを初めて知るあなたへ。</h2></div>
@@ -501,7 +520,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 </div>
 <p class="weekly-data-note" id="home-weekly-status" aria-live="polite">公式再生リストの動画を読み込み中…</p>
 </section>
-<div class="home-foot"><p><strong>HARUKA MIKOTO FAN ARCHIVE</strong> ／ 春歌みこと非公式ファンサイト</p><p>歌声から始まる、春歌みことの魅力への入口。</p></div>
+<div class="home-foot"><p><strong>HARUKA MIKOTO FAN ARCHIVE</strong> ／ 春歌みこと非公式ファンサイト</p><p>あなたの日常を、もっと「みこ充」に。</p></div>
 </div></section>
 </main>
 <iframe class="mikoto-site-frame" id="mikoto-site-frame" title="HARUKA MIKOTO FAN ARCHIVE ページ表示" hidden></iframe>
@@ -528,19 +547,14 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
  const playlistId = 'PLH5YqDbnJYhFlowABgehNdtG1Vkd4U43j';
  const isVideoId = id => /^[A-Za-z0-9_-]{11}$/.test(String(id || ''));
  const fallback = '公式再生リストの最新情報を取得できませんでした。YouTubeからご覧ください。';
- function showFallback(){
-   region.style.display='none';
-   document.getElementById('weekly-heading').textContent='今週のおすすめ';
-   status.textContent=fallback;
- }
  function render(payload){
    if(payload?.status !== 'ready' || payload?.playlistId !== playlistId || !Array.isArray(payload.videos)) return;
    const items=payload.videos.filter(v => isVideoId(v?.id) && typeof v.title === 'string').slice(0,3);
-   if(items.length !== 3) return;
+   if(!items.length) return;
    const cards=Array.from(region.querySelectorAll('.weekly-video-card'));
    items.forEach((v,i)=>{
      const card=cards[i];if(!card)return;
-     card.classList.remove('is-placeholder');card.classList.add('is-ready');
+     card.classList.remove('is-placeholder');
      const anchor=card.querySelector('a');
      anchor.href=`https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
      anchor.setAttribute('aria-label',`${v.title}をYouTubeで見る（新しいタブ）`);
@@ -559,11 +573,11 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
    return true;
  }
  if(['https:','http:'].includes(location.protocol)){
-   fetch('data/weekly_picks.json',{cache:'no-store',signal:typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined})
+   fetch('data/weekly_picks.json',{cache:'no-store'})
      .then(r=>{if(!r.ok)throw new Error('fetch failed');return r.json();})
-     .then(payload=>{if(!render(payload))showFallback();})
-      .catch(showFallback);
- }else showFallback();
+     .then(payload=>{if(!render(payload))status.textContent=fallback;})
+     .catch(()=>{status.textContent=fallback;});
+ }
 })();</script>
 <script id="mikoto-bgm-script">
 (() => {
