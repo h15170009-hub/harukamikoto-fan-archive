@@ -1,20 +1,39 @@
-# SEO設定 v0.9.26
+# SEO設定 v0.9.29 — 独自ドメイン対応
 
-対象URL: https://h15170009-hub.github.io/harukamikoto-fan-archive/
+正規URL: https://harukamikoto-fan-archive.com/
 
-## GitHubへの反映
-更新ZIPを展開し、既存リポジトリのルートにフォルダ階層を維持して上書き。`.github/workflows/youtube-pages.yml` と `scripts/validate_site.py` も更新する。GitHub Actions の YouTube update and deploy Pages が成功することを確認。既存のデータ・画像・Workersは変更不要。
+## 1. GitHubへの反映
+- 既存リポジトリのルートを対象とする。新しいリポジトリは不要。
+- 運用中のサイトには **SEO差分ZIP** の内容だけを、フォルダ階層を維持して上書きする。全体版ZIPは保管用・新規環境用。
+- `.github/workflows/youtube-pages.yml` と `scripts/validate_site.py` も忘れず更新する。Windowsの隠しフォルダ表示にも注意。
+- `data/weekly_picks.json`、`data/cover_top3.json` は同梱元では pending の初期データ。運用中の取得済みJSONを上書きしない。
+- Google/GitHub所有権確認用DNSレコード、Cloudflare DNS設定、GitHub PagesのCustom domain/Enforce HTTPS、Actions Secretsは変更不要。
+- GitHub Actions の YouTube update and deploy Pages が成功することを確認する。
 
-## Google Search Console
-1. https://search.google.com/search-console/ を開く。
-2. URLプレフィックスを選択し、`https://h15170009-hub.github.io/harukamikoto-fan-archive/` を登録する。
-3. HTMLファイル方式を選択し、Googleが発行する `google....html` をそのままリポジトリのルートに保存する（名前・内容を変更しない）。今回のActionsは該当するGoogle確認ファイルも公開する。HTMLタグ方式も利用可能。
-4. Actionsのデプロイ完了後にGoogleの確認ファイルのURLが開けることを確認し、Search Consoleで確認を押す。確認ファイルは削除しない。
-5. サイトマップから `sitemap.xml` を送信する。URLは `https://h15170009-hub.github.io/harukamikoto-fan-archive/sitemap.xml`。
-6. 正式公開時にURL検査でHOMEを検査し、インデックス登録をリクエストする。登録・順位・表示内容はGoogleが決定する。
+## 2. 本番の確認
+- https://harukamikoto-fan-archive.com/ （HTTPS警告がないこと）
+- https://harukamikoto-fan-archive.com/sitemap.xml （新ドメインの公開7ページ）
+- https://harukamikoto-fan-archive.com/robots.txt （クロール許可・新サイトマップURL）
+- https://harukamikoto-fan-archive.com/assets/ogp/ogp.png （OGP画像）
+- 旧GitHub Pages URLから新URLへの転送、wwwありからのアクセス、各ページ・動画・画像を確認。
+- 誕生日企画のWorkers側CORS許可オリジンとTurnstile許可ホストに新ドメインが必要か確認。API実装・Turnstile設定はこのZIPに含まれないため変更していない。テスト投稿やカウンター加算は本番データを汚さないように実施する。
 
-## 設計上の注意
-- robots.txtはホストのルートに置く必要があるため、プロジェクトのサブディレクトリには作成しない。Search Consoleからサイトマップを送信する。
-- 隠しページ2件は既存のnoindex,nofollowを維持し、サイトマップから除外。検索除外のための設定であり、アクセス制限ではない。
-- 構造化データはWebSite/WebPage系のみ。公式サイトや本人の運営を示す情報は付与しない。Google検索の独立したサイト名表示はサブディレクトリでは非対応。
-- 1月1日の公開前にSEO版を本番反映すると、検索に出る可能性がある。公開前に検索結果へ出したくない場合は本番反映・登録を正式公開時まで控える。
+## 3. Google Search Console
+所有権認証済みのドメインプロパティ `harukamikoto-fan-archive.com` を利用する。TXTレコードを削除しない。
+1. https://search.google.com/search-console/ を開き、対象プロパティを選ぶ。
+2. サイトマップを開き、`https://harukamikoto-fan-archive.com/sitemap.xml` を送信する（URL入力欄に接頭辞がある場合は残りを入力）。
+3. URL検査にHOMEの正規URLを入力し、「公開URLをテスト」で取得可能か確認する。
+4. 検索公開のタイミングに合わせ「インデックス登録をリクエスト」。必要に応じて他の公開ページも検査する。
+5. ページのインデックス登録・検索パフォーマンスを後日確認する。送信は掲載・順位・表示内容を保証しない。
+
+## 4. 正式公開と検索除外
+- 正式公開目標は2027年1月15日。現状の公開7ページは既存の index,follow を維持しているため、サイトマップ送信前でも検索結果に出る可能性がある。
+- 正式公開まで検索除外が必要な場合は公開7ページのnoindex対応（検証スクリプトも整合させる）を別途実施し、正式公開時に解除する。robots.txtでブロックしない。確実な非公開にはアクセス制限が必要。
+- 隠しページ2件は既存noindex,nofollowのまま、サイトマップから除外。robots.txtではブロックしない。noindexはアクセス制限ではない。
+- WebSite/WebPage系の構造化データのみ使用。公式サイトや本人の運営を示す情報は付与しない。
+- ページ本文、CSS、JavaScript、画像は変更していない。既存のタイトル・説明文・altは維持。
+
+Google公式資料:
+- https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- https://developers.google.com/search/docs/crawling-indexing/block-indexing
+- https://developers.google.com/search/docs/appearance/site-names

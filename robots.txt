@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harukamikoto-fan-archive.com/sitemap.xml
