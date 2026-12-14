@@ -952,8 +952,8 @@ img { max-width:100%; display:block; }
 
 <!-- v0.9.20: shared OGP and X card -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://harukamikoto-fan-archive.com/about.html">
-<meta property="og:image" content="https://harukamikoto-fan-archive.com/assets/ogp/ogp.png">
+<meta property="og:url" content="https://h15170009-hub.github.io/harukamikoto-fan-archive/about.html">
+<meta property="og:image" content="https://h15170009-hub.github.io/harukamikoto-fan-archive/assets/ogp/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
@@ -962,7 +962,7 @@ img { max-width:100%; display:block; }
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="春歌みことのプロフィール・活動紹介 | HARUKA MIKOTO FAN ARCHIVE">
 <meta name="twitter:description" content="シアーミュージックV所属のVSinger・春歌みこととはどんな人？ プロフィールや活動の歩み、歌・配信・ライブの紹介動画をまとめた非公式ファンサイトです。">
-<meta name="twitter:image" content="https://harukamikoto-fan-archive.com/assets/ogp/ogp.png">
+<meta name="twitter:image" content="https://h15170009-hub.github.io/harukamikoto-fan-archive/assets/ogp/ogp.png">
 <meta name="twitter:image:alt" content="春歌みことのイラストとサイト名、キャッチコピー「魂を、震わせろ。心ごと、歌え！」">
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48.png">
@@ -972,24 +972,24 @@ img { max-width:100%; display:block; }
 <meta name="robots" content="index,follow">
 
 <!-- v0.9.26: SEO -->
-<link rel="canonical" href="https://harukamikoto-fan-archive.com/about.html">
+<link rel="canonical" href="https://h15170009-hub.github.io/harukamikoto-fan-archive/about.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "AboutPage",
-      "@id": "https://harukamikoto-fan-archive.com/about.html#webpage",
-      "url": "https://harukamikoto-fan-archive.com/about.html",
+      "@id": "https://h15170009-hub.github.io/harukamikoto-fan-archive/about.html#webpage",
+      "url": "https://h15170009-hub.github.io/harukamikoto-fan-archive/about.html",
       "name": "春歌みことのプロフィール・活動紹介",
       "description": "シアーミュージックV所属のVSinger・春歌みこととはどんな人？ プロフィールや活動の歩み、歌・配信・ライブの紹介動画をまとめた非公式ファンサイトです。",
       "inLanguage": "ja",
       "isPartOf": {
-        "@id": "https://harukamikoto-fan-archive.com/#website"
+        "@id": "https://h15170009-hub.github.io/harukamikoto-fan-archive/#website"
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://harukamikoto-fan-archive.com/assets/ogp/ogp.png",
+        "url": "https://h15170009-hub.github.io/harukamikoto-fan-archive/assets/ogp/ogp.png",
         "width": 1200,
         "height": 630
       }
@@ -997,6 +997,72 @@ img { max-width:100%; display:block; }
   ]
 }
 </script>
+<style>
+/* v0.9.29 ABOUT — profile highlights, native details, activity timeline. */
+.about-page .about-highlights { margin-top:54px; }
+.about-page .about-highlights-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:20px; }
+.about-page .about-highlights-heading .section-index { margin:0 0 10px; }
+.about-page .about-highlights-heading h3 { font-size:clamp(26px,3vw,38px); margin:0; line-height:1.35; letter-spacing:-.055em; }
+.about-page .about-highlights-heading h3 em { color:var(--red); font-style:normal; }
+.about-page .about-highlights-heading>p { color:#6f626a; margin:0; font-size:13px; line-height:1.8; }
+.about-highlight-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.about-highlight { min-width:0; display:flex; flex-direction:column; padding:23px 20px 15px; border:1px solid #e7d6dc; border-radius:10px; color:#342731; background:#fff8f6; transition:transform .2s,border-color .2s,box-shadow .2s; }
+.about-highlight:hover { transform:translateY(-3px); border-color:#d96b82; box-shadow:0 9px 22px #7d304515; }
+.ah-label { font:850 10px/1.5 Arial,sans-serif; letter-spacing:.09em; color:#a23a56; }
+.about-highlight>strong { display:block; font:900 clamp(29px,3.6vw,48px)/1.12 Arial,sans-serif; letter-spacing:-.055em; margin:20px 0 9px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.about-highlight>strong small { font-size:.5em; letter-spacing:-.025em; margin-left:2px; }
+.about-highlight>strong.ah-date { font-size:clamp(26px,3vw,43px); }
+.about-highlight-nav>strong { font-size:clamp(23px,2.55vw,36px); letter-spacing:-.045em; }
+.about-highlight:focus-visible { outline:3px solid #b52c51; outline-offset:3px; }
+.ah-title { font-size:14px; font-weight:850; margin-bottom:18px; }
+.ah-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; border-top:1px solid #dcb7c2; padding-top:12px; margin-top:auto; font-size:11px; line-height:1.5; color:#9f3651; font-weight:750; }
+.ah-foot>span { font-size:16px; }
+.about-highlight-primary { background:#c93050; border-color:#c93050; color:#fff; }
+.about-highlight-dark { background:#29212e; border-color:#29212e; color:#fff; }
+.about-highlight-primary .ah-label,.about-highlight-primary .ah-foot { color:#fff; }
+.about-highlight-dark .ah-label,.about-highlight-dark .ah-foot { color:#ffd3df; }
+.about-highlight-primary .ah-foot,.about-highlight-dark .ah-foot { border-color:#ffffff35; }
+.about-page .about-more-quick-item { position:relative; background:#fff9f7; }
+.about-page .about-more-quick-item>span { padding-right:30px; line-height:1.5; min-height:30px; }
+.about-quick-icon { position:absolute; right:15px; top:16px; width:25px; height:25px; color:#c63d5c; }
+.about-page .about-more-disclosure summary { grid-template-columns:40px minmax(0,1fr) 25px; gap:8px 12px; }
+.about-page .about-more-no { display:flex; align-items:center; flex-direction:column; justify-content:center; gap:4px; width:38px; min-height:48px; border-radius:7px; background:#fcebee; color:#a93250; font-size:9px; }
+.about-detail-icon { width:21px; height:21px; }
+.about-page .about-more-summary-title { font-size:16px; }
+.about-page .about-more-facts dt { font-size:12px; }
+.about-page .about-more-facts dd { font-size:14px; line-height:1.9; }
+.about-page .number-intro { margin-bottom:16px; }
+.about-history-lead { font-size:14px; color:#66565f; line-height:1.9; margin:0 0 27px; }
+.about-history-list { list-style:none; padding:0 0 0 27px; margin:0; position:relative; display:grid; gap:12px; }
+.about-history-list::before { content:""; position:absolute; top:33px; bottom:33px; left:7px; width:2px; background:#e2a2b1; }
+.about-history-list>li { display:grid; grid-template-columns:180px minmax(0,1fr); gap:25px; align-items:center; background:#fffdfa; border:1px solid #e8d8dc; border-radius:9px; padding:21px 27px; position:relative; }
+.about-history-list>li::before { content:""; position:absolute; left:-26px; top:50%; transform:translateY(-50%); width:12px; height:12px; background:#d64061; border:3px solid #f7f0ee; border-radius:50%; box-shadow:0 0 0 1px #d64061; }
+.ah-year { display:flex; flex-direction:column; gap:7px; border-right:1px solid #e9dce1; padding-right:20px; }
+.ah-year>strong { color:#c63253; font:900 43px/.95 Arial,sans-serif; letter-spacing:-.06em; }
+.ah-year>span { color:#9f3b55; font:800 10px/1.3 Arial,sans-serif; letter-spacing:.10em; }
+.ah-history-copy h3 { font-size:clamp(17px,2vw,23px); line-height:1.5; margin:0 0 5px; letter-spacing:-.035em; }
+.ah-history-copy p { font-size:13px; line-height:1.85; color:#62545d; margin:0; }
+.about-history-list>li.ah-now { background:#29212e; color:white; border-color:#29212e; }
+.ah-now .ah-year { border-color:#ffffff32; }
+.ah-now .ah-year>strong,.ah-now .ah-year>span { color:#ffadc3; }
+.ah-now .ah-history-copy p { color:#e9d9e3; }
+.about-history-link { display:flex; gap:20px; justify-content:space-between; align-items:center; background:#c93050; color:#fff; border-radius:8px; margin:20px 0 0 27px; padding:18px 24px; transition:background .2s; }
+.about-history-link:hover { background:#a92440; }
+.about-history-link>span:first-child { display:flex; flex-direction:column; gap:6px; }
+.about-history-link small { font:800 10px Arial,sans-serif; letter-spacing:.12em; }
+.about-history-link strong { font-size:16px; }
+.ah-link-arrow { font-size:25px; flex-shrink:0; }
+.about-page .about-video-info .about-video-category { display:flex; flex-direction:column; gap:6px; margin-bottom:15px !important; }
+.about-page .about-video-category strong { color:#a92f4c; font-family:inherit; font-size:18px; letter-spacing:-.02em; line-height:1.5; }
+.about-page .about-video-info h3 { font-size:clamp(15px,1.5vw,19px); }
+.about-next-button { display:inline-flex; justify-content:space-between; align-items:center; gap:18px; padding:16px 20px; background:#fff; color:#a62645; border-radius:5px; font-weight:850; font-size:14px; flex-shrink:0; transition:transform .2s; }
+.about-next-button:hover { transform:translateY(-3px); }
+.about-next-button span { font-size:21px; }
+@media(max-width:1000px) { .about-highlight-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-highlight>strong { font-size:43px; } .about-highlight>strong.ah-date { font-size:39px; } .about-highlight-nav>strong { font-size:34px; } }
+@media(max-width:790px) { .about-page .about-highlights { margin-top:38px; } .about-page .about-highlights-heading { align-items:start; flex-direction:column; gap:8px; } .about-history-list>li { grid-template-columns:115px minmax(0,1fr); gap:17px; padding:18px; } .ah-year>strong { font-size:36px; } .ah-year { padding-right:12px; } }
+@media(max-width:540px) { .about-highlight-grid { gap:9px; } .about-highlight { padding:15px 12px 12px; } .ah-label { font-size:9px; letter-spacing:.035em; min-height:27px; } .about-highlight>strong { font-size:clamp(26px,8.2vw,39px); margin:12px 0 6px; } .about-highlight>strong.ah-date { font-size:clamp(24px,7.1vw,34px); } .about-highlight-nav>strong { font-size:clamp(19px,5.8vw,30px); } .ah-title { font-size:12px; margin-bottom:12px; } .ah-foot { font-size:10px; } .about-page .about-more-quick-item>span { font-size:9px; padding-right:26px; min-height:27px; } .about-quick-icon { top:14px; right:12px; width:22px; height:22px; } .about-history-list { padding-left:21px; } .about-history-list::before { left:5px; } .about-history-list>li { grid-template-columns:1fr; gap:9px; padding:16px; } .about-history-list>li::before { left:-21px; top:29px; } .ah-year { flex-direction:row; align-items:baseline; gap:12px; border-right:0; padding:0; } .ah-year>strong { font-size:32px; } .ah-year>span { font-size:9px; } .ah-history-copy h3 { font-size:17px; } .about-history-link { margin-left:21px; padding:14px 15px; } .about-history-link strong { font-size:14px; } .about-page .next-strip-inner { flex-direction:column; align-items:flex-start; gap:20px; } .about-next-button { width:100%; } }
+@media(prefers-reduced-motion:reduce) { .about-highlight,.about-next-button,.about-history-link { transition:none; } .about-highlight:hover,.about-next-button:hover { transform:none; } }
+</style>
 </head>
 <body class="subpage about-page">
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -1058,6 +1124,16 @@ img { max-width:100%; display:block; }
 </div>
 </div>
 
+<div class="container about-highlights" aria-labelledby="highlights-title">
+  <div class="about-highlights-heading"><div><p class="section-index">DISCOVER MIKOTO</p><h3 id="highlights-title">ひと目で知る、<em>春歌みこと。</em></h3></div><p>歌声、歩み、魅力、楽しみ方。気になるところから。</p></div>
+  <div class="about-highlight-grid">
+    <a class="about-highlight about-highlight-primary" href="music.html"><span class="ah-label">01 / SONG REPERTOIRE</span><strong>1,300<small>+</small></strong><span class="ah-title">歌唱レパートリー</span><span class="ah-foot">多彩な歌声を聴く <span aria-hidden="true">↗</span></span></a>
+    <a class="about-highlight" href="history.html"><span class="ah-label">02 / DEBUT</span><strong class="ah-date">2019<small>.06.08</small></strong><span class="ah-title">VSingerデビュー</span><span class="ah-foot">活動の歩みを知る <span aria-hidden="true">↗</span></span></a>
+    <a class="about-highlight about-highlight-nav" href="charm.html"><span class="ah-label">03 / WHY MIKOTO?</span><strong>CHARM</strong><span class="ah-title">春歌みことの魅力</span><span class="ah-foot">好きになる理由を知る <span aria-hidden="true">↗</span></span></a>
+    <a class="about-highlight about-highlight-dark about-highlight-nav" href="guide.html"><span class="ah-label">04 / HOW TO ENJOY</span><strong>FAN GUIDE</strong><span class="ah-title">春歌みことの楽しみ方</span><span class="ah-foot">配信・ライブを楽しむ <span aria-hidden="true">↗</span></span></a>
+  </div>
+</div>
+
 <!-- MORE ABOUT: 情報量を抑えるため、詳細プロフィールは開閉可能にしています -->
 <div class="container about-more" id="more-about">
   <div class="about-more-heading">
@@ -1068,14 +1144,14 @@ img { max-width:100%; display:block; }
     <p>好きなものや趣味、ちょっと意外な一面まで。<br/>気になる項目を開いて、のぞいてみてください。</p>
   </div>
   <div class="about-more-quick" aria-label="春歌みことの豆知識">
-    <div class="about-more-quick-item"><span>HEIGHT</span><strong>160<small>cm</small></strong><p>身長</p></div>
-    <div class="about-more-quick-item"><span>BLOOD TYPE</span><strong>O<small>型</small></strong><p>血液型</p></div>
-    <div class="about-more-quick-item"><span>FAVORITE CHARACTER</span><strong class="about-more-jp">クロミ</strong><p>好きなキャラクター</p></div>
-    <div class="about-more-quick-item"><span>IMAGE COLOR</span><strong class="about-more-pink">PINK</strong><p>イメージカラー</p></div>
+    <div class="about-more-quick-item"><span>HEIGHT</span><svg class="about-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5l-4-4L1 15z" transform="translate(2 2)"/><path d="m9 15 2 2m2-6 2 2m2-6 2 2"/></svg><strong>160<small>cm</small></strong><p>身長</p></div>
+    <div class="about-more-quick-item"><span>BLOOD TYPE</span><svg class="about-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 4-7 8-7 12a7 7 0 0 0 14 0c0-4-4-8-7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg><strong>O<small>型</small></strong><p>血液型</p></div>
+    <div class="about-more-quick-item"><span>FAVORITE CHARACTER</span><svg class="about-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8c0 4-8 10-8 10S4 12 4 8a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 8Z"/></svg><strong class="about-more-jp">クロミ</strong><p>好きなキャラクター</p></div>
+    <div class="about-more-quick-item"><span>IMAGE COLOR</span><svg class="about-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none"/></svg><strong class="about-more-pink">PINK</strong><p>イメージカラー</p></div>
   </div>
   <div class="about-more-details" aria-label="詳しいプロフィール">
     <details class="about-more-disclosure">
-      <summary><span class="about-more-no">01</span><span class="about-more-summary-title">趣味・特技</span><span class="about-more-summary-note">好きなこと、得意なこと</span><span class="about-more-toggle" aria-hidden="true"></span></summary>
+      <summary><span class="about-more-no"><svg class="about-detail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg><span>01</span></span><span class="about-more-summary-title">趣味・特技</span><span class="about-more-summary-note">好きなこと、得意なこと</span><span class="about-more-toggle" aria-hidden="true"></span></summary>
       <div class="about-more-panel">
         <dl class="about-more-facts">
           <div><dt>趣味</dt><dd>歌うこと、食べること、料理（得意料理はオムライス）、友達と遊ぶこと、YouTube視聴、読書、オンラインセッション、メイク、ファッション、カフェ巡り、映画鑑賞、イラスト、散歩、フェス、ダイヤモンドアートなど</dd></div>
@@ -1085,7 +1161,7 @@ img { max-width:100%; display:block; }
       </div>
     </details>
     <details class="about-more-disclosure">
-      <summary><span class="about-more-no">02</span><span class="about-more-summary-title">好きな作品・音楽</span><span class="about-more-summary-note">アニメ、ゲーム、好きな10曲</span><span class="about-more-toggle" aria-hidden="true"></span></summary>
+      <summary><span class="about-more-no"><svg class="about-detail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg><span>02</span></span><span class="about-more-summary-title">好きな作品・音楽</span><span class="about-more-summary-note">アニメ、ゲーム、好きな10曲</span><span class="about-more-toggle" aria-hidden="true"></span></summary>
       <div class="about-more-panel">
         <dl class="about-more-facts">
           <div><dt>アニメ</dt><dd>おねがいマイメロディ、ちいかわ、スマイルプリキュア！、キルミーベイベー</dd></div>
@@ -1097,7 +1173,7 @@ img { max-width:100%; display:block; }
       </div>
     </details>
     <details class="about-more-disclosure">
-      <summary><span class="about-more-no">03</span><span class="about-more-summary-title">好きな食べ物・色・花・季節</span><span class="about-more-summary-note">食べ物、季節、花</span><span class="about-more-toggle" aria-hidden="true"></span></summary>
+      <summary><span class="about-more-no"><svg class="about-detail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v6a4 4 0 0 0 8 0V3M8 3v18M19 3c-3 2-4 6-4 10h5m0-10v18"/></svg><span>03</span></span><span class="about-more-summary-title">好きな食べ物・色・花・季節</span><span class="about-more-summary-note">食べ物、季節、花</span><span class="about-more-toggle" aria-hidden="true"></span></summary>
       <div class="about-more-panel">
         <dl class="about-more-facts">
           <div><dt>好きな食べ物</dt><dd>お寿司、ラーメン、カレー</dd></div>
@@ -1109,7 +1185,7 @@ img { max-width:100%; display:block; }
       </div>
     </details>
     <details class="about-more-disclosure">
-      <summary><span class="about-more-no">04</span><span class="about-more-summary-title">性格・ちょっと意外な一面</span><span class="about-more-summary-note">好きなこと、苦手なこと</span><span class="about-more-toggle" aria-hidden="true"></span></summary>
+      <summary><span class="about-more-no"><svg class="about-detail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 0 0 8 0M8 9h.01M16 9h.01" stroke-width="2.5"/></svg><span>04</span></span><span class="about-more-summary-title">性格・ちょっと意外な一面</span><span class="about-more-summary-note">好きなこと、苦手なこと</span><span class="about-more-toggle" aria-hidden="true"></span></summary>
       <div class="about-more-panel">
         <dl class="about-more-facts">
           <div><dt>性格</dt><dd>明るい！元気！能天気！スーパーポジティブ！</dd></div>
@@ -1127,19 +1203,23 @@ img { max-width:100%; display:block; }
 <section aria-labelledby="numbers-title" class="number-section">
 <div class="container">
 <div class="number-intro"><p class="section-index">02 / ACTIVITY HISTORY</p><h2 class="display-title" id="numbers-title">活動のはじまりと、<em>その先へ。</em></h2></div>
-<div class="number-grid about-milestones">
-<article class="number-tile number-tile-red"><span class="tile-label">DEBUT</span><div><strong>2019</strong><p>2019年6月8日、VSingerとしてデビュー。</p></div><small>「ウタゴエ放送部♪」のメンバーとして活動を開始しました。</small></article>
-<article class="number-tile number-tile-cream"><span class="tile-label">SHEER MUSIC V</span><div><strong>2021</strong><p>2021年12月1日、シアーミュージックVへ。</p></div><small>個人YouTubeチャンネルを開設し、新たな活動をスタートしました。</small></article>
-<article class="number-tile number-tile-dark about-current-tile"><span class="tile-label">NOW / ONGOING</span><div><strong>NOW</strong><p>歌を通じて、広がり続ける活動の世界。</p></div><small>オフラインライブやVRChatでの活動など、新しい表現の場にも積極的に挑戦しています。</small></article>
-</div>
+<p class="about-history-lead">デビューから、仲間との活動、新しい世界への挑戦まで。春歌みことの歩みを5つの節目で紹介します。</p>
+<ol class="about-history-list">
+  <li><div class="ah-year"><strong>2019</strong><span>DEBUT</span></div><div class="ah-history-copy"><h3>VSingerとしてデビュー。</h3><p>6月8日、ウタゴエ放送部♪のメンバーとしてデビュー。</p></div></li>
+  <li><div class="ah-year"><strong>2021</strong><span>NEW CHAPTER</span></div><div class="ah-history-copy"><h3>シアーミュージックVへ。</h3><p>12月1日、個人チャンネルでの活動とバンドへの挑戦が始まる。</p></div></li>
+  <li><div class="ah-year"><strong>2024</strong><span>BREAKTHROUGH</span></div><div class="ah-history-copy"><h3>積み重ねた努力が、実績に。</h3><p>新モデルのお披露目、シアーミュージックV初のリアルワンマンライブ、最優秀歌唱賞受賞。</p></div></li>
+  <li><div class="ah-year"><strong>2026</strong><span>NEXT WORLD</span></div><div class="ah-history-copy"><h3>新しい世界へ。</h3><p>バーチャルピューロ公式アンバサダー2期生に就任。VRChatでの活動にも挑戦。</p></div></li>
+  <li class="ah-now"><div class="ah-year"><strong>NOW</strong><span>KEEP GOING</span></div><div class="ah-history-copy"><h3>目指すは、トップオブリア充！</h3><p>歌を軸に、さまざまな活動へ挑戦を続けています。</p></div></li>
+</ol>
+<a class="about-history-link" href="history.html"><span><small>HISTORY / 2019 – NOW</small><strong>春歌みことの歩みをもっと知る</strong></span><span class="ah-link-arrow" aria-hidden="true">↗</span></a>
 </div>
 </section>
 <section aria-labelledby="lovable-title" class="detail-section lovable-section about-activities" id="activities">
 <div class="container">
   <div class="about-activities-intro">
     <p class="section-index">03 / ACTIVITIES</p>
-    <h2 class="display-title" id="lovable-title">動画、配信、<em>そしてライブへ。</em></h2>
-    <p>オリジナルソング、配信・企画、ライブ映像。春歌みことの活動を、3本の動画からご紹介します。</p>
+    <h2 class="display-title" id="lovable-title">3本の動画で知る、<em>春歌みこと。</em></h2>
+    <p>歌って、挑戦して、ステージで輝く。まずはこの3本から。</p>
   </div>
   <div class="about-video-grid">
     <article class="about-video-card">
@@ -1151,7 +1231,7 @@ img { max-width:100%; display:block; }
           <span class="about-video-poster-hint" aria-hidden="true">YouTubeで見る ↗</span>
         </a>
       </div>
-      <div class="about-video-info"><p class="about-video-category">ORIGINAL SONG</p><h3>歌え！／春歌みこと 【オリジナル曲】</h3><p>春歌みことを知るなら、まずはこの一曲！ 力強い歌声と、歌に懸ける想いが詰まったオリジナルソングです。</p>
+      <div class="about-video-info"><p class="about-video-category"><span>ORIGINAL SONG</span><strong>歌声を知る。</strong></p><h3>歌え！／春歌みこと 【オリジナル曲】</h3><p>春歌みことを知るなら、まずはこの一曲！ 力強い歌声と、歌に懸ける想いが詰まったオリジナルソングです。</p>
        <a href="https://www.youtube.com/watch?v=X67u3GBf0WM" aria-label="歌え！／春歌みこと 【オリジナル曲】をYouTubeで見る（新しいタブ）" target="_blank" rel="noopener noreferrer">YouTubeで見る <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="about-video-card">
@@ -1163,7 +1243,7 @@ img { max-width:100%; display:block; }
           <span class="about-video-poster-hint" aria-hidden="true">YouTubeで見る ↗</span>
         </a>
       </div>
-      <div class="about-video-info"><p class="about-video-category">PROJECT VIDEO</p><h3>【スカイダイビング】高所恐怖症、VRで克服できる説</h3><p>高所恐怖症のみこちゃんは、VRで予習すれば空を飛べるのか！？ 苦手なことにも挑戦する春歌みことの姿をご覧ください。</p>
+      <div class="about-video-info"><p class="about-video-category"><span>PROJECT VIDEO</span><strong>人柄を知る。</strong></p><h3>【スカイダイビング】高所恐怖症、VRで克服できる説</h3><p>高所恐怖症のみこちゃんは、VRで予習すれば空を飛べるのか！？ 苦手なことにも挑戦する春歌みことの姿をご覧ください。</p>
        <a href="https://www.youtube.com/watch?v=7PAxw0SKJSE&amp;t=2s" aria-label="【スカイダイビング】高所恐怖症、VRで克服できる説をYouTubeで見る（新しいタブ）" target="_blank" rel="noopener noreferrer">YouTubeで見る <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="about-video-card">
@@ -1175,14 +1255,14 @@ img { max-width:100%; display:block; }
           <span class="about-video-poster-hint" aria-hidden="true">YouTubeで見る ↗</span>
         </a>
       </div>
-      <div class="about-video-info"><p class="about-video-category">LIVE PERFORMANCE</p><h3>【3D LIVE】vortex Anniversary FES 2025 @vortex 春歌みこと ライブダイジェスト映像</h3><p>ステージを駆ける姿、力強い歌声、観客との一体感。ライブで輝く春歌みことの姿をお楽しみください。</p>
+      <div class="about-video-info"><p class="about-video-category"><span>LIVE PERFORMANCE</span><strong>ステージでの姿を知る。</strong></p><h3>【3D LIVE】vortex Anniversary FES 2025 @vortex 春歌みこと ライブダイジェスト映像</h3><p>ステージを駆ける姿、力強い歌声、観客との一体感。ライブで輝く春歌みことの姿をお楽しみください。</p>
        <a href="https://www.youtube.com/watch?v=1-ryckGqTck" aria-label="【3D LIVE】vortex Anniversary FES 2025 @vortex 春歌みこと ライブダイジェスト映像をYouTubeで見る（新しいタブ）" target="_blank" rel="noopener noreferrer">YouTubeで見る <span aria-hidden="true">↗</span></a></div>
     </article>
   </div>
   <div class="about-activities-actions"><a class="button button-dark" href="music.html">もっと動画を見る <span aria-hidden="true">↗</span></a><a class="subtle-link" href="history.html">出演・活動歴を見る / HISTORY <span aria-hidden="true">↗</span></a></div>
 </div>
 </section>
-<section aria-label="次のページへ" class="next-page-strip"><div class="container next-strip-inner"><div><p>NEXT / CHARM</p><h2>ファンが語る、<span>3つの魅力。</span></h2></div><a aria-label="CHARMページへ" class="next-round" href="charm.html">↗</a></div></section>
+<section aria-label="次のページへ" class="next-page-strip"><div class="container next-strip-inner"><div><p>NEXT / CHARM</p><h2>ファンが語る、<span>3つの魅力。</span></h2></div><a aria-label="CHARMページへ" class="about-next-button" href="charm.html">3つの魅力を知る <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>当サイトは個人が制作・運営する非公式ファンサイトです。<br/>春歌みこと本人および所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">BACK TO HOME ↗</a><a href="https://www.youtube.com/@mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL YOUTUBE ↗</a><a href="https://x.com/mikoto_songs" rel="noopener noreferrer" target="_blank">OFFICIAL X ↗</a></div></div><div class="container footer-bottom"><span>© 2026–2027 HARUKA MIKOTO FAN ARCHIVE / FAN-MADE</span><span>DESIGNED WITH ♥ FOR MIKOTO</span></div></footer>
 <script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
