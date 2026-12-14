@@ -57,7 +57,13 @@ jobs:
       - name: Build publish directory
         run: |
           mkdir -p _site
-          cp index.html about.html charm.html guide.html history.html music.html birthday.html kotomi.html kotomi-about.html _site/
+          cp index.html about.html charm.html guide.html history.html music.html birthday.html kotomi.html kotomi-about.html sitemap.xml robots.txt _site/
+          # Preserve Google Search Console HTML verification files, if supplied.
+          for file in google*.html; do
+            if [ -f "$file" ] && [[ "$file" =~ ^google[[:xdigit:]]+\.html$ ]]; then
+              cp "$file" _site/
+            fi
+          done
           cp -R assets data _site/
           touch _site/.nojekyll
           python scripts/validate_site.py --site _site
