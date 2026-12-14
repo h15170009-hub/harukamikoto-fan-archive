@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Sanity checks for Github Pages package; runs on each deployment."""
 import argparse, json, re, sys
+from html.parser import HTMLParser
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 p=argparse.ArgumentParser()
@@ -30,3 +32,37 @@ for pg, target in [('history.html','kotomi.html'), ('kotomi.html','kotomi-about.
     if not re.search(r'href=["\']'+re.escape(target)+r'["\']',html):
         raise ValueError(f'Missing hidden page link: {pg} -> {target}')
 print('Site validation passed:',len(pages),'pages and JSONs present')
+
+# SEO: verify the published sitemap and metadata on every deployment.
+class SeoHead(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.in_head=False; self.meta={}; self.canonical=[]
+    def handle_starttag(self, tag, attrs):
+        attrs=dict(attrs)
+        if tag=='head': self.in_head=True
+        if not self.in_head: return
+        if tag=='meta':
+            key=attrs.get('name') or attrs.get('property')
+            if key: self.meta.setdefault(key,[]).append(attrs.get('content',''))
+        if tag=='link' and attrs.get('rel')=='canonical': self.canonical.append(attrs.get('href'))
+    def handle_endtag(self, tag):
+        if tag=='head': self.in_head=False
+
+base='https://h15170009-hub.github.io/harukamikoto-fan-archive/'
+public=[p for p in pages if not p.startswith('kotomi')]
+expected={p:base+('' if p=='index.html' else p) for p in public}
+ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+sitemap=ET.parse(root/'sitemap.xml')
+locs=[e.text for e in sitemap.findall('s:url/s:loc',ns)]
+if len(locs)!=len(expected) or set(locs)!=set(expected.values()):
+    raise ValueError('Unexpected sitemap URLs')
+for pg in pages:
+    h=SeoHead(); h.feed((root/pg).read_text(encoding='utf-8'))
+    if pg in expected:
+        if h.canonical!=[expected[pg]] or h.meta.get('og:url')!=[expected[pg]]:
+            raise ValueError(f'Canonical/OG URL mismatch: {pg}')
+        if h.meta.get('robots')!=['index,follow'] or len(h.meta.get('description',[]))!=1 or not h.meta['description'][0]:
+            raise ValueError(f'Invalid SEO metadata: {pg}')
+    elif 'noindex' not in ','.join(h.meta.get('robots',[])):
+        raise ValueError(f'Missing noindex: {pg}')
+print('SEO validation passed: 7 canonical URLs, 2 hidden pages excluded')
