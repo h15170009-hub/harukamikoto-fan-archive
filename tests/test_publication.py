@@ -35,7 +35,7 @@ class PublicationTests(unittest.TestCase):
                 self.assertIn('2027.01.01',text)
                 self.assertNotIn('{{',text)
             self.assertEqual(bp.build(ROOT, live, AFTER),'live')
-            for p in (*bp.PAGES,'robots.txt','sitemap.xml','data/weekly_picks.json','data/cover_top3.json'):
+            for p in (*bp.PAGES,'robots.txt','sitemap.xml','data/weekly_picks.json','data/cover_top3.json','data/music_archive.csv'):
                 self.assertEqual((ROOT/p).read_bytes(),(live/p).read_bytes())
             with self.assertRaises(ValueError): bp.build(ROOT, live, BEFORE)
 

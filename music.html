@@ -3,7 +3,7 @@
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>春歌みことのおすすめ曲・歌ってみた・歌枠 | HARUKA MIKOTO FAN ARCHIVE</title>
 <meta property="og:title" content="春歌みことのおすすめ曲・歌ってみた・歌枠 | HARUKA MIKOTO FAN ARCHIVE">
-<meta name="mikoto-build" content="0.9.29">
+<meta name="mikoto-build" content="0.9.36">
 <meta name="description" content="春歌みことのオリジナル曲、歌ってみた動画、歌枠を紹介。元気・かっこいい・可愛い・感動など、ファンが選んだ34作品と選曲理由を掲載しています。">
 <style>@charset "utf-8";
 :root {
@@ -1114,6 +1114,62 @@ img { max-width:100%; display:block; }
   ]
 }
 </script>
+<style id="music-archive-style">
+.music-page .music-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.music-page .music-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.music-page .music-shortcuts a[role="tab"]{min-height:48px}}
+#music-archive{background:#fffdfa;--ma-red:#d63859;--ma-border:#e7dce1;--ma-text:#29212a;--ma-muted:#655a62;color:var(--ma-text)}
+#music-archive .ma-title{font:900 clamp(22px,3.3vw,39px)/1.2 system-ui,sans-serif;letter-spacing:.015em;border-left:5px solid var(--ma-red);padding-left:14px;margin:0 0 24px}
+#music-archive .ma-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;align-items:start}
+#music-archive .ma-player{position:sticky;top:100px;min-width:0}
+#music-archive .ma-screen{aspect-ratio:16/9;min-height:200px;background:#19151d;border:1px solid #3b3039;border-radius:8px;overflow:hidden;display:grid;place-items:center;color:#f0e4e8;text-align:center;padding:0;scroll-margin-top:90px}
+#music-archive .ma-screen iframe{width:100%;height:100%;min-height:200px;border:0;display:block}
+#music-archive .ma-placeholder{padding:16px;font-size:14px}
+#music-archive .ma-playing{font-weight:800;font-size:14px;overflow-wrap:anywhere;margin:12px 0 5px}
+#music-archive .ma-external{display:inline-block;color:#b52d4a;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+#music-archive .ma-error{font-size:13px;color:#a82e45;margin:8px 0;overflow-wrap:anywhere}
+#music-archive .ma-library{min-width:0;display:flex;flex-direction:column;gap:10px}
+#music-archive input[type=search]{width:100%;padding:13px 15px;color:var(--ma-text);font:inherit;background:white;border:1px solid var(--ma-border);border-radius:7px}
+#music-archive input:focus-visible,#music-archive button:focus-visible,#music-archive a:focus-visible{outline:2px solid var(--ma-red);outline-offset:-2px}
+#music-archive .ma-searchbar{display:flex;gap:8px;align-items:stretch;min-width:0}
+#music-archive .ma-searchbar input[type=search]{flex:1;min-width:0;width:0}
+#music-archive .ma-mode{display:flex;flex:none;align-items:stretch;min-width:0;margin:0;padding:0;border:1px solid var(--ma-border);border-radius:7px;background:#fff;overflow:hidden}
+#music-archive .ma-mode label{position:relative;display:flex;cursor:pointer;align-items:stretch}
+#music-archive .ma-mode label+label{border-left:1px solid var(--ma-border)}
+#music-archive .ma-mode input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+#music-archive .ma-mode span{display:flex;align-items:center;justify-content:center;padding:0 12px;font:800 12px/1 system-ui,sans-serif;color:var(--ma-muted)}
+#music-archive .ma-mode input:checked+span{background:#b52d4a;color:white}
+#music-archive .ma-mode input:focus-visible+span{outline:2px solid var(--ma-red);outline-offset:-3px}
+#music-archive .ma-mode:disabled{opacity:.55}
+#music-archive .ma-search-help{margin:0;font-size:11px;line-height:1.4;color:var(--ma-muted)}
+@media(max-width:420px){#music-archive .ma-mode span{padding:0 9px}#music-archive .ma-searchbar input[type=search]{padding:11px 9px;font-size:13px}}
+#music-archive .ma-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#music-archive .ma-tools label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ma-muted)}
+#music-archive .ma-tools select,#music-archive .ma-tools button,#music-archive .ma-date-range input{font:inherit;font-size:12px;color:var(--ma-text);background:white;border:1px solid var(--ma-border);border-radius:6px;padding:8px;min-width:0;max-width:100%}
+#music-archive .ma-tools button{cursor:pointer;color:#b52d4a}
+#music-archive .ma-filters{border:1px solid var(--ma-border);border-radius:7px;background:#fff;padding:0 10px}
+#music-archive .ma-filters summary{font-size:12px;font-weight:750;color:var(--ma-text);padding:9px 0;cursor:pointer}
+#music-archive .ma-date-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:10px}
+#music-archive .ma-date-range label{font-size:12px;color:var(--ma-muted);display:flex;flex-direction:column;gap:4px;min-width:0}
+#music-archive .ma-count{margin:0;font-size:12px;color:var(--ma-muted);font-variant-numeric:tabular-nums}
+#music-archive .ma-tools select:focus-visible,#music-archive summary:focus-visible{outline:2px solid var(--ma-red);outline-offset:2px}
+#music-archive .ma-filters[open] summary{border-bottom:1px solid var(--ma-border);margin-bottom:9px}
+#music-archive .ma-songs{height:clamp(300px,65vh,740px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid var(--ma-border);border-radius:7px;background:white}
+#music-archive .ma-song{border-bottom:1px solid var(--ma-border)}
+#music-archive .ma-song-button{border:0;background:transparent;color:inherit;text-align:left;font:inherit;font-size:14px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;width:100%;overflow-wrap:anywhere}
+#music-archive .ma-song-button::after{content:'＋';color:var(--ma-red);flex:none}
+#music-archive .ma-song-button[aria-expanded=true]{color:#b52d4a;background:#fcebf0}
+#music-archive .ma-song-button[aria-expanded=true]::after{content:'−'}
+#music-archive .ma-song-button:hover,#music-archive .ma-record:hover{background:#f9edf1}
+#music-archive .ma-history{background:#fff9fa;padding:0 7px 7px}
+#music-archive .ma-columns,#music-archive .ma-record{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(77px,.9fr) minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:center;text-align:left;overflow-wrap:anywhere}
+#music-archive .ma-columns{font-size:11px;font-weight:750;color:var(--ma-muted);padding:10px 7px}
+#music-archive .ma-record{font:inherit;font-size:12px;line-height:1.5;border:0;border-top:1px solid var(--ma-border);background:transparent;width:100%;color:inherit;cursor:pointer;padding:12px 7px}
+#music-archive .ma-record[aria-current=true]{background:#f8dce5;box-shadow:inset 3px 0 var(--ma-red)}
+#music-archive .ma-message,#music-archive .ma-local{padding:13px;color:var(--ma-muted);font-size:13px;overflow-wrap:anywhere}
+#music-archive .ma-local{border:1px dashed var(--ma-border);border-radius:7px}#music-archive .ma-local input{display:block;max-width:100%;margin-top:6px}
+#music-archive [hidden]{display:none!important}
+@media(max-width:780px){#music-archive .ma-layout{grid-template-columns:1fr;gap:18px}#music-archive .ma-player{position:static}#music-archive .ma-songs{height:55vh}#music-archive .ma-columns,#music-archive .ma-record{grid-template-columns:minmax(0,1.7fr) minmax(68px,.8fr) minmax(0,1fr) minmax(0,.9fr);gap:5px}#music-archive .ma-record{font-size:11px;padding:10px 5px}}
+</style>
 </head>
 <body class="subpage music-page"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main id="main">
 <section class="music-hero"><div class="container music-hero-grid"><div class="music-hero-copy">
@@ -1123,7 +1179,7 @@ img { max-width:100%; display:block; }
 <p>力強く、かわいく、時に優しく。<br/>オリジナル曲から歌ってみた、歌枠やライブまで。<br/>春歌みことの多彩な歌声から、あなたの心に残る一曲を見つけてください。</p>
 
 </div><div aria-hidden="true" class="music-hero-art"><div class="music-vinyl"><div class="music-vinyl-center"><span class="vinyl-label-overline">HARUKA</span><strong>MIKOTO</strong><span class="vinyl-label-sub">MUSIC ARCHIVE</span><i class="vinyl-spindle"></i></div></div><span class="music-hero-note note-a">♫</span><span class="music-hero-note note-b">♪</span><span class="music-hero-ghost">SING.</span></div></div></section>
-<div aria-label="音楽コンテンツ" class="music-shortcuts container" id="music-tabs"><a href="#originals">01 <strong>オリジナル曲</strong></a><a href="#covers">02 <strong>歌ってみた</strong></a><a href="#fan-select">03 <strong>ファンのおすすめ</strong></a></div>
+<div aria-label="音楽コンテンツ" class="music-shortcuts container" id="music-tabs"><a href="#originals">01 <strong>オリジナル曲</strong></a><a href="#covers">02 <strong>歌ってみた</strong></a><a href="#fan-select">03 <strong>ファンのおすすめ</strong></a><a href="#music-archive">04 <strong>ミュージックアーカイブ</strong></a></div>
 <section class="music-section music-original" id="originals"><div class="container">
 <div class="music-section-heading"><div><p class="music-section-kicker">01 / ORIGINAL SONGS</p><h2>春歌みことの<span>オリジナル曲。</span></h2><p>春歌みこと自身のオリジナル曲をじっくりと。お気に入りの一曲を見つけてください。</p></div><a class="music-section-link" href="https://www.youtube.com/playlist?list=PLH5YqDbnJYhGRQdF_2ocOddpPXlBnRb1b" rel="noopener noreferrer" target="_blank">オリジナル曲をすべて見る ↗</a></div>
 <div class="music-feature-row"><div class="music-feature-label"><span>FEATURED SONG</span><strong>まずは、<br/>この一曲から。</strong><p>春歌みことのオリジナル曲「歌え！」をピックアップ。</p></div>
@@ -1173,7 +1229,7 @@ img { max-width:100%; display:block; }
  <div class="fan-selection-close-footer"><button type="button" class="fan-selection-close fan-selection-close-bottom" id="fan-selection-close-bottom" aria-label="選曲ノートを閉じる">選曲ノートを閉じる <span aria-hidden="true">×</span></button></div>
 </div>
 <div class="music-fan-foot"><span>SELECTED BY FAN / UNOFFICIAL</span><p>ここで紹介する全34作品は、サイト制作者がファンの視点で選んだ非公式のおすすめです。楽曲や歌枠への思いを綴っています。</p></div>
-</div></section><section class="music-finale"><div class="container music-finale-inner"><div><span>KEEP LISTENING</span><h2>あなたのお気に入りは、<br/>見つかりましたか？</h2><p>歌声の向こうには、まだまだたくさんの魅力が待っています。<br/>もっと春歌みことを知ってみませんか？</p></div><a class="music-btn music-btn-primary" href="charm.html">春歌みことの魅力を知る <span>↗</span></a></div></section></main><footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>当サイトは個人が制作・運営する非公式ファンサイトです。春歌みこと本人および所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="charm.html">CHARM ↗</a></div></div></footer><script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
+</div></section><section class="music-section music-archive" id="music-archive" hidden><div class="container"><h2 class="ma-title">MIKOTO MUSIC ARCHIVE</h2><div class="ma-layout"><div class="ma-player" aria-label="プレイヤー"><div class="ma-screen" id="ma-screen"><span class="ma-placeholder">曲を選択してください</span></div><p id="ma-playing" class="ma-playing" hidden></p><p id="ma-error" class="ma-error" role="status" hidden></p><a class="ma-external" id="ma-external" target="_blank" rel="noopener noreferrer" hidden>YouTubeで聴く（歌唱開始位置から） ↗</a></div><div class="ma-library" aria-label="楽曲検索"><div class="ma-searchbar"><input id="ma-search" type="search" placeholder="曲名・歌手・枠タイトル・配信日を検索" aria-label="曲名・歌手・配信タイトル・配信日（YYYYMMDD）を検索" aria-describedby="ma-search-help" autocomplete="off" disabled><fieldset class="ma-mode" id="ma-mode" aria-label="検索方法" disabled><label><input type="radio" name="ma-match" value="and" checked><span>AND</span></label><label><input type="radio" name="ma-match" value="or"><span>OR</span></label></fieldset></div><p id="ma-search-help" class="ma-search-help">スペースで区切って検索（AND：すべて一致／OR：いずれか一致／-語句：除外）</p><div class="ma-tools"><label>並べ替え<select id="ma-sort" disabled aria-label="曲の並べ替え"><option value="name">曲名順</option><option value="count-desc">歌唱回数が多い順</option><option value="count-asc">歌唱回数が少ない順</option><option value="latest">最新歌唱日順</option><option value="oldest">最古の歌唱日順</option></select></label><button id="ma-clear" type="button" disabled>検索クリア</button></div><details class="ma-filters" id="ma-filters"><summary>詳細検索（配信期間）</summary><div class="ma-date-range"><label>開始日<input id="ma-from" type="date" disabled></label><label>終了日<input id="ma-to" type="date" disabled></label></div></details><p class="ma-count" id="ma-count" role="status" aria-live="polite" aria-atomic="true"></p><div class="ma-local" id="ma-local" hidden><label>ローカル確認用CSVを選択（公開されません）<input id="ma-file" type="file" accept=".csv,text/csv"></label></div><div class="ma-songs" id="ma-songs" aria-label="楽曲一覧" tabindex="0"><div class="ma-message">読み込み中…</div></div></div></div></div></section><section class="music-finale"><div class="container music-finale-inner"><div><span>KEEP LISTENING</span><h2>あなたのお気に入りは、<br/>見つかりましたか？</h2><p>歌声の向こうには、まだまだたくさんの魅力が待っています。<br/>もっと春歌みことを知ってみませんか？</p></div><a class="music-btn music-btn-primary" href="charm.html">春歌みことの魅力を知る <span>↗</span></a></div></section></main><footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>当サイトは個人が制作・運営する非公式ファンサイトです。春歌みこと本人および所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="charm.html">CHARM ↗</a></div></div></footer><script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
 (() => {
   'use strict';
   const menuToggle = document.querySelector('#menu-toggle');
@@ -1785,6 +1841,45 @@ window.MIKOTO_FAN_SELECT={
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('pageshow',refresh);
   button.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
   refresh();
+})();
+</script>
+<script id="music-archive-script">
+(()=>{
+'use strict';
+const $=id=>document.getElementById('ma-'+id);let groups=[],expanded=null,active=null,player=null,serial=0,apiPromise=null,loaded=false,loading=false;
+const root=document.getElementById('music-archive');
+const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)||location.protocol==='file:';
+function resetPlayer(){serial++;try{player?.destroy()}catch(_){}player=null;$('screen').replaceChildren(Object.assign(document.createElement('span'),{className:'ma-placeholder',textContent:'曲を選択してください'}));$('playing').hidden=$('external').hidden=$('error').hidden=true;active=null;}
+function playerApi(){if(window.YT?.Player)return Promise.resolve(window.YT);if(!apiPromise)apiPromise=new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';let timer=setTimeout(()=>{apiPromise=null;reject(Error('API timeout'));},12000);const previous=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);try{previous?.()}catch(_){}resolve(window.YT)};s.onerror=()=>{clearTimeout(timer);apiPromise=null;reject(Error('API unavailable'))};document.head.append(s)});return apiPromise;}
+function errorMessage(code){return ({2:'動画情報に誤りがある可能性があります。',5:'プレイヤーで再生できません。',100:'動画が非公開または削除されている可能性があります。',101:'この動画は埋め込み再生が許可されていません。',150:'この動画は埋め込み再生が許可されていません。',153:'YouTubeが埋め込み元を識別できませんでした。'})[code]||'サイト内で再生できません。';}
+// RFC 4180-style CSV parser: handles BOM, escaped quotes, commas and embedded newlines.
+function parseCSV(text){text=text.replace(/^\uFEFF/,'');const rows=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else quoted=false}else field+=c}else if(c==='"'&&field===''){quoted=true}else if(c===','){row.push(field);field=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v!==''))rows.push(row);row=[];field=''}else field+=c}if(quoted)throw Error('CSVの引用符が閉じていません');row.push(field);if(row.some(v=>v!==''))rows.push(row);return rows}
+const normalize=s=>s.normalize('NFKC').toLocaleLowerCase('ja').replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/\s+/g,'');
+function videoId(s){try{const u=new URL(s);if(!['https:','http:'].includes(u.protocol))return null;let id=null;if(['www.youtube.com','youtube.com','m.youtube.com'].includes(u.hostname)){id=u.searchParams.get('v');if(!id)id=u.pathname.match(/^\/(?:live|shorts|embed)\/([^/]+)/)?.[1]}else if(u.hostname==='youtu.be')id=u.pathname.split('/')[1];return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:null}catch{return null}}
+function seconds(s){const m=s.trim().match(/^(\d+):([0-5]\d):([0-5]\d)$/);return m?Number(m[1])*3600+Number(m[2])*60+Number(m[3]):null}
+// Index each performance independently so a date/stream/artist search never includes unrelated rows.
+function load(text){const rows=parseCSV(text);const header=(rows.shift()||[]).map(s=>s.trim().normalize('NFKC'));const names=['URL','配信タイトル','配信日','開始位置','曲名','歌手名','曲名（ひらがな）','歌手名（ひらがな）'];const ix=names.map(n=>header.indexOf(n.normalize('NFKC')));if([0,1,3,4].some(i=>ix[i]<0))throw Error('CSVの必要な列が見つかりません');const map=new Map(),seen=new Set();for(const r of rows){const [url,title,date,time,song,artist,songKana,artistKana]=ix.map(i=>(r[i]||'').trim());const id=videoId(url),start=seconds(time);if(!song||!id||start===null||!Number.isSafeInteger(start))continue;const key=JSON.stringify([id,start,song,artist]);if(seen.has(key))continue;seen.add(key);const search=[song,songKana,title,date,date.replace(/[^0-9]/g,''),artist,artistKana].map(normalize);if(!map.has(song))map.set(song,[]);map.get(song).push({key,id,start,title,date,song,artist,search})}groups=[...map].map(([song,records])=>({song,records:records.sort((a,b)=>b.date.localeCompare(a.date)||a.start-b.start)})).sort((a,b)=>a.song.localeCompare(b.song,'ja',{numeric:true}));expanded=null;resetPlayer();for(const field of ['search','mode','sort','clear','from','to'])$(field).disabled=false;render()}
+function play(rec){resetPlayer();const token=serial;active=rec.key;const iframe=document.createElement('iframe');iframe.id='ma-youtube-player';iframe.title=rec.song;iframe.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';const params=new URLSearchParams({start:String(rec.start),autoplay:'1',rel:'0',enablejsapi:'1',playsinline:'1'});if(location.protocol==='https:'||location.protocol==='http:')params.set('origin',location.origin);iframe.src=`https://www.youtube.com/embed/${rec.id}?${params}`;$('screen').replaceChildren(iframe);$('playing').textContent=rec.song+(rec.artist?' / '+rec.artist:'');$('playing').hidden=false;$('external').href=`https://www.youtube.com/watch?v=${rec.id}&t=${rec.start}s`;$('external').hidden=false;root.querySelectorAll('.ma-record').forEach(el=>el.setAttribute('aria-current',String(el.dataset.key===active)));playerApi().then(YT=>{if(token!==serial||!iframe.isConnected)return;player=new YT.Player(iframe,{events:{onError:e=>{if(token!==serial)return;$('error').textContent=errorMessage(e.data)+'（エラー '+e.data+'） YouTubeで聴くリンクをお試しください。';$('error').hidden=false;},onAutoplayBlocked:()=>{if(token!==serial)return;$('error').textContent='自動再生が制限されています。プレイヤーの再生ボタンを押してください。';$('error').hidden=false;},onStateChange:e=>{if(token===serial&&e.data===1)$('error').hidden=true;}}});}).catch(()=>{/* iframe still works; direct link always available */});if(matchMedia('(max-width:780px)').matches)$('screen').scrollIntoView({block:'start',behavior:'smooth'})}
+function dateKey(value){return /^\d{4}-\d{2}-\d{2}$/.test(value)?value:''}
+function compareName(a,b){return a.song.localeCompare(b.song,'ja',{numeric:true})}
+function dateEdge(records,latest){const days=records.map(r=>dateKey(r.date)).filter(Boolean).sort();return latest?days[days.length-1]||'':days[0]||''}
+function render(){const box=$('songs'),raw=$('search').value.normalize('NFKC').trim().split(/\s+/).filter(Boolean),terms=raw.filter(t=>!t.startsWith('-')||t==='-').map(normalize),excluded=raw.filter(t=>t.startsWith('-')&&t.length>1).map(t=>normalize(t.slice(1))).filter(Boolean),mode=$('mode').querySelector('input:checked').value,from=$('from').value,to=$('to').value,sort=$('sort').value,frag=document.createDocumentFragment(),invalid=!!(from&&to&&from>to);
+const matches=r=>{const has=term=>r.search.some(value=>value.includes(term));const d=dateKey(r.date);return !invalid&&(!terms.length||terms[mode==='or'?'some':'every'](has))&&!excluded.some(has)&&(!(from||to)||(!!d&&(!from||d>=from)&&(!to||d<=to)))};
+const filtered=groups.map(g=>({song:g.song,records:g.records.filter(matches)})).filter(g=>g.records.length);
+if(sort==='count-desc'||sort==='count-asc')filtered.sort((a,b)=>(sort==='count-desc'?b.records.length-a.records.length:a.records.length-b.records.length)||compareName(a,b));else if(sort==='latest'||sort==='oldest'){for(const g of filtered)g.edge=dateEdge(g.records,sort==='latest');filtered.sort((a,b)=>!a.edge&&b.edge?1:a.edge&&!b.edge?-1:(sort==='latest'?b.edge.localeCompare(a.edge):a.edge.localeCompare(b.edge))||compareName(a,b))}else filtered.sort(compareName);
+const total=filtered.reduce((n,g)=>n+g.records.length,0);$('count').textContent=`検索結果：${filtered.length.toLocaleString('ja-JP')}曲 / ${total.toLocaleString('ja-JP')}件の歌唱記録`;
+$('filters').querySelector('summary').textContent=from||to?`詳細検索（${from||'指定なし'} ～ ${to||'指定なし'}）`:'詳細検索（配信期間）';
+for(const g of filtered){const section=document.createElement('div');section.className='ma-song';const b=document.createElement('button');b.className='ma-song-button';b.type='button';b.textContent=g.song;b.setAttribute('aria-expanded',String(expanded===g.song));b.addEventListener('click',()=>{const oldScroll=box.scrollTop;expanded=expanded===g.song?null:g.song;render();box.scrollTop=oldScroll;const btn=[...box.querySelectorAll('.ma-song-button')].find(x=>x.textContent===g.song);btn?.focus({preventScroll:true});if(expanded)btn?.scrollIntoView({block:'nearest'})});section.append(b);if(expanded===g.song){const h=document.createElement('div');h.className='ma-history';const cols=document.createElement('div');cols.className='ma-columns';for(const label of ['枠タイトル','配信日','曲名','歌手']){const span=document.createElement('span');span.textContent=label;cols.append(span)}h.append(cols);for(const rec of g.records){const rb=document.createElement('button');rb.type='button';rb.className='ma-record';rb.dataset.key=rec.key;rb.setAttribute('aria-current',String(rec.key===active));for(const value of [rec.title,rec.date||'—',rec.song,rec.artist||'—']){const span=document.createElement('span');span.textContent=value;rb.append(span)}rb.addEventListener('click',()=>play(rec));h.append(rb)}section.append(h)}frag.append(section)}if(!filtered.length){const msg=document.createElement('div');msg.className='ma-message';msg.textContent=invalid?'開始日は終了日以前に設定してください。':groups.length?'該当する曲がありません。':'歌唱記録は準備中です。';frag.append(msg)}box.replaceChildren(frag)}
+function searchChanged(){expanded=null;render();$('songs').scrollTop=0}
+$('search').addEventListener('input',searchChanged);$('mode').addEventListener('change',searchChanged);for(const field of ['from','to','sort'])$(field).addEventListener('change',searchChanged);
+$('clear').addEventListener('click',()=>{$('search').value=$('from').value=$('to').value='';$('mode').querySelector('[value=and]').checked=true;$('sort').value='name';searchChanged();$('search').focus()});
+function failed(e){$('songs').textContent='CSVを読み込めませんでした。';console.warn(e);}
+$('local').hidden=!local;
+$('file').addEventListener('change',async e=>{if(!local)return;try{const f=e.target.files[0];if(f){load(await f.text());loaded=true;}}catch(err){failed(err)}});
+async function openArchive(){if(loaded||loading)return;loading=true;try{const r=await fetch('./data/music_archive.csv',{cache:'no-cache'});if(!r.ok)throw Error(r.status);const text=await r.text();if(!loaded){load(text);loaded=true;}}catch(e){if(!loaded)failed(e)}finally{loading=false}}
+new MutationObserver(()=>{if(root.hidden){if(active){resetPlayer();render()}}else openArchive()}).observe(root,{attributes:true,attributeFilter:['hidden']});
+if(!root.hidden)openArchive();
+
 })();
 </script>
 </body></html>

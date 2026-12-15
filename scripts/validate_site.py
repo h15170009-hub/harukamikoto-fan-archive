@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sanity checks for Github Pages package; runs on each deployment."""
-import argparse, json, re, sys
+import argparse, csv, json, re, sys
 from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -10,7 +10,7 @@ p.add_argument('--site',type=Path,required=True)
 a=p.parse_args()
 root=a.site
 pages=['index.html','about.html','charm.html','guide.html','history.html','music.html','birthday.html','kotomi.html','kotomi-about.html']
-required=[*pages,'data/weekly_picks.json','data/cover_top3.json','sitemap.xml','robots.txt','assets/ogp/ogp.png',
+required=[*pages,'data/weekly_picks.json','data/cover_top3.json','data/music_archive.csv','sitemap.xml','robots.txt','assets/ogp/ogp.png',
           'assets/history/koaku_profile.webp','assets/history/lara_profile.webp',
           'assets/history/yukko_profile.webp','assets/history/kasumi_profile.webp',
           *[f'assets/fan-select/{name}.webp' for name in ('01_ENERGY','02_COOL','03_CUTE','04_EMOTIONAL','05_FANS_FAVORITES')]]
@@ -21,6 +21,11 @@ for file in ('weekly_picks.json','cover_top3.json'):
     data=json.loads((root/'data'/file).read_text(encoding='utf-8'))
     if data['status'] not in ('ready','pending') or not isinstance(data['videos'],list):
         raise ValueError(f'Invalid data file: {file}')
+with (root/'data/music_archive.csv').open(encoding='utf-8-sig',newline='') as stream:
+    header=next(csv.reader(stream),None)
+    base_header=['URL','配信タイトル','配信日','開始位置','曲名','歌手名']
+    if header not in (base_header,base_header+['曲名（ひらがな）','歌手名（ひらがな）']):
+        raise ValueError('Invalid music_archive.csv header')
 for pg in pages:
     html=(root/pg).read_text(encoding='utf-8')
     for ref in re.findall(r'(?:src|href)=["\'](assets/[^"\']+)["\']',html):
