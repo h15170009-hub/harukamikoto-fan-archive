@@ -531,6 +531,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   ]
 }
 </script>
+<style id="archive-nav-style">@media(min-width:721px) and (max-width:1150px){.site-nav:not(.is-open){gap:8px}.site-nav:not(.is-open)>a{letter-spacing:.045em;font-size:10px}.header-inner{gap:12px}}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -541,7 +542,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 </a>
 <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
 <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
-<a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a href="birthday.html" class="nav-birthday">BIRTHDAY <span aria-hidden="true">↗</span></a>
+<a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a href="birthday.html" class="nav-birthday">BIRTHDAY <span aria-hidden="true">↗</span></a>
 </nav>
 </div></header>
 <main id="main">
@@ -560,7 +561,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 <a class="first-visit-about" href="about.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2"/></svg><span><strong>どんな人？</strong><small>ABOUT MIKOTO</small></span><span class="first-visit-arrow" aria-hidden="true">→</span></a>
 </div>
 </section>
-<a class="home-archive-cta" href="music.html#music-archive" aria-label="MUSIC ARCHIVE ミュージックアーカイブ・歌唱履歴検索">
+<a class="home-archive-cta" href="music-archive.html" aria-label="MUSIC ARCHIVE ミュージックアーカイブ・歌唱履歴検索">
   <span class="home-archive-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M9 12V7l5-1v5"/><ellipse cx="7.6" cy="12" rx="1.4" ry="1"/><ellipse cx="12.6" cy="11" rx="1.4" ry="1"/></svg></span>
   <span class="home-archive-copy"><strong>MUSIC ARCHIVE</strong><small>過去の歌枠から、聴きたい曲を探す。</small></span>
   <span class="home-archive-arrow" aria-hidden="true"><span>曲を探す</span><b>→</b></span>
@@ -671,7 +672,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   const title = document.getElementById('mikoto-bgm-song-title');
   const link = document.getElementById('mikoto-bgm-youtube-link');
   const frame = document.getElementById('mikoto-site-frame');
-  const routes = new Set(['about.html','charm.html','music.html','history.html','guide.html','birthday.html']);
+  const routes = new Set(['about.html','charm.html','music.html','music-archive.html','history.html','guide.html','birthday.html']);
   const status = document.getElementById('mikoto-bgm-status');
   const firstPlay = document.getElementById('first-visit-play');
   const firstLabel = document.getElementById('first-visit-play-label');
@@ -815,6 +816,10 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   };
   let currentRoute = null;
   function routeTo(name, push=true, hash="") {
+    if(name === 'music.html' && hash === '#music-archive') {
+      name = 'music-archive.html'; hash = '';
+      if(!push){const url=new URL(location.href);url.searchParams.set('page',name);url.hash='';history.replaceState({mikotoPage:name},'',url);}
+    }
     if(name !== null && !routes.has(name)) return;
     const target = name || null;
     if (push) {

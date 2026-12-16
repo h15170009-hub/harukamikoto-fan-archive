@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 JST = timezone(timedelta(hours=9))
-PAGES = ('index.html','about.html','charm.html','guide.html','history.html','music.html','birthday.html','kotomi.html','kotomi-about.html')
+PAGES = ('index.html','about.html','charm.html','guide.html','history.html','music.html','music-archive.html','birthday.html','kotomi.html','kotomi-about.html')
 
 
 def publication(config, now):

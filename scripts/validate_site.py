@@ -9,7 +9,7 @@ p=argparse.ArgumentParser()
 p.add_argument('--site',type=Path,required=True)
 a=p.parse_args()
 root=a.site
-pages=['index.html','about.html','charm.html','guide.html','history.html','music.html','birthday.html','kotomi.html','kotomi-about.html']
+pages=['index.html','about.html','charm.html','guide.html','history.html','music.html','music-archive.html','birthday.html','kotomi.html','kotomi-about.html']
 required=[*pages,'data/weekly_picks.json','data/cover_top3.json','data/music_archive.csv','sitemap.xml','robots.txt','assets/ogp/ogp.png',
           'assets/history/koaku_profile.webp','assets/history/lara_profile.webp',
           'assets/history/yukko_profile.webp','assets/history/kasumi_profile.webp',
@@ -96,4 +96,4 @@ for pg in pages:
             raise ValueError(f'Legacy URL remains: {pg}')
     elif 'noindex' not in ','.join(h.meta.get('robots',[])):
         raise ValueError(f'Missing noindex: {pg}')
-print('SEO validation passed: 7 canonical URLs, unique titles/descriptions, OGP, JSON-LD, sitemap, robots.txt, 2 hidden pages excluded')
+print('SEO validation passed: 8 canonical URLs, unique titles/descriptions, OGP, JSON-LD, sitemap, robots.txt, 2 hidden pages excluded')
