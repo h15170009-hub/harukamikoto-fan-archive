@@ -6,7 +6,7 @@
 ## 変更点
 
 - HOME「今週のおすすめ3選」：公式再生リストの先頭から公開・埋め込み可能な3本を表示
-- MUSIC「歌ってみた再生数TOP3」：公式歌ってみた再生リストの全ページを取得し、累計再生数の降順で3本を表示
+- ACTIVITIES「歌ってみた再生数TOP3」：公式歌ってみた再生リストの全ページを取得し、累計再生数の降順で3本を表示
 - GitHub Actions：毎日03:17（JST）に2種類のJSONを更新し、同じ実行でPagesへ再配信
 - YouTube APIキーはサイトのHTMLや公開JSONに含めず、GitHub Actions Secretsのみで使用
 - 取得失敗時には前回取得したJSONを保持します
@@ -49,7 +49,7 @@
 5. 次のJSONリンクを開き、`"status": "ready"` になっているか確認する
    - https://harukamikoto-fan-archive.com/data/weekly_picks.json
    - https://harukamikoto-fan-archive.com/data/cover_top3.json
-6. HOMEの「今週のおすすめ3選」に動画3本が表示されていること、MUSIC「COVER SONGS」に再生数付きTOP3が表示されることを確認する
+6. HOMEの「今週のおすすめ3選」に動画3本が表示されていること、ACTIVITIES「MUSIC VIDEOS / COVER SONGS」に再生数付きTOP3が表示されることを確認する
 7. 更新日や実際のYouTube再生リストと対応を確認する。再生数は集計日時点の数値です
 
 ## 失敗時の見方
@@ -66,7 +66,7 @@
 - `config/playlists.json`：対象再生リストID
 - `scripts/update_youtube_data.py`：YouTube API取得と再生数集計
 - `data/weekly_picks.json`：HOMEの公開用JSON（初期状態はpending）
-- `data/cover_top3.json`：MUSICの公開用JSON（初期状態はpending）
+- `data/cover_top3.json`：ACTIVITIESの公開用JSON（初期状態はpending）
 - `.github/workflows/youtube-pages.yml`：毎日の自動更新＆Pagesデプロイ
 
 ## 留意事項

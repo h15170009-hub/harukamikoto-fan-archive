@@ -158,7 +158,7 @@ def main():
         print('ERROR:',exc,file=sys.stderr)
         return 1
     print('Updated HOME weekly picks:',len(payloads['weekly_picks.json']['videos']))
-    print('Updated MUSIC cover TOP3:',len(payloads['cover_top3.json']['videos']))
+    print('Updated ACTIVITIES cover TOP3:',len(payloads['cover_top3.json']['videos']))
     return 0
 
 if __name__=='__main__':

@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/>
-<meta name="mikoto-build" content="0.9.32">
+<meta name="mikoto-build" content="0.9.45">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#fffdfa" name="theme-color"/>
 <meta name="description" content="シアーミュージックV所属のVSinger・春歌みこととはどんな人？ プロフィールや活動の歩み、歌・配信・ライブの紹介動画をまとめた非公式ファンサイトです。">
@@ -1103,6 +1103,21 @@ img { max-width:100%; display:block; }
 @media(prefers-reduced-motion:reduce){ .map-next a { transition:none; } }
 </style>
 <style id="archive-nav-style">@media(min-width:721px) and (max-width:1150px){.site-nav:not(.is-open){gap:8px}.site-nav:not(.is-open)>a{letter-spacing:.045em;font-size:10px}.header-inner{gap:12px}}</style>
+<style id="activities-nav-responsive">@media(min-width:791px) and (max-width:900px){
+  html { scroll-padding-top:70px; }
+  .container { width:min(calc(100% - 36px),var(--max)); }
+  .site-header { height:68px; }
+  .brand-words { font-size:13px; }
+  .menu-toggle { display:flex; flex-direction:column; justify-content:center; gap:5px; align-items:center; background:none; border:0; padding:12px; cursor:pointer; width:43px; height:43px; }
+  .menu-toggle span { display:block; width:21px; height:2px; background:var(--ink); transition:transform .2s,opacity .2s; }
+  .menu-toggle.is-open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-toggle.is-open span:nth-child(2) { opacity:0; }
+  .menu-toggle.is-open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  .site-nav { display:none; position:absolute; left:0; right:0; top:68px; padding:15px 20px 24px; background:#fffdfa; box-shadow:0 16px 30px #1f12151c; border-top:1px solid var(--border); flex-direction:column; align-items:stretch; gap:0; }
+  .site-nav.is-open { display:flex; }
+  .site-nav a { padding:13px 8px; font-size:12px; }
+  .site-nav .nav-birthday { padding:13px 15px; margin-top:6px; }
+}</style>
 </head>
 <body class="subpage about-page">
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -1112,7 +1127,7 @@ img { max-width:100%; display:block; }
 <a aria-label="HARUKA MIKOTO FAN ARCHIVE トップへ" class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a>
 <button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button>
 <nav aria-label="メインナビゲーション" class="site-nav" id="site-nav">
-<a aria-current="page" href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">MUSIC</a><a href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY <span aria-hidden="true">↗</span></a>
+<a aria-current="page" href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">ACTIVITIES</a><a href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY <span aria-hidden="true">↗</span></a>
 </nav>
 </div>
 </header>
@@ -1262,7 +1277,7 @@ img { max-width:100%; display:block; }
 <section aria-labelledby="lovable-title" class="detail-section lovable-section about-activities" id="activities">
 <div class="container">
   <div class="about-activities-intro">
-    <p class="section-index">03 / ACTIVITIES</p>
+    <p class="section-index">03 / ACTIVITY HIGHLIGHTS</p>
     <h2 class="display-title" id="lovable-title">3本の動画で知る、<em>春歌みこと。</em></h2>
     <p>歌って、挑戦して、ステージで輝く。まずはこの3本から。</p>
   </div>
@@ -1304,7 +1319,7 @@ img { max-width:100%; display:block; }
        <a href="https://www.youtube.com/watch?v=1-ryckGqTck" aria-label="【3D LIVE】vortex Anniversary FES 2025 @vortex 春歌みこと ライブダイジェスト映像をYouTubeで見る（新しいタブ）" target="_blank" rel="noopener noreferrer">YouTubeで見る <span aria-hidden="true">↗</span></a></div>
     </article>
   </div>
-  <div class="about-activities-actions"><a class="button button-dark" href="music.html">もっと動画を見る <span aria-hidden="true">↗</span></a><a class="subtle-link" href="history.html">出演・活動歴を見る / HISTORY <span aria-hidden="true">↗</span></a></div>
+  <div class="about-activities-actions"><a class="button button-dark" href="music.html">もっと動画を楽しむ / ACTIVITIES <span aria-hidden="true">↗</span></a><a class="subtle-link" href="history.html">出演・活動歴を見る / HISTORY <span aria-hidden="true">↗</span></a></div>
 </div>
 </section>
 <section aria-label="次のページへ" class="next-page-strip"><div class="container next-strip-inner"><div><p>NEXT / CHARM</p><h2>ファンが語る、<span>3つの魅力。</span></h2></div><a aria-label="CHARMページへ" class="about-next-button" href="charm.html">3つの魅力を知る <span aria-hidden="true">↗</span></a></div></section>

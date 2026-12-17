@@ -33,13 +33,15 @@ try:
         # Sandbox Chromium disallows loopback navigations, so use a test-only DOM harness.
         # Inject fetch and local-preview flag, leaving actual application logic unchanged.
         files={f.name:f.read_text(encoding='utf-8-sig') for f in (ROOT/'data').iterdir() if f.is_file()}
+        # Fixture tests must not depend on the live archive dataset.
+        files['music_archive.csv']='URL,配信タイトル,配信日,開始位置,曲名,歌手名\n'
         prefix='<script>window.mockRequests=[];window.mockFiles='+json.dumps(files,ensure_ascii=False)+';window.fetch=async u=>{window.mockRequests.push(String(u));const x=window.mockFiles[String(u).split("/").pop().split("?")[0]];return {ok:x!==undefined,text:async()=>x,json:async()=>JSON.parse(x)}};'+mock+'</script>'
         html=html.replace('</head>',prefix+'</head>',1).replace("const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)||location.protocol==='file:';","const local=true;")
         music=(ROOT/'music.html').read_text(encoding='utf-8').replace('</head>',prefix+'</head>',1)
         page.set_content(music,wait_until='domcontentloaded')
-        assert page.locator('#originals').is_visible() and page.locator('#music-archive').count()==0
+        assert page.locator('#originals').is_visible() and page.locator('#covers').is_visible() and page.locator('#music-archive').count()==0
         assert not page.evaluate("window.mockRequests.some(r=>r.includes('music_archive.csv'))")
-        for t in ('covers','fan-select','originals'):
+        for t in ('fan-select','entertainment','music-videos'):
             page.locator('#music-tab-'+t).click();assert page.locator('#'+t).is_visible()
         assert page.locator('.music-archive-link').get_attribute('href')=='music-archive.html'
         page.set_content(html,wait_until='domcontentloaded')
