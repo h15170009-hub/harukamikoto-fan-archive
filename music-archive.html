@@ -3,7 +3,7 @@
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>春歌みことの歌唱履歴・楽曲検索（MUSIC ARCHIVE） | HARUKA MIKOTO FAN ARCHIVE</title>
 <meta property="og:title" content="春歌みことの歌唱履歴・楽曲検索（MUSIC ARCHIVE） | HARUKA MIKOTO FAN ARCHIVE">
-<meta name="mikoto-build" content="0.9.61">
+<meta name="mikoto-build" content="0.9.62">
 <meta name="description" content="春歌みことの過去の歌枠から楽曲や歌唱履歴を検索。曲名・歌手名・配信日などで絞り込み、歌唱開始位置から動画を楽しめる非公式アーカイブです。">
 <style>@charset "utf-8";
 :root {
@@ -1237,7 +1237,7 @@ img { max-width:100%; display:block; }
   .site-nav .nav-birthday { padding:13px 15px; margin-top:6px; }
 }</style>
 </head>
-<body class="subpage music-page archive-page"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">ACTIVITIES</a><a aria-current="page" href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main id="main"><section class="archive-hero"><div class="container"><p class="music-breadcrumb"><a href="index.html">HOME</a> / MUSIC ARCHIVE</p><p class="music-eyebrow">HARUKA MIKOTO FAN ARCHIVE / SINGING RECORDS</p><h1>MUSIC <em>ARCHIVE</em></h1><h2>あの日の歌声を、もう一度。</h2><p class="archive-intro">春歌みことがこれまで歌ってきた楽曲たち。過去の歌枠から、あなたの聴きたい一曲を探してみませんか？</p></div></section><section class="music-section music-archive" id="music-archive"><div class="container"><h2 class="ma-title" id="ma-section-title">楽曲・歌唱履歴検索</h2>
+<body class="subpage music-page archive-page"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">ACTIVITIES</a><a aria-current="page" href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main id="main"><section class="archive-hero"><div class="container"><p class="music-breadcrumb"><a href="index.html">HOME</a> / MUSIC ARCHIVE</p><p class="music-eyebrow">HARUKA MIKOTO FAN ARCHIVE / SINGING RECORDS</p><h1>MUSIC <em>ARCHIVE</em></h1><h2>あの日の歌声を、もう一度。</h2><p class="archive-intro">春歌みことが個人チャンネル開設後に歌ってきた楽曲たち。過去の歌枠から、あなたの聴きたい一曲を探してみませんか？</p></div></section><section class="music-section music-archive" id="music-archive"><div class="container"><h2 class="ma-title" id="ma-section-title">楽曲・歌唱履歴検索</h2>
 <div class="ma-feature-tabs" role="tablist" aria-label="MUSIC ARCHIVEの機能">
 <button class="ma-feature-tab" id="ma-tab-search" type="button" role="tab" aria-selected="true" aria-controls="ma-panel-search"><strong>SEARCH</strong><small>楽曲・歌唱履歴</small></button>
 <button class="ma-feature-tab" id="ma-tab-stats" type="button" role="tab" aria-selected="false" aria-controls="ma-panel-stats" tabindex="-1"><strong>MUSIC STATS</strong><small>歌唱データ分析</small></button>
@@ -1269,7 +1269,7 @@ img { max-width:100%; display:block; }
     <div class="ma-feature-controls">
       <label>抽選対象<select id="ma-random-scope" disabled><option value="all">すべての楽曲</option><option value="search">検索結果から</option><option value="rare">レア楽曲（全期間で1回）</option></select></label>
       <label>配信年<select id="ma-random-year" disabled><option value="all">全期間</option></select></label>
-      <label>抽選方法<select id="ma-random-mode" disabled><option value="song">楽曲単位</option><option value="record">歌唱記録単位</option></select></label>
+      <label>抽選方法<select id="ma-random-mode" disabled><option value="song">楽曲単位（曲ごとに均等）</option><option value="record">歌唱記録単位（1歌唱ごとに均等）</option></select></label>
     </div>
     <p id="ma-random-count">読み込み中…</p>
     <button class="ma-discover-pick" id="ma-random-pick" disabled type="button">ランダムで1曲選ぶ</button>
@@ -1280,10 +1280,10 @@ img { max-width:100%; display:block; }
     <p id="ma-random-stream" class="ma-result-stream"></p>
     <div class="ma-result-actions"><button id="ma-random-play" class="ma-result-play" type="button">この歌唱を聴く</button><button id="ma-random-history" class="ma-result-history" type="button">この曲の歌唱履歴</button><a id="ma-random-youtube" class="ma-result-youtube" target="_blank" rel="noopener noreferrer">YouTubeで聴く ↗</a></div>
   </div>
-  <p class="ma-feature-note">楽曲単位は曲ごとに均等な確率、歌唱記録単位は歌った回数に応じた確率になります。抽選だけでは動画を再生しません。</p>
+  <p class="ma-feature-note">楽曲単位：候補の曲を均等に選び、その曲の歌唱記録から1件抽選します。歌唱記録単位：候補の歌唱記録1件ごとに均等に抽選します。候補が複数ある場合は直前と同じ結果をなるべく避けます。抽選だけでは動画を再生しません。</p>
 </div>
 </div>
-<p class="archive-note">当アーカイブは確認済みの歌唱記録を順次掲載する非公式データベースです。すべての歌唱を網羅しているわけではありません。</p></div></section></main><footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>当サイトは個人が制作・運営する非公式ファンサイトです。春歌みこと本人および所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="music.html">ACTIVITIES ↗</a></div></div></footer><script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
+<p class="archive-note">※当アーカイブの収録対象は、春歌みことの個人チャンネル開設後の歌唱記録に限ります。確認済みの記録を順次掲載しており、すべての歌唱を網羅しているわけではありません。</p></div></section></main><footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>当サイトは個人が制作・運営する非公式ファンサイトです。春歌みこと本人および所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="music.html">ACTIVITIES ↗</a></div></div></footer><script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
 (() => {
   'use strict';
   const menuToggle = document.querySelector('#menu-toggle');
