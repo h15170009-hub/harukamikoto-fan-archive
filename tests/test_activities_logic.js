@@ -46,6 +46,9 @@ for(const [fixture,count] of [[[],0],[mock,2],[actual,9]]){
   for(let i=0;i<actual.length;i++){
    const v=actual[i],card=cards[i],expected=v.type==='shorts'?'https://www.youtube.com/@mikoto_songs/shorts':v.type==='live'?'https://www.youtube.com/live/'+v.id:'https://www.youtube.com/watch?v='+v.id;
    assert.equal(card.children[1].children[1].textContent,v.title);
+   assert.equal(card.children[1].children[2].textContent,v.note);
+   assert.equal(card.children[1].children[3].children[0].textContent,'おすすめポイント');
+   assert.equal(card.children[1].children[3].children[1].textContent,v.highlight);
    assert.equal(v.type==='shorts'?card.children[0].href:card.children[0].children[2].href,expected);
    assert.equal(card.children[1].children.at(-1).href,expected);
   }

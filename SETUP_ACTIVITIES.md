@@ -1,4 +1,4 @@
-# ACTIVITIES — v0.9.46
+# ACTIVITIES — v0.9.47
 
 旧MUSICをACTIVITIESに変更。以前のURL（music.html）を維持するため、既存のリンクやSEOは引き継がれます。
 
@@ -13,14 +13,15 @@ music.html 内の `<script type="application/json" id="entertainment-data">` を
 
 - id：YouTube動画ID（11文字。URLの v= の値、または youtu.be/・shorts/ の直後の値）
 - title：動画タイトル（必須）
-- note：紹介文（任意）
+- note：動画の紹介文（任意）
+- highlight：ファン目線のおすすめポイント（任意。短い1〜2文を推奨）
 - category：表示ラベル（任意。例：企画配信、SHORTS、VARIETY）
 - type：通常動画では省略可能。ライブ配信は `live`、公式ショート一覧は `shorts`（id不要・公式チャンネルの一覧URL固定）。
 
 例（形式を示す架空のIDです。実際に登録しないでください）：
 ```json
 [
-  {"id":"XXXXXXXXXXX","title":"動画タイトル","note":"紹介文","category":"企画配信"}
+  {"id":"XXXXXXXXXXX","title":"動画タイトル","note":"紹介文","highlight":"おすすめポイント","category":"企画配信"}
 ]
 ```
 確認済みの動画のみ追加してください。未登録時は準備中と公式YouTubeへのリンクが表示されます。動画は公式YouTubeに移動して再生します。
