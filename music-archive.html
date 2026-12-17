@@ -3,7 +3,7 @@
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>春歌みことの歌唱履歴・楽曲検索（MUSIC ARCHIVE） | HARUKA MIKOTO FAN ARCHIVE</title>
 <meta property="og:title" content="春歌みことの歌唱履歴・楽曲検索（MUSIC ARCHIVE） | HARUKA MIKOTO FAN ARCHIVE">
-<meta name="mikoto-build" content="0.9.62">
+<meta name="mikoto-build" content="0.9.63">
 <meta name="description" content="春歌みことの過去の歌枠から楽曲や歌唱履歴を検索。曲名・歌手名・配信日などで絞り込み、歌唱開始位置から動画を楽しめる非公式アーカイブです。">
 <style>@charset "utf-8";
 :root {
@@ -1213,6 +1213,59 @@ img { max-width:100%; display:block; }
 #music-archive .ma-result-youtube{font-size:12px;font-weight:700;color:#ab2e4a;text-decoration:underline}
 @media(max-width:780px){#music-archive .ma-feature-tabs{gap:5px;margin-bottom:18px}#music-archive .ma-feature-tab{padding:11px 8px;gap:3px}#music-archive .ma-feature-tab small{font-size:10px}#music-archive .ma-stat-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#music-archive .ma-stat-grid{grid-template-columns:1fr}#music-archive .ma-discover-card{padding:17px}#music-archive .ma-layout[data-view=stats] .ma-player{order:2}}
 </style>
+<style id="ma-gasha-style">
+/* Original capsule-machine illustration, built entirely with CSS. */
+#music-archive .ma-gasha-stage{position:relative;isolation:isolate;overflow:hidden;min-height:178px;border-radius:8px;border:1px solid #ffffff20;background:radial-gradient(ellipse at 75% 46%,#e55d4f23,transparent 58%),radial-gradient(ellipse at 25% 15%,#f16d9f19,transparent 62%),linear-gradient(145deg,#351f35,#1c1423);display:grid;place-items:center}
+#music-archive .ma-gasha-stage::after{content:"";position:absolute;z-index:0;inset:0;background:repeating-linear-gradient(135deg,transparent 0 24px,#ffb7b105 24px 25px);pointer-events:none}
+#music-archive .ma-gasha-machine{position:absolute;z-index:2;left:29%;bottom:15px;width:95px;height:149px;transform:translateX(-50%);filter:drop-shadow(0 9px 12px #0007)}
+#music-archive .ma-gasha-dome{position:absolute;z-index:2;left:5px;right:5px;top:0;height:79px;background:linear-gradient(135deg,#fff4f23d,#aeb9c819 45%,#e9a5b42e);border:2px solid #eac9d1af;border-radius:42% 42% 18px 18px;overflow:hidden;box-shadow:inset 6px 1px 13px #fff1,0 3px 6px #140e1a50}
+#music-archive .ma-gasha-dome::before{content:"";position:absolute;z-index:4;left:8px;top:8px;width:12px;height:38px;border-radius:60%;background:linear-gradient(#fff8,#fff0);transform:rotate(17deg);pointer-events:none}
+#music-archive .ma-gasha-mini{position:absolute;width:28px;height:28px;border-radius:50%;background:linear-gradient(160deg,#ffffffba 0 42%,#ba293d 45% 48%,var(--capsule) 50% 100%);box-shadow:inset -3px -4px 5px #2d16293d,0 2px 4px #0005;transform:rotate(var(--tilt))}
+#music-archive .ma-gasha-mini:nth-child(1){left:3px;bottom:4px;--capsule:#dc5267;--tilt:-26deg}
+#music-archive .ma-gasha-mini:nth-child(2){left:28px;bottom:1px;--capsule:#f1b76e;--tilt:25deg}
+#music-archive .ma-gasha-mini:nth-child(3){left:52px;bottom:10px;--capsule:#c24b74;--tilt:-45deg}
+#music-archive .ma-gasha-mini:nth-child(4){left:15px;bottom:28px;--capsule:#f08fa0;--tilt:18deg}
+#music-archive .ma-gasha-mini:nth-child(5){left:43px;bottom:33px;--capsule:#d74a5f;--tilt:55deg}
+#music-archive .ma-gasha-base{position:absolute;z-index:1;left:0;right:0;bottom:0;height:80px;border-radius:11px 11px 12px 12px;background:linear-gradient(105deg,#f87a7c,#c63552 47%,#8c233c 100%);border:1px solid #ffbcab84;box-shadow:inset 3px 0 5px #ffd2be44,inset -4px -4px 10px #61152c68}
+#music-archive .ma-gasha-base::before{content:"";position:absolute;left:9px;right:9px;top:9px;height:12px;background:#651b36;border-radius:4px;box-shadow:inset 0 2px 4px #1907167d}
+#music-archive .ma-gasha-dial{position:absolute;left:50%;top:28px;width:31px;height:31px;transform:translateX(-50%);border:3px solid #e9c4c8;border-radius:50%;background:linear-gradient(145deg,#e7d5dd,#a7859b);box-shadow:0 2px 4px #59223196}
+#music-archive .ma-gasha-dial::before{content:"";position:absolute;inset:8px 2px;border-radius:4px;background:#742640;box-shadow:0 2px 2px #38222f88;transform:rotate(-25deg)}
+#music-archive .ma-gasha-tray{position:absolute;bottom:6px;left:50%;width:40px;height:13px;transform:translateX(-50%);border-radius:5px;background:#371322;box-shadow:inset 0 2px 5px #0009}
+#music-archive .ma-gasha-pad{position:absolute;z-index:1;left:69%;bottom:20px;width:102px;height:21px;transform:translateX(-50%);border-radius:50%;background:#110c17;box-shadow:0 0 0 1px #e379a229,0 0 28px #e55c8b38}
+#music-archive .ma-gasha-capsule{position:absolute;z-index:3;left:69%;bottom:32px;width:68px;height:68px;transform:translateX(-50%);opacity:.30}
+#music-archive .ma-gasha-half{position:absolute;inset:0;border-radius:50%;box-shadow:inset -6px -10px 12px #5b243b4f;transition:transform .32s cubic-bezier(.16,.85,.3,1),opacity .3s}
+#music-archive .ma-gasha-upper{clip-path:inset(0 0 50% 0);background:radial-gradient(circle at 26% 18%,white 0%,#ffe8ed 17%,#eac4dc 55%,#9b6888 100%);border:1px solid #fff7}
+#music-archive .ma-gasha-lower{clip-path:inset(50% 0 0 0);background:radial-gradient(circle at 20% 15%,#ffb3ae 0%,#e85a69 35%,#a32044 100%);border:1px solid #ffdab68c}
+#music-archive .ma-gasha-note{position:absolute;z-index:4;left:69%;bottom:54px;font:900 45px/1 system-ui,sans-serif;color:#fff2cf;transform:translate(-50%,10px) scale(.4);opacity:0;text-shadow:0 0 18px #ff9f77,0 0 6px #f6496f}
+#music-archive .ma-gasha-sparks{position:absolute;z-index:3;left:69%;bottom:64px;width:1px;height:1px;pointer-events:none}
+#music-archive .ma-gasha-sparks i{position:absolute;width:5px;height:5px;border-radius:2px;background:#ffd9ad;opacity:0;transform:translate(-50%,-50%);box-shadow:0 0 8px #ff9469}
+#music-archive .ma-gasha-sparks i:nth-child(1){--dx:-66px;--dy:-27px}
+#music-archive .ma-gasha-sparks i:nth-child(2){--dx:58px;--dy:-38px}
+#music-archive .ma-gasha-sparks i:nth-child(3){--dx:-31px;--dy:-64px}
+#music-archive .ma-gasha-sparks i:nth-child(4){--dx:31px;--dy:-60px}
+#music-archive .ma-gasha-sparks i:nth-child(5){--dx:59px;--dy:18px}
+#music-archive .ma-gasha-sparks i:nth-child(6){--dx:-56px;--dy:16px}
+#music-archive .ma-gasha-stage[data-phase=drawing] .ma-gasha-machine{animation:ma-gasha-shake .44s ease-in-out both}
+#music-archive .ma-gasha-stage[data-phase=drawing] .ma-gasha-dial::before{animation:ma-gasha-turn .42s ease-in-out both}
+#music-archive .ma-gasha-stage[data-phase=drawing] .ma-gasha-mini{animation:ma-gasha-jostle .24s ease-in-out alternate 2}
+#music-archive .ma-gasha-stage[data-phase=drawing] .ma-gasha-capsule{animation:ma-gasha-roll 1.05s cubic-bezier(.25,.75,.38,1) both;opacity:1}
+#music-archive .ma-gasha-stage[data-phase=revealed] .ma-gasha-capsule{opacity:1}
+#music-archive .ma-gasha-stage[data-phase=revealed] .ma-gasha-upper{transform:translate(-17px,-15px) rotate(-28deg);opacity:.85}
+#music-archive .ma-gasha-stage[data-phase=revealed] .ma-gasha-lower{transform:translate(15px,4px) rotate(20deg);opacity:.85}
+#music-archive .ma-gasha-stage[data-phase=revealed] .ma-gasha-note{animation:ma-gasha-tada .4s cubic-bezier(.15,.9,.3,1.3) both}
+#music-archive .ma-gasha-stage[data-phase=revealed] .ma-gasha-sparks i{animation:ma-gasha-spark .65s ease-out both}
+#music-archive .ma-discover-result[data-reveal=true]{animation:ma-gasha-result .28s ease-out both;border-color:#e4a0b2;box-shadow:0 5px 19px #b8345320}
+#music-archive .ma-discover-pick[data-drawing=true]{background:#fff3ed;color:#9b2b4c;border:1px solid #ffc9ba}
+@keyframes ma-gasha-shake{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-4deg)}60%{transform:translateX(-50%) rotate(3deg)}}
+@keyframes ma-gasha-turn{from{transform:rotate(-25deg)}to{transform:rotate(335deg)}}
+@keyframes ma-gasha-jostle{from{transform:translateY(0) rotate(var(--tilt))}to{transform:translateY(-8px) rotate(calc(var(--tilt) + 20deg))}}
+@keyframes ma-gasha-roll{0%,34%{left:29%;bottom:15px;opacity:0;transform:translateX(-50%) scale(.35) rotate(-110deg)}42%{opacity:1;left:33%;bottom:19px;transform:translateX(-50%) scale(.46) rotate(-70deg)}72%{left:63%;bottom:45px;transform:translateX(-50%) scale(.9) rotate(285deg)}100%{left:69%;bottom:32px;opacity:1;transform:translateX(-50%) scale(1) rotate(360deg)}}
+@keyframes ma-gasha-tada{from{opacity:0;transform:translate(-50%,10px) scale(.45)}to{opacity:1;transform:translate(-50%,-8px) scale(1)}}
+@keyframes ma-gasha-spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+@keyframes ma-gasha-result{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){#music-archive .ma-gasha-machine{left:28%}#music-archive .ma-gasha-stage{min-height:170px}}
+@media(prefers-reduced-motion:reduce){#music-archive .ma-gasha-stage *,#music-archive .ma-gasha-stage *::before,#music-archive .ma-gasha-stage *::after,#music-archive .ma-discover-result{animation:none!important;transition:none!important}#music-archive .ma-gasha-stage[data-phase=revealed] .ma-gasha-note{opacity:1;transform:translate(-50%,-8px)}}
+</style>
 <style id="archive-page-style">
 .archive-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 30%,#622b44 0%,#2d202e 49%,#1b1721 100%);color:#fff;padding:30px 0 34px}
 .archive-hero::after{content:"♫";position:absolute;right:8%;bottom:-95px;font:900 320px/1 Arial,sans-serif;color:#ffffff09;pointer-events:none}
@@ -1272,7 +1325,12 @@ img { max-width:100%; display:block; }
       <label>抽選方法<select id="ma-random-mode" disabled><option value="song">楽曲単位（曲ごとに均等）</option><option value="record">歌唱記録単位（1歌唱ごとに均等）</option></select></label>
     </div>
     <p id="ma-random-count">読み込み中…</p>
-    <button class="ma-discover-pick" id="ma-random-pick" disabled type="button">ランダムで1曲選ぶ</button>
+    <div class="ma-gasha-stage" id="ma-gasha-stage" data-phase="idle" aria-hidden="true">
+  <div class="ma-gasha-machine"><div class="ma-gasha-dome"><i class="ma-gasha-mini"></i><i class="ma-gasha-mini"></i><i class="ma-gasha-mini"></i><i class="ma-gasha-mini"></i><i class="ma-gasha-mini"></i></div><div class="ma-gasha-base"><i class="ma-gasha-dial"></i><i class="ma-gasha-tray"></i></div></div>
+  <div class="ma-gasha-pad"></div><div class="ma-gasha-capsule"><i class="ma-gasha-half ma-gasha-upper"></i><i class="ma-gasha-half ma-gasha-lower"></i></div>
+  <div class="ma-gasha-note">♫</div><div class="ma-gasha-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<button class="ma-discover-pick" id="ma-random-pick" disabled type="button">ガシャを回す</button>
   </div>
   <p class="ma-discover-status" id="ma-random-status" role="status" aria-live="polite"></p>
   <div class="ma-discover-result" id="ma-random-result" hidden>
@@ -1377,17 +1435,62 @@ function rankEntries(counts){return [...counts].sort((a,b)=>b[1]-a[1]||a[0].loca
 function summarize(source){const records=allRecords(source),artists=tally(records.map(r=>r.artist));return {records:records.length,songs:source.length,streams:new Set(records.map(r=>r.id)).size,artists:artists.size,artistCounts:artists};}
 function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
 function updateLayout(){const wide=currentView==='stats'&&!active;$('player').hidden=wide;$('layout').classList.toggle('ma-wide',wide);}
-function setView(view,focus=false){if(!tabs.includes(view))return;currentView=view;$('layout').dataset.view=view;for(const name of tabs){const tab=$('tab-'+name);tab.setAttribute('aria-selected',String(name===view));tab.tabIndex=name===view?0:-1;$('panel-'+name).hidden=name!==view;}$('section-title').textContent=({search:'楽曲・歌唱履歴検索',stats:'歌唱データ分析',discovery:'ランダム楽曲発掘'})[view];updateLayout();if(view==='stats'&&groups.length)renderStats();if(view==='discovery'&&!$('random-scope').disabled)refreshDiscovery(false);if(focus)$('tab-'+view).focus();}
+function setView(view,focus=false){if(!tabs.includes(view))return;if(currentView==='discovery'&&view!=='discovery'&&pendingDraw)finishDraw();currentView=view;$('layout').dataset.view=view;for(const name of tabs){const tab=$('tab-'+name);tab.setAttribute('aria-selected',String(name===view));tab.tabIndex=name===view?0:-1;$('panel-'+name).hidden=name!==view;}$('section-title').textContent=({search:'楽曲・歌唱履歴検索',stats:'歌唱データ分析',discovery:'ランダム楽曲発掘'})[view];updateLayout();if(view==='stats'&&groups.length)renderStats();if(view==='discovery'&&!$('random-scope').disabled)refreshDiscovery(false);if(focus)$('tab-'+view).focus();}
 for(const [i,name] of tabs.entries()){$('tab-'+name).addEventListener('click',()=>setView(name));$('tab-'+name).addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();setView(tabs[next],true)});}
 function openHistory(value,kind='song',year='all'){exactSearch={kind,value};$('search').value=value;$('mode').querySelector('[value=and]').checked=true;$('sort').value='name';$('from').value=year==='all'?'':year+'-01-01';$('to').value=year==='all'?'':year+'-12-31';expanded=kind==='song'?value:null;setView('search');render();$('songs').scrollTop=0;if(!$('random-scope').disabled&&$('random-scope').value==='search')refreshDiscovery();$('search').focus({preventScroll:true});const btn=[...$('songs').querySelectorAll('.ma-song-button')].find(b=>b.dataset.song===value);if(btn&&kind==='song')btn.scrollIntoView({block:'nearest'});}
 function renderStats(){const year=$('stat-year').value,type=$('stat-type').value,source=byYear(groups,year),summary=summarize(source);for(const key of ['records','songs','streams','artists'])$('stat-'+key).textContent=fmt(summary[key]);let ranked;if(type==='artist')ranked=rankEntries(summary.artistCounts);else ranked=rankEntries(new Map(source.map(g=>[g.song,g.records.length])));if(type==='rare')ranked=ranked.filter(([,n])=>n===1);const title=type==='artist'?'歌手別歌唱回数 TOP 10':type==='rare'?'期間内に1回のみ歌唱した楽曲':'歌唱回数 TOP 10';$('stat-ranking-title').textContent=title;$('stat-ranking-note').textContent=type==='rare'?fmt(ranked.length)+'曲（曲名順の先頭10件）':'上位10件・クリックで履歴';const top=ranked.slice(0,10),max=top[0]?.[1]||1;const nodes=top.map(([name,n],i)=>{const li=make('li','ma-stat-row');li.append(make('span','',String(i+1)));const button=make('button','ma-stat-jump');button.type='button';button.setAttribute('aria-label',name+'の歌唱履歴 '+n+'件');const label=make('div','ma-stat-label');label.append(make('span','',name),make('span','',fmt(n)+'回'));const bar=make('div','ma-stat-bar'),fill=make('i');bar.setAttribute('aria-hidden','true');fill.style.width=(n/max*100)+'%';bar.append(fill);button.append(label,bar);button.addEventListener('click',()=>openHistory(name,type==='artist'?'artist':'song',year));li.append(button);return li});$('stat-ranking').replaceChildren(...(nodes.length?nodes:[make('li','ma-message','該当する歌唱記録がありません。')]));const yearCounts=tally(allRecords(groups).map(r=>dateKey(r.date).slice(0,4)||'不明'));const yearly=[...yearCounts].sort((a,b)=>a[0].localeCompare(b[0]));const yearMax=Math.max(1,...yearly.map(x=>x[1]));$('stat-years').replaceChildren(...(yearly.length?yearly.map(([y,n])=>{const row=make('li','ma-stat-year'),right=make('div'),bar=make('div','ma-stat-bar'),fill=make('i');bar.setAttribute('aria-hidden','true');fill.style.width=(n/yearMax*100)+'%';bar.append(fill);right.append(bar,make('div','',fmt(n)+'件'));row.append(make('span','',y),right);return row}):[make('li','ma-message','歌唱記録は準備中です。')]));}
 function discoveryPool(){const scope=$('random-scope').value,year=$('random-year').value;const source=scope==='search'?getFilteredGroups().filtered:scope==='rare'?groups.filter(g=>g.records.length===1):groups;return byYear(source,year);}
 // Uniform song mode and uniform record mode; prevent immediate repeats when possible.
 function chooseRecord(source,mode,previous,rng=Math.random){if(!source.length)return null;if(mode==='record'){let records=allRecords(source);if(records.length>1&&previous){const alternatives=records.filter(r=>r.key!==previous.key);if(alternatives.length)records=alternatives;}return records[Math.floor(rng()*records.length)];}let songs=source;if(songs.length>1&&previous){const alternatives=songs.filter(g=>g.song!==previous.song);if(alternatives.length)songs=alternatives;}const song=songs[Math.floor(rng()*songs.length)];let records=song.records;if(records.length>1&&previous){const alternatives=records.filter(r=>r.key!==previous.key);if(alternatives.length)records=alternatives;}return records[Math.floor(rng()*records.length)];}
-function refreshDiscovery(clear=true){const pool=discoveryPool(),totals=summarize(pool);$('random-count').textContent='抽選対象：'+fmt(totals.songs)+'曲 / '+fmt(totals.records)+'件'+($('random-scope').value==='search'?'（現在の検索条件）':'');$('random-pick').disabled=!totals.records;if(clear){randomResult=null;lastRandom=null;$('random-result').hidden=true;$('random-status').textContent=totals.records?'':'抽選対象がありません。条件を変更してください。';}else if(!totals.records)$('random-status').textContent='抽選対象がありません。条件を変更してください。';return pool;}
+function refreshDiscovery(clear=true){const pool=discoveryPool(),totals=summarize(pool);$('random-count').textContent='抽選対象：'+fmt(totals.songs)+'曲 / '+fmt(totals.records)+'件'+($('random-scope').value==='search'?'（現在の検索条件）':'');$('random-pick').disabled=!totals.records;if(clear){cancelDraw();randomResult=null;lastRandom=null;$('random-result').hidden=true;$('random-status').textContent=totals.records?'':'抽選対象がありません。条件を変更してください。';}else if(!totals.records)$('random-status').textContent='抽選対象がありません。条件を変更してください。';return pool;}
 for(const id of ['stat-year','stat-type'])$(id).addEventListener('change',renderStats);
 for(const id of ['random-scope','random-year','random-mode'])$(id).addEventListener('change',()=>refreshDiscovery());
-$('random-pick').addEventListener('click',()=>{const rec=chooseRecord(discoveryPool(),$('random-mode').value,lastRandom);if(!rec)return;randomResult=lastRandom=rec;$('random-song').textContent=rec.song;$('random-artist').textContent=rec.artist||'歌手名不明';$('random-stream').textContent=(rec.date||'日付不明')+' / '+rec.title;$('random-youtube').href='https://www.youtube.com/watch?v='+rec.id+'&t='+rec.start+'s';$('random-result').hidden=false;$('random-status').textContent='楽曲を選びました：'+rec.song;});
+let pendingDraw=null,drawTimer=null;
+function setDrawBusy(busy){
+  const button=$('random-pick');
+  button.dataset.drawing=String(busy);
+  button.textContent=busy?'演出をスキップ':'ガシャを回す';
+  for(const id of ['random-scope','random-year','random-mode'])$(id).disabled=busy;
+}
+function cancelDraw(){
+  if(drawTimer!==null)clearTimeout(drawTimer);
+  drawTimer=null;pendingDraw=null;
+  if($('random-pick').dataset.drawing==='true')setDrawBusy(false);
+  $('gasha-stage').dataset.phase='idle';
+  $('random-result').dataset.reveal='false';
+}
+function finishDraw(){
+  if(!pendingDraw)return;
+  if(drawTimer!==null)clearTimeout(drawTimer);
+  drawTimer=null;const rec=pendingDraw;pendingDraw=null;
+  randomResult=lastRandom=rec;
+  $('random-song').textContent=rec.song;
+  $('random-artist').textContent=rec.artist||'歌手名不明';
+  $('random-stream').textContent=(rec.date||'日付不明')+' / '+rec.title;
+  $('random-youtube').href='https://www.youtube.com/watch?v='+rec.id+'&t='+rec.start+'s';
+  $('gasha-stage').dataset.phase='revealed';
+  $('random-result').dataset.reveal='true';
+  $('random-result').hidden=false;
+  $('random-status').textContent='楽曲を選びました：'+rec.song;
+  setDrawBusy(false);
+  $('random-pick').disabled=false;
+}
+$('random-pick').addEventListener('click',()=>{
+  if(pendingDraw){finishDraw();return;}
+  const rec=chooseRecord(discoveryPool(),$('random-mode').value,lastRandom);
+  if(!rec)return;
+  // Resolve exactly once. Animation never changes the chosen record.
+  pendingDraw=rec;
+  randomResult=null;
+  $('random-result').hidden=true;
+  $('random-result').dataset.reveal='false';
+  $('random-status').textContent='抽選中…';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finishDraw();return;}
+  setDrawBusy(true);
+  const stage=$('gasha-stage');
+  stage.dataset.phase='idle';void stage.offsetWidth;stage.dataset.phase='drawing';
+  drawTimer=setTimeout(finishDraw,1150);
+});
 $('random-play').addEventListener('click',()=>{if(randomResult)play(randomResult)});
 $('random-history').addEventListener('click',()=>{if(randomResult)openHistory(randomResult.song)});
 function initFeatures(){const years=[...new Set(allRecords(groups).map(r=>dateKey(r.date).slice(0,4)).filter(Boolean))].sort().reverse();for(const id of ['stat-year','random-year']){const el=$(id);el.replaceChildren(...['all',...years].map(y=>{const option=make('option','',y==='all'?'全期間':y+'年');option.value=y;return option}));el.value='all';}for(const id of ['stat-year','stat-type','random-scope','random-year','random-mode'])$(id).disabled=false;renderStats();refreshDiscovery();updateLayout();}
@@ -1396,7 +1499,7 @@ function failed(e){$('songs').textContent='CSVを読み込めませんでした�
 $('local').hidden=!local;
 $('file').addEventListener('change',async e=>{if(!local)return;try{const f=e.target.files[0];if(f){load(await f.text());loaded=true;}}catch(err){failed(err)}});
 async function openArchive(){if(loaded||loading)return;loading=true;try{const r=await fetch('./data/music_archive.csv',{cache:'no-cache'});if(!r.ok)throw Error(r.status);const text=await r.text();if(!loaded){load(text);loaded=true;}}catch(e){if(!loaded)failed(e)}finally{loading=false}}
-new MutationObserver(()=>{if(root.hidden){if(active){resetPlayer();render()}}else openArchive()}).observe(root,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if(root.hidden){if(pendingDraw)finishDraw();if(active){resetPlayer();render()}}else openArchive()}).observe(root,{attributes:true,attributeFilter:['hidden']});
 if(!root.hidden)openArchive();
 
 })();
