@@ -532,8 +532,50 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
 }
 </script>
 <style id="archive-nav-style">@media(min-width:721px) and (max-width:1150px){.site-nav:not(.is-open){gap:8px}.site-nav:not(.is-open)>a{letter-spacing:.045em;font-size:10px}.header-inner{gap:12px}}</style>
+<style id="mikoto-home-entry-style">
+/* HOME entry only: the white bridge opens into a rose-lit stage. */
+.mikoto-entry-veil{display:none;position:fixed;inset:0;z-index:1000;pointer-events:none;background:radial-gradient(ellipse at 73% 38%,#fff 0%,#fff7f9 29%,#ffd0df 57%,#f995b1 76%,#f4557a 100%)}
+html.mikoto-home-entering:not(.mikoto-subpage-active) .mikoto-entry-veil{display:block;animation:mikoto-entry-light 1.17s cubic-bezier(.25,.7,.3,1) both}
+html.mikoto-home-entering .home-art-visual{animation:mikoto-entry-art .87s cubic-bezier(.18,.82,.25,1) .12s both}
+html.mikoto-home-entering .home-kicker,html.mikoto-home-entering .hero-identity{animation:mikoto-entry-rise .45s ease .2s both}
+html.mikoto-home-entering .title-line-one{animation:mikoto-entry-line .5s cubic-bezier(.18,.8,.25,1) .38s both}
+html.mikoto-home-entering .title-line-two{animation:mikoto-entry-line .52s cubic-bezier(.18,.8,.25,1) .56s both}
+html.mikoto-home-entering .home-description,html.mikoto-home-entering .first-visit{animation:mikoto-entry-rise .48s ease .78s both}
+html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quicknav,html.mikoto-home-entering .weekly-feature,html.mikoto-home-entering .home-foot{animation:mikoto-entry-rise .47s ease .98s both}
+html.mikoto-home-entering .mikoto-entry-veil::after{content:"";position:absolute;inset:0;background:#fff;animation:mikoto-entry-white .72s ease-in-out both}
+@keyframes mikoto-entry-white{0%,18%{opacity:1}100%{opacity:0}}
+@keyframes mikoto-entry-light{0%,13%{opacity:1}100%{opacity:0}}
+@keyframes mikoto-entry-art{from{opacity:0;transform:translateX(18px) scale(.985);filter:brightness(1.23)}to{opacity:1;transform:translateX(0) scale(1);filter:none}}
+@keyframes mikoto-entry-line{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes mikoto-entry-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html.mikoto-home-entering .mikoto-entry-veil{display:none!important}html.mikoto-home-entering .home-stage *{animation:none!important}}
+</style>
+<script id="mikoto-home-entry-script">
+(() => {
+  const root = document.documentElement;
+  const routes = new Set(['about.html','charm.html','music.html','music-archive.html','history.html','guide.html','birthday.html']);
+  let timer = 0;
+  const stop = () => {window.clearTimeout(timer);root.classList.remove('mikoto-home-entering');};
+  const start = () => {
+    stop();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('mikoto-subpage-active')) return;
+    void root.offsetWidth;
+    root.classList.add('mikoto-home-entering');
+    timer = window.setTimeout(stop, 1650);
+  };
+  window.MIKOTO_HOME_INTRO = {start,stop};
+  if (!routes.has(new URLSearchParams(location.search).get('page'))) start();
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && !routes.has(new URLSearchParams(location.search).get('page'))) start();
+  });
+  document.addEventListener('pointerdown', stop, {passive:true});
+  document.addEventListener('keydown', stop, {capture:true});
+})();
+</script>
 </head>
 <body>
+<div class="mikoto-entry-veil" aria-hidden="true"></div>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header id="top" class="site-header"><div class="container header-inner">
 <a class="brand" href="#top" aria-label="HARUKA MIKOTO FAN ARCHIVE ホーム">
@@ -830,20 +872,25 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
       history.pushState({mikotoPage:target}, '', url);
     }
     if(target) {
+      window.MIKOTO_HOME_INTRO?.stop();
       document.documentElement.classList.add('mikoto-subpage-active');
       frame.hidden = false;
       const destination = target + hash;
       if(frame.getAttribute('src') !== destination || currentRoute !== target) frame.src = destination;
       currentRoute = target;
     } else {
+      const returningHome = currentRoute !== null || document.documentElement.classList.contains('mikoto-subpage-active');
       document.documentElement.classList.remove('mikoto-subpage-active');
       frame.hidden = true;
       frame.removeAttribute('src');
       currentRoute = null;
       document.title = 'HARUKA MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト';
           window.scrollTo({top:0,behavior:'instant'});
+      if (returningHome) window.MIKOTO_HOME_INTRO?.start();
     }
   }
+  // A same-origin Kotomi page can complete its farewell before closing the frame.
+  window.MIKOTO_RETURN_FROM_KOTOMI = () => routeTo(null, true);
   function internalDestination(a, base) {
     if (!a || a.target && a.target !== '_self' || a.hasAttribute('download')) return undefined;
     const href = a.getAttribute('href');
