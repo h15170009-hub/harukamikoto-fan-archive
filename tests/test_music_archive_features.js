@@ -55,7 +55,7 @@ assert.equal($('panel-discovery').hidden,false);
 $('random-scope').value='rare';$('random-scope').events.change();assert.equal(t.discoveryPool().length,2);
 $('random-year').value='2025';$('random-year').events.change();assert.equal(t.discoveryPool().length,1);
 $('random-pick').events.click();assert.equal($('gasha-stage').dataset.phase,'drawing');assert.equal($('random-result').hidden,true);assert.equal($('random-scope').disabled,true);assert.equal($('random-pick').textContent,'演出をスキップ');assert.equal(timers.size,1);
-runTimers();assert.equal($('gasha-stage').dataset.phase,'revealed');assert.equal($('random-scope').disabled,false);assert.equal($('random-pick').textContent,'ガシャを回す');assert.equal($('random-song').textContent,'B song');assert.equal($('random-youtube').href,'https://www.youtube.com/watch?v=12345678901&t=180s');assert.equal($('random-result').hidden,false);
+runTimers();assert.equal($('gasha-stage').dataset.phase,'revealed');assert.equal($('random-scope').disabled,false);assert.equal($('random-pick').textContent,'ガチャを回す');assert.equal($('random-song').textContent,'B song');assert.equal($('random-youtube').href,'https://www.youtube.com/watch?v=12345678901&t=180s');assert.equal($('random-result').hidden,false);
 // Skipping resolves the same pending draw once; changing tabs also finalizes it.
 $('random-pick').events.click();assert.equal(timers.size,1);$('random-pick').events.click();assert.equal(timers.size,0);assert.equal($('random-song').textContent,'B song');assert.equal($('random-result').hidden,false);
 $('random-pick').events.click();$('tab-stats').events.click();assert.equal(timers.size,0);assert.equal($('random-result').hidden,false);$('tab-discovery').events.click();

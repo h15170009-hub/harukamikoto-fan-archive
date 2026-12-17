@@ -3,7 +3,7 @@
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>春歌みことの歌唱履歴・楽曲検索（MUSIC ARCHIVE） | HARUKA MIKOTO FAN ARCHIVE</title>
 <meta property="og:title" content="春歌みことの歌唱履歴・楽曲検索（MUSIC ARCHIVE） | HARUKA MIKOTO FAN ARCHIVE">
-<meta name="mikoto-build" content="0.9.63">
+<meta name="mikoto-build" content="0.9.65">
 <meta name="description" content="春歌みことの過去の歌枠から楽曲や歌唱履歴を検索。曲名・歌手名・配信日などで絞り込み、歌唱開始位置から動画を楽しめる非公式アーカイブです。">
 <style>@charset "utf-8";
 :root {
@@ -1294,7 +1294,7 @@ img { max-width:100%; display:block; }
 <div class="ma-feature-tabs" role="tablist" aria-label="MUSIC ARCHIVEの機能">
 <button class="ma-feature-tab" id="ma-tab-search" type="button" role="tab" aria-selected="true" aria-controls="ma-panel-search"><strong>SEARCH</strong><small>楽曲・歌唱履歴</small></button>
 <button class="ma-feature-tab" id="ma-tab-stats" type="button" role="tab" aria-selected="false" aria-controls="ma-panel-stats" tabindex="-1"><strong>MUSIC STATS</strong><small>歌唱データ分析</small></button>
-<button class="ma-feature-tab" id="ma-tab-discovery" type="button" role="tab" aria-selected="false" aria-controls="ma-panel-discovery" tabindex="-1"><strong>DISCOVERY</strong><small>ランダム楽曲発掘</small></button>
+<button class="ma-feature-tab" id="ma-tab-discovery" type="button" role="tab" aria-selected="false" aria-controls="ma-panel-discovery" tabindex="-1"><strong>SONG GACHA</strong><small>みこ歌ガチャ</small></button>
 </div>
 <div class="ma-layout" id="ma-layout" data-view="search">
 <div class="ma-player" id="ma-player" aria-label="プレイヤー"><div class="ma-screen" id="ma-screen"><span class="ma-placeholder">曲を選択してください</span></div><p id="ma-playing" class="ma-playing" hidden></p><p id="ma-error" class="ma-error" role="status" hidden></p><a class="ma-external" id="ma-external" target="_blank" rel="noopener noreferrer" hidden>YouTubeで聴く（歌唱開始位置から） ↗</a></div><div class="ma-library" id="ma-panel-search" role="tabpanel" aria-labelledby="ma-tab-search"><div class="ma-searchbar"><input id="ma-search" type="search" placeholder="曲名・歌手・枠タイトル・配信日を検索" aria-label="曲名・歌手・配信タイトル・配信日（YYYYMMDD）を検索" aria-describedby="ma-search-help" autocomplete="off" disabled><fieldset class="ma-mode" id="ma-mode" aria-label="検索方法" disabled><label><input type="radio" name="ma-match" value="and" checked><span>AND</span></label><label><input type="radio" name="ma-match" value="or"><span>OR</span></label></fieldset></div><p id="ma-search-help" class="ma-search-help">スペースで区切って検索（AND：すべて一致／OR：いずれか一致／-語句：除外）</p><div class="ma-tools"><label>並べ替え<select id="ma-sort" disabled aria-label="曲の並べ替え"><option value="name">曲名順</option><option value="count-desc">歌唱回数が多い順</option><option value="count-asc">歌唱回数が少ない順</option><option value="latest">最新歌唱日順</option><option value="oldest">最古の歌唱日順</option></select></label><button id="ma-clear" type="button" disabled>検索クリア</button></div><details class="ma-filters" id="ma-filters"><summary>詳細検索（配信期間）</summary><div class="ma-date-range"><label>開始日<input id="ma-from" type="date" disabled></label><label>終了日<input id="ma-to" type="date" disabled></label></div></details><p class="ma-count" id="ma-count" role="status" aria-live="polite" aria-atomic="true"></p><div class="ma-local" id="ma-local" hidden><label>ローカル確認用CSVを選択（公開されません）<input id="ma-file" type="file" accept=".csv,text/csv"></label></div><div class="ma-songs" id="ma-songs" aria-label="楽曲一覧" tabindex="0"><div class="ma-message">読み込み中…</div></div></div>
@@ -1317,7 +1317,7 @@ img { max-width:100%; display:block; }
 </div>
 <div class="ma-feature-panel" id="ma-panel-discovery" role="tabpanel" aria-labelledby="ma-tab-discovery" hidden>
   <div class="ma-discover-card">
-    <div class="ma-discover-title">RANDOM DISCOVERY</div>
+    <div class="ma-discover-title">SONG GACHA</div>
     <p>まだ出会っていない歌声を、探してみよう。</p>
     <div class="ma-feature-controls">
       <label>抽選対象<select id="ma-random-scope" disabled><option value="all">すべての楽曲</option><option value="search">検索結果から</option><option value="rare">レア楽曲（全期間で1回）</option></select></label>
@@ -1330,7 +1330,7 @@ img { max-width:100%; display:block; }
   <div class="ma-gasha-pad"></div><div class="ma-gasha-capsule"><i class="ma-gasha-half ma-gasha-upper"></i><i class="ma-gasha-half ma-gasha-lower"></i></div>
   <div class="ma-gasha-note">♫</div><div class="ma-gasha-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
-<button class="ma-discover-pick" id="ma-random-pick" disabled type="button">ガシャを回す</button>
+<button class="ma-discover-pick" id="ma-random-pick" disabled type="button">ガチャを回す</button>
   </div>
   <p class="ma-discover-status" id="ma-random-status" role="status" aria-live="polite"></p>
   <div class="ma-discover-result" id="ma-random-result" hidden>
@@ -1435,7 +1435,7 @@ function rankEntries(counts){return [...counts].sort((a,b)=>b[1]-a[1]||a[0].loca
 function summarize(source){const records=allRecords(source),artists=tally(records.map(r=>r.artist));return {records:records.length,songs:source.length,streams:new Set(records.map(r=>r.id)).size,artists:artists.size,artistCounts:artists};}
 function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
 function updateLayout(){const wide=currentView==='stats'&&!active;$('player').hidden=wide;$('layout').classList.toggle('ma-wide',wide);}
-function setView(view,focus=false){if(!tabs.includes(view))return;if(currentView==='discovery'&&view!=='discovery'&&pendingDraw)finishDraw();currentView=view;$('layout').dataset.view=view;for(const name of tabs){const tab=$('tab-'+name);tab.setAttribute('aria-selected',String(name===view));tab.tabIndex=name===view?0:-1;$('panel-'+name).hidden=name!==view;}$('section-title').textContent=({search:'楽曲・歌唱履歴検索',stats:'歌唱データ分析',discovery:'ランダム楽曲発掘'})[view];updateLayout();if(view==='stats'&&groups.length)renderStats();if(view==='discovery'&&!$('random-scope').disabled)refreshDiscovery(false);if(focus)$('tab-'+view).focus();}
+function setView(view,focus=false){if(!tabs.includes(view))return;if(currentView==='discovery'&&view!=='discovery'&&pendingDraw)finishDraw();currentView=view;$('layout').dataset.view=view;for(const name of tabs){const tab=$('tab-'+name);tab.setAttribute('aria-selected',String(name===view));tab.tabIndex=name===view?0:-1;$('panel-'+name).hidden=name!==view;}$('section-title').textContent=({search:'楽曲・歌唱履歴検索',stats:'歌唱データ分析',discovery:'みこ歌ガチャ'})[view];updateLayout();if(view==='stats'&&groups.length)renderStats();if(view==='discovery'&&!$('random-scope').disabled)refreshDiscovery(false);if(focus)$('tab-'+view).focus();}
 for(const [i,name] of tabs.entries()){$('tab-'+name).addEventListener('click',()=>setView(name));$('tab-'+name).addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();setView(tabs[next],true)});}
 function openHistory(value,kind='song',year='all'){exactSearch={kind,value};$('search').value=value;$('mode').querySelector('[value=and]').checked=true;$('sort').value='name';$('from').value=year==='all'?'':year+'-01-01';$('to').value=year==='all'?'':year+'-12-31';expanded=kind==='song'?value:null;setView('search');render();$('songs').scrollTop=0;if(!$('random-scope').disabled&&$('random-scope').value==='search')refreshDiscovery();$('search').focus({preventScroll:true});const btn=[...$('songs').querySelectorAll('.ma-song-button')].find(b=>b.dataset.song===value);if(btn&&kind==='song')btn.scrollIntoView({block:'nearest'});}
 function renderStats(){const year=$('stat-year').value,type=$('stat-type').value,source=byYear(groups,year),summary=summarize(source);for(const key of ['records','songs','streams','artists'])$('stat-'+key).textContent=fmt(summary[key]);let ranked;if(type==='artist')ranked=rankEntries(summary.artistCounts);else ranked=rankEntries(new Map(source.map(g=>[g.song,g.records.length])));if(type==='rare')ranked=ranked.filter(([,n])=>n===1);const title=type==='artist'?'歌手別歌唱回数 TOP 10':type==='rare'?'期間内に1回のみ歌唱した楽曲':'歌唱回数 TOP 10';$('stat-ranking-title').textContent=title;$('stat-ranking-note').textContent=type==='rare'?fmt(ranked.length)+'曲（曲名順の先頭10件）':'上位10件・クリックで履歴';const top=ranked.slice(0,10),max=top[0]?.[1]||1;const nodes=top.map(([name,n],i)=>{const li=make('li','ma-stat-row');li.append(make('span','',String(i+1)));const button=make('button','ma-stat-jump');button.type='button';button.setAttribute('aria-label',name+'の歌唱履歴 '+n+'件');const label=make('div','ma-stat-label');label.append(make('span','',name),make('span','',fmt(n)+'回'));const bar=make('div','ma-stat-bar'),fill=make('i');bar.setAttribute('aria-hidden','true');fill.style.width=(n/max*100)+'%';bar.append(fill);button.append(label,bar);button.addEventListener('click',()=>openHistory(name,type==='artist'?'artist':'song',year));li.append(button);return li});$('stat-ranking').replaceChildren(...(nodes.length?nodes:[make('li','ma-message','該当する歌唱記録がありません。')]));const yearCounts=tally(allRecords(groups).map(r=>dateKey(r.date).slice(0,4)||'不明'));const yearly=[...yearCounts].sort((a,b)=>a[0].localeCompare(b[0]));const yearMax=Math.max(1,...yearly.map(x=>x[1]));$('stat-years').replaceChildren(...(yearly.length?yearly.map(([y,n])=>{const row=make('li','ma-stat-year'),right=make('div'),bar=make('div','ma-stat-bar'),fill=make('i');bar.setAttribute('aria-hidden','true');fill.style.width=(n/yearMax*100)+'%';bar.append(fill);right.append(bar,make('div','',fmt(n)+'件'));row.append(make('span','',y),right);return row}):[make('li','ma-message','歌唱記録は準備中です。')]));}
@@ -1449,7 +1449,7 @@ let pendingDraw=null,drawTimer=null;
 function setDrawBusy(busy){
   const button=$('random-pick');
   button.dataset.drawing=String(busy);
-  button.textContent=busy?'演出をスキップ':'ガシャを回す';
+  button.textContent=busy?'演出をスキップ':'ガチャを回す';
   for(const id of ['random-scope','random-year','random-mode'])$(id).disabled=busy;
 }
 function cancelDraw(){
