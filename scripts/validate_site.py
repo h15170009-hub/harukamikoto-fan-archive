@@ -10,7 +10,7 @@ p.add_argument('--site',type=Path,required=True)
 a=p.parse_args()
 root=a.site
 pages=['index.html','about.html','charm.html','guide.html','history.html','music.html','music-archive.html','birthday.html','kotomi.html','kotomi-about.html']
-required=[*pages,'data/weekly_picks.json','data/cover_top3.json','data/music_archive.csv','sitemap.xml','robots.txt','assets/ogp/ogp.png',
+required=[*pages,'data/weekly_picks.json','data/cover_top3.json','data/music_archive.csv','sitemap.xml','robots.txt','assets/ogp/ogp.png','assets/live-mode.css','assets/live-mode.js',
           'assets/history/koaku_profile.webp','assets/history/lara_profile.webp',
           'assets/history/yukko_profile.webp','assets/history/kasumi_profile.webp',
           *[f'assets/fan-select/{name}.webp' for name in ('01_ENERGY','02_COOL','03_CUTE','04_EMOTIONAL','05_FANS_FAVORITES')]]
@@ -32,6 +32,12 @@ for pg in pages:
         # Every referenced local image must be included in build.
         if not (root/ref).is_file():
             raise ValueError(f'Broken local asset: {pg} -> {ref}')
+for pg in pages:
+    html=(root/pg).read_text(encoding='utf-8')
+    visible=not pg.startswith('kotomi')
+    for asset in ['assets/live-mode.css','assets/live-mode.js']:
+        if (asset in html)!=visible:
+            raise ValueError(f'LIVE MODE inclusion mismatch: {pg} -> {asset}')
 for pg, target in [('history.html','kotomi.html'), ('kotomi.html','kotomi-about.html'), ('kotomi-about.html','kotomi.html')]:
     html=(root/pg).read_text(encoding='utf-8')
     if not re.search(r'href=["\']'+re.escape(target)+r'["\']',html):

@@ -3,12 +3,16 @@
 対象リポジトリ：https://github.com/h15170009-hub/harukamikoto-fan-archive
 公開URL：https://harukamikoto-fan-archive.com/
 
+## LIVE MODE（v0.9.67以降）
+
+配信連動演出には、別途Cloudflareの新規Workerを設定します。誕生日用Workerや既存GitHub Actionsの変更は不要です。詳しくは [SETUP_LIVE_MODE.md](SETUP_LIVE_MODE.md) を参照してください。
+
 ## 変更点
 
 - HOME「今週のおすすめ3選」：公式再生リストの先頭から公開・埋め込み可能な3本を表示
 - ACTIVITIES「歌ってみた再生数TOP3」：公式歌ってみた再生リストの全ページを取得し、累計再生数の降順で3本を表示
 - GitHub Actions：毎日03:17（JST）に2種類のJSONを更新し、同じ実行でPagesへ再配信
-- YouTube APIキーはサイトのHTMLや公開JSONに含めず、GitHub Actions Secretsのみで使用
+- プレイリスト取得用のYouTube APIキーはサイトのHTMLや公開JSONに含めず、GitHub Actions Secretsで使用
 - 取得失敗時には前回取得したJSONを保持します
 
 ## 手順（GitHub画面とGoogle Cloud画面だけで設定）

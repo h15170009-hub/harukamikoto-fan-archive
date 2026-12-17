@@ -175,6 +175,7 @@ body[data-birthday-phase="open"] .community-grid,body[data-birthday-phase="after
 </script>
 <style id="archive-nav-style">@media(min-width:721px) and (max-width:1150px){.site-nav:not(.is-open){gap:8px}.site-nav:not(.is-open)>a{letter-spacing:.045em;font-size:10px}.header-inner{gap:12px}}</style>
 <style id="activities-nav-responsive">@media(min-width:761px) and (max-width:900px){html{scroll-padding-top:75px}.site-header{height:65px}.brand-mark{font-size:28px}.brand-words{font-size:13px}.brand-words small{font-size:8px}.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:43px;height:43px;background:transparent;border:1px solid #ecdadd;border-radius:4px;align-items:center}.menu-toggle span{width:20px;height:2px;background:#a53250;display:block}.site-nav{display:none;position:absolute;left:0;right:0;top:65px;background:#fffdfc;flex-direction:column;align-items:stretch;padding:10px 22px 20px;gap:0;box-shadow:0 16px 28px #4f24302a}.site-nav.is-open{display:flex}.site-nav>a{font-size:12px;padding:14px 8px;letter-spacing:.08em}.site-nav .nav-birthday{margin-top:8px;text-align:center}}</style>
+<link rel="stylesheet" href="assets/live-mode.css">
 </head><body data-birthday-phase="before">
 <a class="skip" href="#main">本文へスキップ</a>
 <div aria-hidden="true" class="scroll-progress" id="scroll-progress"></div>
@@ -421,4 +422,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPos
   refresh();
 })();
 </script>
+<script src="assets/live-mode.js" defer></script>
 </body></html>
