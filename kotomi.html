@@ -26,15 +26,16 @@
 .about-card::before,.about-layout .recovered-song::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#54ae7b 0 21px,#d0ecda 21px 28px,transparent 28px 43px);pointer-events:none}
 .about-layout .mirror-log{justify-content:flex-start;margin-top:12px}
 @media(max-width:680px){.mirror-log{font-size:9px;letter-spacing:.02em}.portrait .art-message::before{height:13%}}
-/* Recovered portrait / preserve the original image, damage only its presentation. */
-.portrait.recovered{display:block;isolation:isolate;background:#e9e4df}
-.portrait.recovered::before{inset:-16px;background:url('assets/kotomi/home.webp') center/cover no-repeat;filter:blur(14px) saturate(.7);opacity:.64;z-index:-1}
-.portrait.recovered::after{inset:0;border:0;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 3px,#193b3521 3px 4px,transparent 4px 6px),linear-gradient(0deg,#b9d8c823,transparent 25%,transparent 80%,#fff2);mix-blend-mode:multiply;pointer-events:none}
-.recovered-image,.recovered-slice{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:saturate(.87) contrast(.96)}
-.recovered-slice{pointer-events:none;opacity:.48;filter:saturate(.65) contrast(1.18) hue-rotate(12deg)}
-.recovered-slice.slice-a{clip-path:inset(17% 0 81.7% 0);transform:translateX(-6px)}
-.recovered-slice.slice-b{clip-path:inset(57% 0 41.7% 0);transform:translateX(7px);filter:saturate(.8) hue-rotate(-16deg)}
-.recovered-slice.slice-c{clip-path:inset(81% 0 17.3% 0);transform:translateX(-9px)}
+/* Recovered portrait / washed-out, fading spring memory. */
+.portrait.recovered{display:block;isolation:isolate;background:#fffdfb}
+.portrait.recovered::before{inset:-16px;background:url('assets/kotomi/home.webp') center/cover no-repeat;filter:blur(22px) saturate(.54) brightness(1.13);opacity:.14;z-index:-1}
+.portrait.recovered::after{inset:0;border:0;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff7 3px 4px,transparent 4px 6px),radial-gradient(ellipse at 50% 38%,transparent 22%,#fff3 62%,#fff9 100%),linear-gradient(0deg,#fffc 0%,#fff5 23%,transparent 55%,#fff3 88%,#fff7 100%);pointer-events:none}
+.recovered-image,.recovered-slice{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:saturate(.68) contrast(.87) brightness(1.12)}
+.recovered-image{opacity:.57;mask-image:radial-gradient(ellipse at 50% 39%,#000 24%,#000d 52%,#0007 80%,#0001 100%);-webkit-mask-image:radial-gradient(ellipse at 50% 39%,#000 24%,#000d 52%,#0007 80%,#0001 100%)}
+.recovered-slice{pointer-events:none;opacity:.19;filter:saturate(.45) contrast(.89) brightness(1.12) hue-rotate(10deg)}
+.recovered-slice.slice-a{clip-path:inset(17% 0 81.7% 0);transform:translateX(-5px)}
+.recovered-slice.slice-b{clip-path:inset(57% 0 41.7% 0);transform:translateX(6px);filter:saturate(.55) contrast(.89) brightness(1.12) hue-rotate(-12deg)}
+.recovered-slice.slice-c{clip-path:inset(81% 0 17.3% 0);transform:translateX(-7px);opacity:.10}
 .recovered .art-meta{z-index:3;top:17px;left:17px;padding:8px 10px;color:#245c49;background:#effbf2c9;border-left:3px solid #599d81;font-size:10px;text-shadow:1px 0 #fff}
 .recovered .sticker{z-index:3;bottom:22px;right:15px}
 .mikoto-home-return{align-self:flex-end;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 16px;border-radius:7px;border:1px solid #16794c;background:#fff;color:#166a46;font-size:13px;font-weight:800;box-shadow:3px 3px #bce4ca;transition:background .15s,color .15s}
