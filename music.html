@@ -1166,6 +1166,15 @@ img { max-width:100%; display:block; }
 @media(max-width:560px){.activities-entertainment .entertainment-highlight>p{font-size:13px}}
 </style>
 <link rel="stylesheet" href="assets/live-mode.css">
+<style id="image-fit-v0969">
+/* v0.9.69 — preserve source image aspect ratios without cropping or stretching. */
+/* Each user-supplied banner uses its intrinsic dimensions (3:1 or near 3:1).
+   The colored divider is outside the image area, not deducted from it. */
+.music-page .music-theme-visual,.music-page .fan-favorite-feature-banner{display:block;width:100%;height:auto;min-height:0;aspect-ratio:auto}
+.music-page .music-theme-visual .fan-category-banner,.music-page .fan-favorite-feature-banner .fan-category-banner{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.music-page .music-feature-row .music-thumb{width:100%;height:auto;min-height:0;aspect-ratio:16/9;align-self:center}
+.music-page .music-feature-row .music-thumb img{object-fit:contain;background:#211923}
+</style>
 </head>
 <body class="subpage music-page"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html" aria-current="page">ACTIVITIES</a><a href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main id="main">
 <section class="music-hero"><div class="container music-hero-grid"><div class="music-hero-copy">

@@ -1119,6 +1119,15 @@ img { max-width:100%; display:block; }
   .site-nav .nav-birthday { padding:13px 15px; margin-top:6px; }
 }</style>
 <link rel="stylesheet" href="assets/live-mode.css">
+<style id="image-fit-v0969">
+/* v0.9.69 — preserve source image aspect ratios without cropping or stretching. */
+/* Match the supplied square profile artwork and the surrounding presentation frame. */
+.about-page .portrait-stage{box-sizing:border-box;width:100%;height:auto;max-width:560px;min-height:0;aspect-ratio:1;justify-self:center;padding:clamp(12px,1.7vw,24px)}
+.about-page .portrait-stage::after{display:none}
+.about-page .portrait-stage .portrait-art{display:block;width:100%;height:auto;max-width:100%;max-height:none;aspect-ratio:1;object-fit:contain;box-shadow:none}
+.about-page .map-portrait{box-sizing:border-box;aspect-ratio:1}
+.about-page .map-portrait img{object-fit:contain}
+</style>
 </head>
 <body class="subpage about-page">
 <a class="skip-link" href="#main">本文へスキップ</a>
