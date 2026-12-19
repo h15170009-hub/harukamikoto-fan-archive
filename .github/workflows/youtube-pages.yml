@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -37,6 +38,9 @@ jobs:
           python-version: '3.12'
 
       - name: Get official YouTube playlists
+        id: playlists
+        timeout-minutes: 3
+        continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
@@ -46,15 +50,11 @@ jobs:
             python scripts/update_youtube_data.py
           fi
 
-      - name: Save updated JSON in repository
+      - name: Use saved playlists if refresh failed
+        if: steps.playlists.outcome == 'failure'
         run: |
-          if ! git diff --quiet -- data/; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/weekly_picks.json data/cover_top3.json
-            git commit -m "Update YouTube playlist data"
-            git push origin HEAD:main
-          fi
+          echo "::warning::YouTube refresh failed. Publishing saved playlist data."
+          git restore -- data/weekly_picks.json data/cover_top3.json
 
       - name: Build publish directory
         run: python scripts/build_pages.py --output _site
@@ -70,3 +70,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Save updated JSON in repository
+        continue-on-error: true
+        run: |
+          if ! git diff --quiet -- data/; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/weekly_picks.json data/cover_top3.json
+            git commit -m "Update YouTube playlist data"
+            git push origin HEAD:main
+          fi
