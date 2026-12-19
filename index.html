@@ -461,6 +461,13 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
  .home-quicknav small{font-size:8px;}
 }
 @media(max-width:360px){.home-archive-copy strong{font-size:15px;}.home-archive-icon{width:30px;height:30px;}.home-quicknav{gap:4px;}.home-quicknav strong{font-size:9px;}}
+
+/* HOME: direct link to the official YouTube channel. */
+.first-visit-actions>.first-visit-youtube{grid-column:1/-1;min-height:44px;background:#9e243b;border:1px solid #ff8c9d;box-shadow:0 4px 12px #d72c5a24;}
+.first-visit-actions>.first-visit-youtube:hover{background:#bc304b;}
+.first-visit-youtube:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.first-visit-youtube-icon{width:26px;height:18px;flex:none;display:grid;place-items:center;background:#fff;border-radius:5px;color:#a3243c;font:900 12px/1 Arial,sans-serif;}
+.first-visit-youtube .first-visit-arrow{display:block;}
 </style>
 <meta property="og:site_name" content="HARUKA MIKOTO FAN ARCHIVE">
 
@@ -647,6 +654,7 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
 <div class="first-visit-actions">
 <button type="button" id="first-visit-play" class="first-visit-play" aria-controls="mikoto-bgm-panel"><span class="first-visit-symbol" aria-hidden="true" id="first-visit-symbol">▶</span><span><strong id="first-visit-play-label">まずは曲を聴く</strong><small>START WITH MUSIC</small></span><span class="first-visit-arrow" aria-hidden="true">↗</span></button>
 <a class="first-visit-about" href="about.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2"/></svg><span><strong>どんな人？</strong><small>ABOUT MIKOTO</small></span><span class="first-visit-arrow" aria-hidden="true">→</span></a>
+<a class="first-visit-youtube" href="https://www.youtube.com/@mikoto_songs" target="_blank" rel="noopener noreferrer" aria-label="春歌みこと公式YouTubeチャンネルを開く（新しいタブ）"><span class="first-visit-youtube-icon" aria-hidden="true">▶</span><span><strong>公式YouTubeチャンネル</strong><small>HARUKA MIKOTO CHANNEL</small></span><span class="first-visit-arrow" aria-hidden="true">↗</span></a>
 </div>
 </section>
 <a class="home-archive-cta" href="music-archive.html" aria-label="MUSIC ARCHIVE ミュージックアーカイブ・歌唱履歴検索">
