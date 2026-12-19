@@ -1,4 +1,4 @@
-# HARUKA MIKOTO FAN ARCHIVE v0.8.80 — YouTube自動取得・公開設定
+# HARUKA MIKOTO FAN ARCHIVE v0.9.77 — YouTube自動取得・公開設定
 
 対象リポジトリ：https://github.com/h15170009-hub/harukamikoto-fan-archive
 公開URL：https://harukamikoto-fan-archive.com/
@@ -55,6 +55,8 @@
    - https://harukamikoto-fan-archive.com/data/cover_top3.json
 6. HOMEの「今週のおすすめ3選」に動画3本が表示されていること、ACTIVITIES「MUSIC VIDEOS / COVER SONGS」に再生数付きTOP3が表示されることを確認する
 7. 更新日や実際のYouTube再生リストと対応を確認する。再生数は集計日時点の数値です
+
+公開設定は SETUP_PUBLICATION.md を参照してください。動画取得に失敗した場合は保存済みJSONで公開します。リポジトリへのJSON保存は公開後に実行します。
 
 ## 失敗時の見方
 

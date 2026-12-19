@@ -28,8 +28,9 @@ def publication(config, now):
 
 def build(source, output, now):
     source, output = Path(source).resolve(), Path(output).resolve()
-    config = json.loads((source/'config/publication.json').read_text(encoding='utf-8'))
+    config = json.loads((source/'config/publication.json').read_text(encoding='utf-8-sig'))
     mode, launch = publication(config, now)
+    print(f'config/publication.json: {config["mode"]} -> {mode} at {now.astimezone(JST).isoformat()}', flush=True)
     # A fresh directory prevents a previous live build leaking into preparing mode.
     if output.exists():
         if not output.is_dir() or any(output.iterdir()):

@@ -1,4 +1,4 @@
-# ACTIVITIES — v0.9.47
+# ACTIVITIES — v0.9.77
 
 旧MUSICをACTIVITIESに変更。以前のURL（music.html）を維持するため、既存のリンクやSEOは引き継がれます。
 
@@ -11,6 +11,7 @@
 music.html 内の `<script type="application/json" id="entertainment-data">` を探し、その中の配列に動画情報を追加します。
 項目は以下。1作品につき1オブジェクト、表示順は配列の順です。
 
+- group は PICK UP、CHALLENGE、VARIETY、DAILY LIFE、VIRTUAL のいずれか。同じグループは連続して並べ、ショート一覧を最後に置きます。PICK UP は先頭の1件だけに指定します。
 - id：YouTube動画ID（11文字。URLの v= の値、または youtu.be/・shorts/ の直後の値）
 - title：動画タイトル（必須）
 - note：動画の紹介文（任意）
@@ -29,4 +30,4 @@ music.html 内の `<script type="application/json" id="entertainment-data">` を
 ## 互換性
 - music.html#originals と #covers は統合タブ内の該当位置、#fan-select は従来の選曲タブへ。
 - music.html#music-archive と HOMEの旧アーカイブリンクは music-archive.html に移動。
-- 公開設定、MUSIC ARCHIVEのCSV、FAN SELECTの選定データ、誕生日企画は変更していません。
+- MUSIC ARCHIVEのCSV、FAN SELECTの選定データ、誕生日企画は変更していません。

@@ -25,19 +25,34 @@ class PublicationTests(unittest.TestCase):
 
     def test_build_both_modes(self):
         with tempfile.TemporaryDirectory() as tmp:
+            import shutil
+            source=Path(tmp)/'source'
+            source.mkdir()
+            for name in ('assets','data','scripts','templates'):
+                shutil.copytree(ROOT/name,source/name)
+            for name in (*bp.PAGES,'robots.txt','sitemap.xml'):
+                shutil.copyfile(ROOT/name,source/name)
+            (source/'config').mkdir()
+            config=source/'config/publication.json'
+            config.write_text(json.dumps({'mode':'auto','launch_at':AFTER.isoformat()}))
             preparing=Path(tmp)/'preparing'
             live=Path(tmp)/'live'
-            self.assertEqual(bp.build(ROOT, preparing, BEFORE),'preparing')
+            self.assertEqual(bp.build(source, preparing, BEFORE),'preparing')
             self.assertEqual({p.name for p in preparing.iterdir()}, {'index.html','404.html','robots.txt','.nojekyll'})
             for p in ('index.html','404.html'):
                 text=(preparing/p).read_text()
                 self.assertIn('noindex,nofollow',text)
                 self.assertIn('2027.01.01',text)
                 self.assertNotIn('{{',text)
-            self.assertEqual(bp.build(ROOT, live, AFTER),'live')
+            self.assertEqual(bp.build(source, live, AFTER),'live')
             for p in (*bp.PAGES,'robots.txt','sitemap.xml','data/weekly_picks.json','data/cover_top3.json','data/music_archive.csv'):
                 self.assertEqual((ROOT/p).read_bytes(),(live/p).read_bytes())
-            with self.assertRaises(ValueError): bp.build(ROOT, live, BEFORE)
+            with self.assertRaises(ValueError): bp.build(source, live, BEFORE)
+            config.write_text(json.dumps({'mode':'live','launch_at':AFTER.isoformat()}),encoding='utf-8-sig')
+            early=Path(tmp)/'immediate'
+            self.assertEqual(bp.build(source, early, BEFORE),'live')
+            for name in bp.PAGES:
+                self.assertEqual((early/name).read_bytes(),(ROOT/name).read_bytes())
 
     def test_manual_maintenance_after_launch(self):
         import shutil

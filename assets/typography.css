@@ -1,0 +1,46 @@
+/* Japanese typography. Ordinary text wraps naturally; important editorial
+   headings have explicit semantic chunks and fit their own column width. */
+:where(main h1,main h2,main h3,main h4,main p,main li,main dd){
+  line-break:strict;
+  word-break:normal;
+  word-break:auto-phrase;
+  overflow-wrap:break-word;
+}
+:where(main h1,main h2,main h3){text-wrap:balance}
+:where(main p){text-wrap:pretty}
+
+/* An explicit line may wrap only between complete semantic chunks. */
+.mikoto-line-heading{min-width:0;max-width:100%}
+.mikoto-line-heading>.mikoto-title-line{
+  display:block;white-space:normal;line-height:inherit;overflow-wrap:normal;
+  text-wrap:wrap;word-break:normal;
+}
+.mikoto-title-chunk{display:inline-block;white-space:normal;max-width:100%;vertical-align:baseline}
+.mikoto-title-line>em{white-space:normal!important}
+.mikoto-line-heading .mikoto-title-chunk em{white-space:inherit}
+
+/* Flex parents with content-based sizing need a real available width. */
+.music-finale-inner>div:first-child{flex:1 1 0;min-width:0}
+.music-finale-inner>a{flex-shrink:0}
+@media(max-width:780px){.music-finale-inner>div:first-child{flex:0 1 auto;width:100%}}
+
+/* Size against the actual title column rather than the viewport. */
+@supports (width:1cqi){
+  .mikoto-line-heading{container-type:inline-size;width:100%}
+  .mikoto-title-chunk{white-space:nowrap}
+  .mikoto-line-heading>.mikoto-title-line{
+    font-size:min(1em,calc(100cqi / var(--mikoto-line-em,9)));
+  }
+  .home-title .mikoto-home-fit{display:block;font-size:min(1em,calc(100cqi / 9.15))}
+  .home-title .title-line-two .mikoto-home-fit{font-size:min(1em,calc(100cqi / 8.15))}
+  #birthday-page-title>span{
+    font-size:min(1em,calc(100cqi / 6.6));white-space:nowrap;
+  }
+  #birthday-page-title>.second-line{padding-left:min(40px,5cqi)}
+  .headline.mikoto-line-heading>span{font-size:min(1em,calc(100cqi / 9.15));white-space:nowrap}
+  .headline.mikoto-line-heading>span.first{font-size:min(.7em,calc(100cqi / 7.15))}
+}
+/* Nested glitch spans must stay in their phrase, not create additional lines. */
+.headline.mikoto-line-heading>span .glitch{display:inline}
+
+@media(min-width:781px){.music-page .music-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}}
