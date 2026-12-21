@@ -3,7 +3,7 @@
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>聴け！観ろ！春歌みこと！｜楽曲・おすすめ動画 | HARUKA MIKOTO FAN ARCHIVE</title>
 <meta property="og:title" content="聴け！観ろ！春歌みこと！｜楽曲・おすすめ動画 | HARUKA MIKOTO FAN ARCHIVE">
-<meta name="mikoto-build" content="0.9.77">
+<meta name="mikoto-build" content="0.9.78">
 <meta name="description" content="春歌みことのオリジナル曲・歌ってみた、ファンが選んだ34作品と選曲理由、企画・バラエティ動画を楽しむための活動紹介ページです。">
 <style>@charset "utf-8";
 :root {
@@ -1199,7 +1199,7 @@ img { max-width:100%; display:block; }
  #entertainment-grid .ent-wide .music-video-info{padding:clamp(18px,3vw,38px)}
 }
 @media(max-width:760px){#entertainment-grid{grid-template-columns:minmax(0,1fr)}.ent-heading strong{width:100%}}
-</style></head>
+</style><style>#music-original-grid:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:650px){#music-original-grid:not(:empty){grid-template-columns:1fr}}</style></head>
 <body class="subpage music-page"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html" aria-current="page">ACTIVITIES</a><a href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main id="main">
 <section class="music-hero"><div class="container music-hero-grid"><div class="music-hero-copy">
 <p class="music-breadcrumb"><a href="index.html">HOME</a> / ACTIVITIES</p>
@@ -1222,7 +1222,7 @@ img { max-width:100%; display:block; }
 <p class="music-dynamic-note" id="music-original-notice">ほかのオリジナル曲も、公式再生リストで楽しめます。</p>
 </div></section><section class="music-section music-covers" id="covers"><div class="container">
 <div class="music-section-heading"><div><p class="music-section-kicker">COVER SONGS</p><h3 class="activity-subheading">いろんな歌を、<span>春歌みことで。</span></h3><p>幅広いジャンルの歌ってみた動画を集めた公式プレイリスト。楽曲ごとに変わる歌声の表情を楽しんでみよう。</p></div><a class="music-section-link" href="https://www.youtube.com/playlist?list=PLH5YqDbnJYhH9zAjgDGXLmRh9oBA2cblq" rel="noopener noreferrer" target="_blank">歌ってみたをすべて見る ↗</a></div>
-<div class="music-covers-intro-bar"><span>OFFICIAL VIDEOS <b>/</b> MOST WATCHED</span><p id="music-covers-dynamic-description" aria-live="polite">公式「歌ってみた」再生リストから、再生数上位3本を自動集計してご紹介します。</p></div>
+<div class="music-covers-intro-bar"><span id="cover-caption">COVER SONGS / PICK UP</span><p id="music-covers-dynamic-description" aria-live="polite">公式「歌ってみた」再生リストから、おすすめの3曲。</p></div>
 <div aria-live="polite" class="music-grid" id="music-cover-grid"></div>
 <div class="music-empty music-cover-empty" id="music-cover-fallback"><div aria-hidden="true" class="music-empty-symbol">♫</div><div><p class="music-empty-kicker">COVER SONGS / YOUTUBE PLAYLIST</p><h3>次は、どんな歌声に出会う？</h3><p>気になる曲を公式プレイリストから探してみよう。</p><a class="music-inline-link" href="https://www.youtube.com/playlist?list=PLH5YqDbnJYhH9zAjgDGXLmRh9oBA2cblq" rel="noopener noreferrer" target="_blank">公式プレイリストを開く ↗</a></div></div>
 </div></section></section><section class="music-section music-fan" id="fan-select"><div class="container">
@@ -1324,7 +1324,10 @@ window.MIKOTO_PLAYLIST_DATA = [
     "title": "オリジナル曲",
     "description": "春歌みことのオリジナル曲を集めた公式再生リスト。",
     "playlistId": "PLH5YqDbnJYhGRQdF_2ocOddpPXlBnRb1b",
-    "videos": []
+    "videos": [
+      {"id":"G25MpBIVeTo","title":"眠らない惑星","note":"デビュー2周年に公開したソロ曲。2019年の「歌え！」と聴き比べてみてください。"},
+      {"id":"AJlF6s3IWOU","title":"みこTONE♪","note":"2023年にMVを公開。春歌みこと自身が作詞を手がけた一曲です。"}
+    ]
   },
   {
     "key": "starter",
@@ -1368,7 +1371,7 @@ window.MIKOTO_FAN_PLAYLISTS = [];
     "title": "スカイダイビング！？",
     "category": "CHALLENGE",
     "note": "高所恐怖症をVRで克服できるのか？スカイダイビングに挑む企画。",
-    "highlight": "VRだとわかっていても怖い。飛び出す瞬間の反応に注目！",
+    "highlight": "VRでの予習は、本番の空で役に立つのか！？",
     "group": "CHALLENGE"
   },
   {
@@ -1384,7 +1387,7 @@ window.MIKOTO_FAN_PLAYLISTS = [];
     "title": "初星動物園",
     "category": "学園アイドルマスター",
     "note": "初星学園のアイドルたちの声真似で、動物園を作るという異色の企画。",
-    "highlight": "声だけで広がる動物園。いくつ聞き分けられる？",
+    "highlight": "どのアイドルの声か、目を閉じて当ててみて！",
     "group": "VARIETY"
   },
   {
@@ -1400,7 +1403,7 @@ window.MIKOTO_FAN_PLAYLISTS = [];
     "title": "激ハマり麻辣湯動画",
     "category": "FOOD",
     "note": "大好きな麻辣湯のおすすめ具材や注文方法を紹介する動画。",
-    "highlight": "見終わる頃には、きっと自分の具材も選びたくなるはず。",
+    "highlight": "初めて注文する人は、みこちゃんの具材選びを参考にしてみて。",
     "group": "DAILY LIFE"
   },
   {
@@ -1417,7 +1420,7 @@ window.MIKOTO_FAN_PLAYLISTS = [];
     "title": "VRC配信",
     "category": "VRChat",
     "note": "VRChatで活動する春歌みことの配信をピックアップ。",
-    "highlight": "歌枠とはひと味違う、VRChatでの身ぶりにも注目！",
+    "highlight": "声に合わせて動く手やしぐさまで楽しめるのが、VRChatの面白いところ。",
     "group": "VIRTUAL"
   },
   {
@@ -1513,7 +1516,7 @@ window.MIKOTO_FAN_PLAYLISTS = [];
  }
  const original=document.getElementById('music-original-grid');
  const originalVideos=validVideos('originals',6).filter(v=>v.id!=='X67u3GBf0WM');
- if(original && originalVideos.length){original.append(...originalVideos.map(v=>cardFrom(v,'ORIGINAL SONG')).filter(Boolean));const note=document.getElementById('music-original-notice');if(note)note.textContent='動画は公式再生リストの並びに連動しています。';}
+ if(original && originalVideos.length){original.append(...originalVideos.map(v=>cardFrom(v,'ORIGINAL SONG')).filter(Boolean));const note=document.getElementById('music-original-notice');if(note)note.textContent='ほかのオリジナル曲も、公式再生リストで楽しめます。';}
  /* Google APIキーを訪問者に公開しないため、再生数TOP3はGitHub Actionsが作ったJSONだけを読む。 */
  const cover=document.getElementById('music-cover-grid');
  const coverInfo=document.getElementById('music-covers-dynamic-description');
@@ -1530,7 +1533,7 @@ window.MIKOTO_FAN_PLAYLISTS = [];
     const formatted=Number.isNaN(date.getTime())?'':new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
     coverInfo.textContent=`公式「歌ってみた」再生リスト内で、累計再生数の多い上位3本を紹介。${formatted?' 集計日：'+formatted+'（日本時間）':''} ※再生数は集計時点の値です。`;
    }else{
-    coverInfo.textContent='ランキングを読み込めませんでした。公式プレイリストから動画をご覧ください。';
+    coverInfo.textContent='ボカロ、ロック、演歌。ジャンルをまたいで聴ける3曲を選びました。';
    }
   }
  }
@@ -1541,7 +1544,10 @@ window.MIKOTO_FAN_PLAYLISTS = [];
    const valid=payload?.status==='ready' && payload?.playlistId===coverPlaylistId && Array.isArray(payload.videos) && payload.videos.length===3 &&
     payload.videos.every((v,i)=>VIDEO_ID_RE.test(String(v?.id||''))&&Number.isSafeInteger(v.viewCount)&&v.viewCount>=0&&(i===0||payload.videos[i-1].viewCount>=v.viewCount))&&
     new Set(payload.videos.map(v=>v.id)).size===3;
-   if(valid)showCoverVideos(payload.videos,true,payload.updatedAt);
+   if(valid){
+     showCoverVideos(payload.videos,true,payload.updatedAt);
+     document.getElementById('cover-caption').textContent='OFFICIAL VIDEOS / MOST WATCHED';
+   }
   }).catch(()=>{/* 取得できない場合は公式プレイリストへの導線を維持する */});
  }
  const PLAYLIST_ID_RE=/^[A-Za-z0-9_-]{12,100}$/;

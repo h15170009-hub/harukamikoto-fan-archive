@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mikoto-build" content="0.9.45">
+<meta name="mikoto-build" content="0.9.78">
 <meta name="theme-color" content="#17131d">
 <meta name="description" content="VSinger・春歌みことの非公式総合ファンサイト。プロフィール、活動年表、楽曲・おすすめ動画、歌唱履歴検索、配信やライブの楽しみ方をファンの視点で紹介します。">
 <meta property="og:title" content="春歌みこと 非公式総合ファンサイト | HARUKA MIKOTO FAN ARCHIVE">
@@ -586,7 +586,12 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
   const routes = new Set(['about.html','charm.html','music.html','music-archive.html','history.html','guide.html','birthday.html']);
   let timer = 0;
   const stop = () => {window.clearTimeout(timer);root.classList.remove('mikoto-home-entering');};
-  const start = () => {
+  const start = (force=false) => {
+    try {
+      if(!force && sessionStorage.getItem('mikoto:intro')) return;
+      sessionStorage.setItem('mikoto:intro','seen');
+    } catch (_) { if (start.seen && !force) return; }
+    start.seen=true;
     stop();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('mikoto-subpage-active')) return;
     void root.offsetWidth;
@@ -594,7 +599,11 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
     timer = window.setTimeout(stop, 3050);
   };
   window.MIKOTO_HOME_INTRO = {start,stop};
-  if (!routes.has(new URLSearchParams(location.search).get('page'))) start();
+  if (!routes.has(new URLSearchParams(location.search).get('page'))) {
+    const back=location.hash==='#from-kotomi' || /\/kotomi\.html(?:[?#]|$)/.test(document.referrer);
+    if(location.hash==='#from-kotomi')try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){}
+    start(back);
+  }
   window.addEventListener('pagehide', stop);
   window.addEventListener('pageshow', event => {
     if (event.persisted && !routes.has(new URLSearchParams(location.search).get('page'))) start();
@@ -627,7 +636,7 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
 </style>
 <link rel="stylesheet" href="assets/typography.css">
 </head>
-<body>
+<body id="from-kotomi">
 <div class="mikoto-entry-veil" aria-hidden="true"><div class="mikoto-live-rig"><i class="mikoto-live-beam" style="--x:9%;--aim:-12%;--beam:#ff3b2675;--delay:.08s"></i><i class="mikoto-live-beam" style="--x:26%;--aim:7%;--beam:#ff70468d;--delay:.19s"></i><i class="mikoto-live-beam" style="--x:49%;--aim:24%;--beam:#ff3457ad;--delay:.12s"></i><i class="mikoto-live-beam" style="--x:74%;--aim:93%;--beam:#ff6d2599;--delay:.22s"></i><i class="mikoto-live-beam" style="--x:91%;--aim:112%;--beam:#ff383e84;--delay:.05s"></i></div><div class="mikoto-live-ring"></div><div class="mikoto-live-sparks"><i style="--x:9%;--y:74%;--size:3px;--drift:10px;--delay:0.3s"></i><i style="--x:16%;--y:45%;--size:2px;--drift:-8px;--delay:0.2s"></i><i style="--x:21%;--y:82%;--size:4px;--drift:12px;--delay:0.4s"></i><i style="--x:29%;--y:65%;--size:3px;--drift:-16px;--delay:0.23s"></i><i style="--x:33%;--y:31%;--size:2px;--drift:6px;--delay:0.16s"></i><i style="--x:42%;--y:83%;--size:3px;--drift:10px;--delay:0.36s"></i><i style="--x:47%;--y:20%;--size:2px;--drift:-3px;--delay:0.21s"></i><i style="--x:54%;--y:88%;--size:4px;--drift:-8px;--delay:0.46s"></i><i style="--x:62%;--y:71%;--size:3px;--drift:17px;--delay:0.31s"></i><i style="--x:68%;--y:35%;--size:2px;--drift:-9px;--delay:0.21s"></i><i style="--x:75%;--y:84%;--size:3px;--drift:10px;--delay:0.39s"></i><i style="--x:81%;--y:54%;--size:4px;--drift:-10px;--delay:0.18s"></i><i style="--x:87%;--y:74%;--size:2px;--drift:7px;--delay:0.32s"></i><i style="--x:93%;--y:36%;--size:3px;--drift:-6px;--delay:0.27s"></i><i style="--x:5%;--y:90%;--size:4px;--drift:14px;--delay:0.45s"></i><i style="--x:96%;--y:88%;--size:3px;--drift:-11px;--delay:0.43s"></i></div><div class="mikoto-live-logo"><span class="mikoto-live-mark">M!</span><span class="mikoto-live-name">HARUKA <b>MIKOTO</b></span><span class="mikoto-live-subtitle">FAN ARCHIVE</span></div><div class="mikoto-live-sweep"></div><span class="mikoto-live-skip">クリック・タップでスキップ</span></div>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header id="top" class="site-header"><div class="container header-inner">
@@ -716,21 +725,34 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
  document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();</script>
-<script>(() => {
+<script id="weekly-picks-script">(() => {
  'use strict';
  const region = document.getElementById('home-weekly-videos');
  const status = document.getElementById('home-weekly-status');
  const playlistId = 'PLH5YqDbnJYhFlowABgehNdtG1Vkd4U43j';
  const isVideoId = id => /^[A-Za-z0-9_-]{11}$/.test(String(id || ''));
- const fallback = '公式再生リストの最新情報を取得できませんでした。YouTubeからご覧ください。';
- function render(payload){
+ const picks=[
+   {id:'X67u3GBf0WM',title:'歌え！｜オリジナル曲'},
+   {id:'7PAxw0SKJSE',title:'高所恐怖症、VRで克服できる説'},
+   {id:'1-ryckGqTck',title:'vortex Anniversary FES 2025｜ライブダイジェスト'}
+ ];
+ function fallback(){
+   const heading=document.getElementById('weekly-heading');
+   heading.firstChild.textContent='はじめの';
+   region.setAttribute('aria-label','はじめの3選');
+   render({status:'ready',playlistId,videos:picks},true);
+   status.textContent='歌・企画・ライブから、ファンが選んだ3本です。';
+ }
+ function render(payload,local=false){
    if(payload?.status !== 'ready' || payload?.playlistId !== playlistId || !Array.isArray(payload.videos)) return;
    const items=payload.videos.filter(v => isVideoId(v?.id) && typeof v.title === 'string').slice(0,3);
-   if(!items.length) return;
+   if(items.length!==3||new Set(items.map(v=>v.id)).size!==3||items.some(v=>!v.title.trim())) return;
    const cards=Array.from(region.querySelectorAll('.weekly-video-card'));
    items.forEach((v,i)=>{
      const card=cards[i];if(!card)return;
      card.classList.remove('is-placeholder');
+     card.classList.add('is-ready');
+     card.querySelector('.weekly-video-type').textContent=local?'FAN PICK':'WEEKLY PICK';
      const anchor=card.querySelector('a');
      anchor.href=`https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
      anchor.setAttribute('aria-label',`${v.title}をYouTubeで見る（新しいタブ）`);
@@ -738,22 +760,24 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
      const prior=thumb.querySelector('img');if(prior)prior.remove();
      const image=document.createElement('img');
      image.src=typeof v.thumbnail==='string'&&v.thumbnail.startsWith('https://')?v.thumbnail:`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
-     image.alt='';image.loading='lazy';
+     image.alt='';image.loading='lazy';image.onerror=()=>image.remove();
      thumb.prepend(image);
      card.querySelector('h4').textContent=v.title;
      card.querySelector('.weekly-video-meta p').textContent='YouTubeで見る ↗';
    });
    const dt=new Date(payload.updatedAt);
    const date=Number.isNaN(dt.getTime())?'':new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(dt);
-   status.textContent=`公式プレイリストから自動表示中${date?' · 更新日 '+date:''}`;
+   status.textContent=`公式プレイリストから3本を自動表示${date?' · 更新日 '+date:''}`;
    return true;
  }
  if(['https:','http:'].includes(location.protocol)){
-   fetch('data/weekly_picks.json',{cache:'no-store'})
-     .then(r=>{if(!r.ok)throw new Error('fetch failed');return r.json();})
-     .then(payload=>{if(!render(payload))status.textContent=fallback;})
-     .catch(()=>{status.textContent=fallback;});
- }
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),6500);
+   fetch('data/weekly_picks.json',{cache:'no-store',signal:controller.signal})
+     .then(r=>r.ok?r.json():null)
+     .then(payload=>{if(!render(payload))fallback();})
+     .catch(fallback).finally(()=>clearTimeout(timer));
+ }else fallback();
 })();</script>
 <script id="mikoto-bgm-script">
 (() => {
@@ -891,7 +915,7 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
     return routes.has(name) ? name : null;
   };
   let currentRoute = null;
-  function routeTo(name, push=true, hash="") {
+  function routeTo(name, push=true, hash="", fromKotomi=false) {
     if(name === 'music.html' && hash === '#music-archive') {
       name = 'music-archive.html'; hash = '';
       if(!push){const url=new URL(location.href);url.searchParams.set('page',name);url.hash='';history.replaceState({mikotoPage:name},'',url);}
@@ -920,11 +944,11 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
       currentRoute = null;
       document.title = 'HARUKA MIKOTO FAN ARCHIVE | 春歌みこと 非公式ファンサイト';
           window.scrollTo({top:0,behavior:'instant'});
-      if (returningHome) window.MIKOTO_HOME_INTRO?.start();
+      if (returningHome || fromKotomi) window.MIKOTO_HOME_INTRO?.start(fromKotomi);
     }
   }
   // A same-origin Kotomi page can complete its farewell before closing the frame.
-  window.MIKOTO_RETURN_FROM_KOTOMI = () => routeTo(null, true);
+  window.MIKOTO_RETURN_FROM_KOTOMI = () => routeTo(null, true, "", true);
   function internalDestination(a, base) {
     if (!a || a.target && a.target !== '_self' || a.hasAttribute('download')) return undefined;
     const href = a.getAttribute('href');

@@ -22,10 +22,30 @@ for file in ('weekly_picks.json','cover_top3.json'):
     if data['status'] not in ('ready','pending') or not isinstance(data['videos'],list):
         raise ValueError(f'Invalid data file: {file}')
 with (root/'data/music_archive.csv').open(encoding='utf-8-sig',newline='') as stream:
-    header=next(csv.reader(stream),None)
+    rows=csv.reader(stream)
+    header=next(rows,None)
     base_header=['URL','配信タイトル','配信日','開始位置','曲名','歌手名']
     if header not in (base_header,base_header+['曲名（ひらがな）','歌手名（ひらがな）']):
         raise ValueError('Invalid music_archive.csv header')
+    from datetime import date
+    seen=set()
+    invalid=missing_artist=missing_kana=0
+    for line,row in enumerate(rows,2):
+        if not any(row): continue
+        try:
+            if len(row)!=len(header): raise ValueError('column count')
+            url,title,day,time,song,artist=(c.strip() for c in row[:6])
+            date.fromisoformat(day)
+            if not title or not song or not re.fullmatch(r'\d+:[0-5]\d:[0-5]\d',time):
+                raise ValueError('title, song or time')
+            if (url,time) in seen: raise ValueError('duplicate start')
+            seen.add((url,time))
+            missing_artist+=not artist
+            missing_kana+=len(row)>6 and not row[6].strip()
+        except ValueError as error:
+            invalid+=1
+            if invalid<=10: print(f'::warning::music_archive.csv row {line}: {error}')
+    print(f'Archive: {len(seen)} starts, {invalid} to check, {missing_artist} missing artists, {missing_kana} missing song readings')
 for pg in pages:
     html=(root/pg).read_text(encoding='utf-8')
     for ref in re.findall(r'(?:src|href)=["\'](assets/[^"\']+)["\']',html):
