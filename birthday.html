@@ -3,10 +3,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/>
-<meta name="mikoto-build" content="0.9.78">
+<meta name="mikoto-build" content="0.9.80">
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#c93355" name="theme-color"/>
-<meta name="description" content="1月15日は春歌みことの誕生日。2027年のお祝いカウンターやファンからのお祝いメッセージを通じて、みんなで誕生日をお祝いする非公式企画です。">
+<meta name="description" content="1月15日は春歌みことの誕生日！ みこ充有志による寄せ書き企画をご紹介。2027年1月15日から、お祝いカウンターと2026年の思い出、管理人の手紙を公開します。">
 <title>春歌みこと 誕生日お祝い企画 2027 | HARUKA MIKOTO FAN ARCHIVE</title>
 <meta property="og:title" content="春歌みこと 誕生日お祝い企画 2027 | HARUKA MIKOTO FAN ARCHIVE">
 <style>
@@ -36,36 +36,6 @@
 .celebration-action .button:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none;filter:saturate(.75)}
 .reaction-info strong{font-size:clamp(20px,3vw,30px);font-weight:900;font-variant-numeric:tabular-nums;padding:0 3px}
 
-/* STEP 6 / community messages — added after the existing celebration block. */
-.community-section{background:linear-gradient(155deg,#fff8f7 0%,#fffdfc 70%);border-top:1px solid #f2cdd5;border-bottom:1px solid #f2cdd5}
-.community-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:24px}
-.community-head .section-title{margin-bottom:5px}
-.community-head .section-lead{max-width:520px}
-.community-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:24px;align-items:start}
-.community-panel{border:1px solid #f0cbd3;background:#fff;border-radius:16px;padding:27px;box-shadow:0 12px 37px #ac627214}
-.community-panel h3{font-size:20px;margin:0 0 9px;color:#9d2c4e}
-.community-panel p{line-height:1.8;color:#765d68;font-size:13px}
-.community-form label{display:block;font-size:12px;font-weight:800;color:#7f4c5b;margin-top:13px}
-.community-form input,.community-form textarea{width:100%;border:1px solid #e9c3cf;border-radius:8px;background:#fffbfc;padding:13px 12px;font:inherit;font-size:14px;color:#3b2b34;margin-top:7px}
-.community-form textarea{min-height:135px;resize:vertical;line-height:1.75}
-.community-form input:focus,.community-form textarea:focus{outline:2px solid #df7596;outline-offset:1px}
-.community-form .button{margin-top:18px;width:100%;box-shadow:none}
-.community-form .button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
-.community-status{min-height:36px;color:#9a3654;font-size:13px;line-height:1.75;margin-top:10px}
-.community-turnstile{min-height:80px;margin-top:15px;font-size:12px;color:#9d6877}
-.board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0 14px}
-.board-toolbar small{font-size:12px;color:#9a6574}
-.board-refresh{background:transparent;border:1px solid #e5bbca;padding:8px 12px;border-radius:7px;color:#a02d50;cursor:pointer;font-weight:700;font-size:12px}
-.board-list{display:grid;gap:12px}
-.board-card{border:1px solid #f1dce1;border-radius:11px;background:#fffafb;padding:19px}
-.board-card strong{font-size:14px;color:#9c3452}
-.board-card time{display:block;margin-top:6px;color:#9b8291;font-size:11px}
-.board-card p{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;font-size:13px;line-height:1.85;color:#514049}
-.board-empty{color:#967582;font-size:13px;line-height:1.8}
-.board-more{margin-top:16px;border:1px solid #dcb4c2;background:white;color:#a02f54;border-radius:28px;padding:10px 18px;cursor:pointer;font-weight:800;font-size:12px}
-.board-more[hidden]{display:none}
-@media(max-width:760px){.community-head{display:block}.community-grid{grid-template-columns:1fr}.community-panel{padding:20px}.community-section{padding-top:60px}}
-
 /* v0.8.95 — unified HARUKA MIKOTO FAN ARCHIVE masthead */
 .brand-words{display:block;white-space:nowrap;line-height:1.12;}
 .brand-words .brand-primary{display:block;font:850 13px/1.16 Arial,sans-serif;letter-spacing:.075em;color:inherit;white-space:nowrap;}
@@ -94,31 +64,7 @@
 @media(prefers-reduced-motion:reduce){.site-back-to-top{transition:none}}
 </style>
 <style id="birthday-phase-style">
-[data-birthday-reveal][hidden],[data-birthday-form][hidden],[data-birthday-pre][hidden],[data-birthday-ended][hidden],[data-birthday-live][hidden]{display:none!important}
-body[data-birthday-phase="before"] .community-section,body[data-birthday-phase="collecting"] .community-section{min-height:calc(100svh - 160px);padding:clamp(40px,8vw,96px) 0}
-body[data-birthday-phase="before"] .community-section .container,body[data-birthday-phase="collecting"] .community-section .container{max-width:800px}
-body[data-birthday-phase="before"] .community-grid,body[data-birthday-phase="collecting"] .community-grid,body[data-birthday-phase="after"] .community-grid{grid-template-columns:minmax(0,1fr)}
-body[data-birthday-phase="before"] .community-head,body[data-birthday-phase="collecting"] .community-head{display:block}
-body[data-birthday-phase="before"] .community-head .section-lead,body[data-birthday-phase="collecting"] .community-head .section-lead{max-width:none}
-.birthday-pre-date{font-size:13px;font-weight:800;letter-spacing:.12em;color:#a23456;margin:0 0 14px}
-.birthday-ended-note{color:#765d68;font-size:14px;line-height:1.8;margin:0 0 20px}
-</style></meta><style id="birthday-design-v0912">
-/* v0.9.12: celebration, letters from fans, personal letter */
-body[data-birthday-phase="open"] .community-grid,body[data-birthday-phase="after"] .community-grid{grid-template-columns:minmax(0,1fr);gap:36px}
-.letters-board{background:transparent;border:0;box-shadow:none;padding:0;min-width:0}
-.letters-board h3{font-size:clamp(20px,2.5vw,27px);letter-spacing:.03em}
-.letters-board .board-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
-.letters-board .board-card{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;min-height:218px;padding:29px 24px 24px;border-radius:3px;border:1px solid #e5c6ca;background:linear-gradient(145deg,#fffefa,#fff7f5);box-shadow:0 8px 22px #81485c13;overflow:hidden}
-.letters-board .board-card:before{content:"";position:absolute;inset:8px;border:1px solid #caa0a444;pointer-events:none;z-index:-1}
-.letters-board .board-card:after{content:"♡";position:absolute;right:18px;top:12px;color:#b74863;font:24px Georgia,serif;opacity:.75}
-.letters-board .board-card:nth-child(3n+2){background:linear-gradient(145deg,#fffef7,#fff4df);border-color:#e7d2ab}
-.letters-board .board-card:nth-child(3n+3){background:linear-gradient(145deg,#fffefe,#f9eff6);border-color:#e2c6dd}
-.letters-board .board-card strong{order:2;overflow-wrap:anywhere;text-align:right;font-size:13px;margin-top:18px;padding-top:10px;border-top:1px solid #d6aab45e}
-.letters-board .board-card strong:before{content:"From. ";font:italic 12px Georgia,serif;color:#8c5766}
-.letters-board .board-card time{order:3;text-align:right;color:#785e6b;font-size:11px}
-.letters-board .board-card p{order:1;font-size:14px;line-height:1.95;margin:10px 0 0;color:#50333d;white-space:pre-wrap;overflow-wrap:anywhere}
-.letters-board .board-empty{grid-column:1/-1;padding:22px;border:1px dashed #d6acb6;border-radius:8px;background:#fffdfb}
-.letter-form-panel{width:100%;max-width:780px;margin:0 auto;border-radius:8px}
+[data-birthday-reveal][hidden],[data-birthday-pre][hidden],[data-birthday-ended][hidden],[data-birthday-live][hidden]{display:none!important}
 .message-layout{display:block;max-width:850px;margin:auto}.message-intro{text-align:center;padding:0 0 28px}.message-intro .section-title{margin:12px 0}.message-intro .intro-note{border:0;margin:0;padding:12px 0 0}.letter{transform:none;padding:clamp(33px,6vw,70px);background:linear-gradient(110deg,#fffefa,#fff8f4)}.letter p:not(.letter-hello){font-size:15px;line-height:2.1;margin-bottom:22px;overflow-wrap:anywhere}.letter p.letter-opening{font-weight:800;color:#a82f50}.letter .letter-ending{line-height:1.8}.letter-ribbon{right:22px}.letter-flower{pointer-events:none}.ending .ending-wish{font-size:clamp(13px,1.7vw,17px);line-height:2.1;letter-spacing:.02em;opacity:.95;margin:24px 0}
 .celebration-action .reaction-info{margin:0 0 26px;font-size:14px}.reaction-info strong{display:inline-block;font:800 clamp(40px,6vw,72px)/1.12 Georgia,serif;letter-spacing:-.025em;color:#fff3cd;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}.celebration-action .button{min-width:0;max-width:100%;width:min(100%,390px);transition:transform .15s,box-shadow .15s,background .15s;touch-action:manipulation}.celebration-action .button:not(:disabled):hover{background:#f86c85;transform:translateY(-2px)}.celebration-action .button:not(:disabled):active{transform:translateY(5px);box-shadow:0 2px 0 #8b1b40}.cheer-pop{animation:cheer-pop .45s ease-out}@keyframes cheer-pop{0%,100%{transform:scale(1)}40%{transform:scale(1.13)}}
 @media(max-width:950px){.letters-board .board-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -134,10 +80,10 @@ body[data-birthday-phase="open"] .community-grid,body[data-birthday-phase="after
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="春歌みことのイラストとサイト名、キャッチコピー「魂を、震わせろ。心ごと、歌え！」">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:description" content="1月15日は春歌みことの誕生日。2027年のお祝いカウンターやファンからのお祝いメッセージを通じて、みんなで誕生日をお祝いする非公式企画です。">
+<meta property="og:description" content="1月15日は春歌みことの誕生日！ みこ充有志による寄せ書き企画をご紹介。2027年1月15日から、お祝いカウンターと2026年の思い出、管理人の手紙を公開します。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="春歌みこと 誕生日お祝い企画 2027 | HARUKA MIKOTO FAN ARCHIVE">
-<meta name="twitter:description" content="1月15日は春歌みことの誕生日。2027年のお祝いカウンターやファンからのお祝いメッセージを通じて、みんなで誕生日をお祝いする非公式企画です。">
+<meta name="twitter:description" content="1月15日は春歌みことの誕生日！ みこ充有志による寄せ書き企画をご紹介。2027年1月15日から、お祝いカウンターと2026年の思い出、管理人の手紙を公開します。">
 <meta name="twitter:image" content="https://harukamikoto-fan-archive.com/assets/ogp/ogp.png">
 <meta name="twitter:image:alt" content="春歌みことのイラストとサイト名、キャッチコピー「魂を、震わせろ。心ごと、歌え！」">
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
@@ -158,7 +104,7 @@ body[data-birthday-phase="open"] .community-grid,body[data-birthday-phase="after
       "@id": "https://harukamikoto-fan-archive.com/birthday.html#webpage",
       "url": "https://harukamikoto-fan-archive.com/birthday.html",
       "name": "春歌みこと 誕生日お祝い企画 2027",
-      "description": "1月15日は春歌みことの誕生日。2027年のお祝いカウンターやファンからのお祝いメッセージを通じて、みんなで誕生日をお祝いする非公式企画です。",
+      "description": "1月15日は春歌みことの誕生日！ みこ充有志による寄せ書き企画をご紹介。2027年1月15日から、お祝いカウンターと2026年の思い出、管理人の手紙を公開します。",
       "inLanguage": "ja",
       "isPartOf": {
         "@id": "https://harukamikoto-fan-archive.com/#website"
@@ -183,55 +129,107 @@ body[data-birthday-phase="open"] .community-grid,body[data-birthday-phase="after
 .hero-frame img{display:block;width:100%;height:auto;aspect-ratio:800/600;object-fit:contain}
 </style>
 <link rel="stylesheet" href="assets/typography.css">
-</head><body data-birthday-phase="before">
+<style>
+#community{background:radial-gradient(ellipse at 12% 12%,#ffebd3,transparent 45%),radial-gradient(ellipse at 85% 72%,#ffdce3,transparent 55%),#fff6f1;padding:clamp(46px,6vw,90px) 0;overflow:hidden}
+.bday-invite{margin:0 auto 38px;text-align:center}
+.bday-kicker{font:800 12px/1.6 Arial,sans-serif;letter-spacing:.18em;color:#a32d50;margin:0 0 14px}
+.bday-invite h1,#memories h2{font:900 clamp(28px,4.6vw,58px)/1.35 "Yu Mincho",serif;letter-spacing:-.04em;margin:0 0 15px;text-wrap:balance}
+.bday-invite h1 span,.card-copy h2 span,.ending-wish span{display:inline-block}
+.bday-invite h1 span:last-child{color:#c82d54}
+.bday-release{margin:0;font-size:clamp(14px,2vw,18px);line-height:1.8;font-weight:700}
+.bday-release strong{color:#b62248;display:inline-block}
+.card-paper{isolation:isolate;position:relative;max-width:940px;margin:auto;display:grid;grid-template-columns:30% 1fr;gap:clamp(22px,4vw,58px);align-items:center;background:#fffefa;box-shadow:0 17px 50px #9d284318,6px 7px #efb4be;outline:1px solid #ebcfb0;outline-offset:-10px;padding:clamp(30px,5vw,62px)}
+.card-paper:before{content:"";position:absolute;width:112px;height:28px;background:repeating-linear-gradient(45deg,#ef93aa88 0 6px,#ffd1d9aa 6px 12px);top:-12px;right:8%;transform:rotate(6deg)}
+.card-copy h2{font-size:clamp(24px,3.1vw,39px);margin:0;line-height:1.44;letter-spacing:-.04em}
+.card-copy p{font-size:15px;line-height:1.95;margin:14px 0 20px}
+.card-copy .button{max-width:100%;font-size:15px;padding:15px 22px;background:#bd2348;color:#fff;display:inline-flex;justify-content:center;gap:10px;text-decoration:none;border-radius:40px}
+.card-copy small{display:block;font-size:12px;line-height:1.7;color:#73575f;margin-top:13px}
+.card-art{width:100%;height:auto;transform:rotate(-7deg);filter:drop-shadow(0 9px 8px #962c4520)}
+#memories{background:#442336;color:#fff7ee;padding:clamp(54px,7vw,102px) 0}
+#memories .section-label{color:#ffc4cd}
+#memories h2{font-size:clamp(26px,4vw,48px);margin-bottom:35px}
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;list-style:none;padding:0;margin:0 0 32px}
+.moments li{border-top:1px solid #986078;padding:22px 0 12px}
+.moments time{display:flex;align-items:center;gap:12px;color:#ffcf95;font:italic 700 31px/1 Georgia,serif}
+.moments time:before{content:"✦";color:#f78298;font-size:19px}
+.moments h3{font-size:19px;line-height:1.55;margin:15px 0 7px}
+.moments p{color:#f5dce4;line-height:1.95;font-size:14px;margin:0}
+#memories a{display:inline-block;color:#ffdbab;font-weight:700;text-decoration:underline;text-underline-offset:6px}
+#letter-art{margin:0 auto 32px;max-width:680px}
+#letter-art img{display:block;width:100%;height:auto;border:10px solid #fff;box-shadow:0 6px 28px #4811221c}
+#letter-art figcaption{text-align:center;margin:14px;font-size:13px;color:#874256}
+.ending #ending-heading{font:1000 clamp(29px,6.4vw,85px)/1.24 system-ui,sans-serif;color:#b8244b;letter-spacing:-.05em;transform:rotate(-4deg);text-shadow:3px 4px #ffcf9e;margin:28px auto 40px}
+.ending #ending-heading span{display:block;color:#d72b55}
+.ending .ending-wish{font-size:clamp(19px,2.7vw,32px);line-height:1.55;color:#58243a;font-weight:900}
+@media(max-width:900px){.moments{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.card-paper{display:block;text-align:center;padding:26px 22px 31px}.card-art{width:108px;margin-bottom:10px}.card-copy p{text-align:left;font-size:14px}.card-copy .button{font-size:14px;padding:14px}.moments{grid-template-columns:1fr;gap:8px}.bday-invite{margin-bottom:26px}.bday-invite h1 span{display:block}.bday-release strong{display:block}.ending{padding-inline:12px}}
+</style></head><body data-birthday-phase="before">
 <a class="skip" href="#main">本文へスキップ</a>
 <div aria-hidden="true" class="scroll-progress" id="scroll-progress"></div>
 <header class="site-header" id="top"><div class="container header-inner"><a aria-label="HARUKA MIKOTO FAN ARCHIVE トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html">ACTIVITIES</a><a href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a aria-current="page" class="nav-birthday" href="birthday.html">BIRTHDAY <span aria-hidden="true">✦</span></a></nav></div></header>
 <main id="main">
 <section aria-labelledby="birthday-page-title" class="birth-hero" data-birthday-reveal="" hidden=""><span aria-hidden="true" class="balloon balloon-one"></span><span aria-hidden="true" class="balloon balloon-two"></span><span aria-hidden="true" class="hero-sparkle spark-one">✧</span><span aria-hidden="true" class="hero-sparkle spark-two">✦</span><span aria-hidden="true" class="hero-sparkle spark-three">✧</span>
-<div class="container"><div class="hero-topline"><a href="index.html">HOME</a><em>/</em><span>BIRTHDAY 2027</span></div><div class="hero-layout"><div class="hero-copy"><p class="hero-ornament">MIKOTO'S BIRTHDAY 2027</p><h1 class="en mikoto-line-heading" id="birthday-page-title"><span>HAPPY</span><span class="second-line">BIRTHDAY!</span></h1><div class="hero-name">春歌みこと</div><div class="hero-date">2027.01.15</div><p class="hero-lead">春歌みことの誕生日を、<br/>みんなでお祝いしよう。</p><p class="hero-desc">あなたの「おめでとう」も、このページの大切な一つ。<br/>たくさんのありがとうを込めて。</p><div class="hero-actions"><a class="button" href="#celebration">みんなでお祝いする <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#community">メッセージを読む <span aria-hidden="true">↓</span></a></div></div>
+<div class="container"><div class="hero-topline"><a href="index.html">HOME</a><em>/</em><span>BIRTHDAY 2027</span></div><div class="hero-layout"><div class="hero-copy"><p class="hero-ornament">MIKOTO'S BIRTHDAY 2027</p><h1 class="en mikoto-line-heading" id="birthday-page-title"><span>HAPPY</span><span class="second-line">BIRTHDAY!</span></h1><div class="hero-name">春歌みこと</div><div class="hero-date">2027.01.15</div><p class="hero-lead">春歌みことの誕生日を、<br/>みんなでお祝いしよう。</p><p class="hero-desc">あなたの「おめでとう」も、このページの大切な一つ。<br/>たくさんのありがとうを込めて。</p><div class="hero-actions"><a class="button" href="#celebration"><span data-birthday-live hidden>みんなでお祝いする</span><span data-birthday-ended hidden>お祝いの記録を見る</span> <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#community">色紙企画を見る <span aria-hidden="true">↓</span></a></div></div>
 <div class="hero-frame"><img alt="ピンク色の髪の春歌みことがウインクして笑う、風船と紙吹雪に囲まれたバースデーアニメーションイラスト" fetchpriority="high" height="600" src="assets/birthday-hero-2027.gif" width="800"/><div class="hero-image-caption">Happy day, Mikoto!</div></div></div></div><div aria-hidden="true" class="flag-trim"></div></section>
 
 <section aria-labelledby="celebration-heading" class="section celebration-section" data-birthday-reveal="" hidden="" id="celebration"><div class="container celebration-inner"><div><p class="section-label">01 / CELEBRATION</p><h2 class="section-title serif mikoto-line-heading" id="celebration-heading" style="--mikoto-line-em:7.15"><span class="mikoto-title-line"><span class="mikoto-title-chunk">みんなで、</span></span><span class="mikoto-title-line"><span class="mikoto-title-chunk">お祝いしよう！</span></span></h2><p class="section-lead">みんなの「おめでとう」を、ひとつのカウンターに。<br/><span data-birthday-live="" hidden="">ボタンを押すたびに、みんなのお祝いの数がひとつ増えていきます。</span><span data-birthday-ended="" hidden="">たくさんのお祝いをありがとうございました。</span><br/>たくさんのおめでとうを、春歌みことへ！</p><div class="celebration-action"><p class="reaction-info" id="reaction-info">みんなのお祝い累計： <strong id="cheer-count">—</strong> 回<br/><span data-birthday-live="" hidden="">※みんなで共有するカウンターです。何度でもお祝いできます！</span></p><button aria-describedby="reaction-info" class="button" id="celebrate-button" data-birthday-live="" hidden="" type="button">お誕生日おめでとう！ <span aria-hidden="true">♥</span></button>
-<p aria-live="polite" class="cheer-sync-status" id="cheer-status" role="status">カウンターを読み込み中…</p><div aria-live="polite" class="celebrate-toast" id="celebrate-toast" role="status">あなたの「おめでとう」を届けよう！</div></div></div><div aria-label="苺のバースデーケーキのイラスト" class="cake-scene"><span aria-hidden="true" class="cake-circle"></span><span aria-hidden="true" class="cake-spark">✦</span><span aria-hidden="true" class="cake-spark two">✧</span><div aria-hidden="true" class="cake-illustration">
+<p aria-live="polite" class="cheer-sync-status" id="cheer-status" role="status">カウンターを読み込み中…</p><div aria-live="polite" class="celebrate-toast" id="celebrate-toast" role="status"><span data-birthday-live hidden>あなたの「おめでとう」を届けよう！</span></div></div></div><div aria-label="苺のバースデーケーキのイラスト" class="cake-scene"><span aria-hidden="true" class="cake-circle"></span><span aria-hidden="true" class="cake-spark">✦</span><span aria-hidden="true" class="cake-spark two">✧</span><div aria-hidden="true" class="cake-illustration">
 <svg aria-label="苺のバースデーケーキ" role="img" viewbox="0 0 330 340" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="g1" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#fff9f3"></stop><stop offset=".65" stop-color="#ffcad7"></stop><stop offset="1" stop-color="#e995ab"></stop></lineargradient><lineargradient id="g2" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"></stop><stop offset="1" stop-color="#ffe0e8"></stop></lineargradient></defs><ellipse cx="165" cy="295" fill="#2b0e1d" opacity=".27" rx="154" ry="25"></ellipse><ellipse cx="165" cy="283" fill="#f0b4c9" rx="139" ry="24"></ellipse><path d="M32 196q0-38 133-38t133 38v83q0 27-133 27T32 279z" fill="url(#g1)" stroke="#f9d0db" stroke-width="5"></path><path d="M32 224q28-16 47 0t42 1q28-15 47 0t43-1q30-17 48-2t39 0v38q-28 16-47-1t-43 0q-28 16-47-1t-42 0q-28 16-48-1t-39 0z" fill="#e95a81" opacity=".86"></path><ellipse cx="165" cy="199" fill="url(#g2)" rx="132" ry="36" stroke="#f8c8d4" stroke-width="5"></ellipse><path d="M52 198q15 10 29 0t29 0t29 0t29 0t29 0t29 0t29 0t25 0" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="16"></path><ellipse cx="165" cy="164" fill="#fff" rx="99" ry="30"></ellipse><path d="M66 135q0-28 99-28t99 28v51q-15 19-33 0-15-16-33 3-17 22-34 0-19-21-36 0-18 19-33-2-13-16-29-2z" fill="#fff9f6" stroke="#f7cbd4" stroke-width="4"></path><ellipse cx="165" cy="137" fill="#ffe9ed" rx="99" ry="28"></ellipse><ellipse cx="165" cy="129" fill="#fff7f7" rx="82" ry="18"></ellipse><g fill="#d94565" stroke="#a52c49" stroke-width="2"><path d="M93 127q-15-18 0-31 19 1 17 26z"></path><path d="M147 112q-12-23 8-34 15 11 6 37z"></path><path d="M204 128q-12-18 3-31 18 2 18 24z"></path></g><g fill="#5a9d70"><path d="M92 108l-12-15 20 5 12-9-7 20z"></path><path d="M154 89l-11-17 19 5 13-6-9 18z"></path><path d="M209 109l-9-13 18 3 9-8-5 18z"></path></g><g><rect fill="#f4a8ce" height="55" rx="4" width="11" x="123" y="62"></rect><rect fill="#ffd275" height="63" rx="4" width="11" x="159" y="48"></rect><rect fill="#a9ccea" height="55" rx="4" width="11" x="194" y="62"></rect><path d="M128 58q-11-13 0-23 11 10 0 23zM164 45q-11-13 0-23 11 10 0 23zM199 58q-11-13 0-23 11 10 0 23z" fill="#ffe59d" stroke="#ffc76e" stroke-width="2"></path></g><g fill="#fff6ec" opacity=".92"><circle cx="70" cy="201" r="5"></circle><circle cx="100" cy="204" r="6"></circle><circle cx="229" cy="209" r="5"></circle><circle cx="264" cy="198" r="6"></circle></g></svg>
 </div><span class="cake-caption">Celebrate together!</span></div></div></section>
-<section aria-labelledby="community-heading" class="section community-section" id="community">
-<div class="container">
-<p class="section-label" data-birthday-reveal="" hidden="">02 / FAN MESSAGES</p><p class="birthday-pre-date" data-birthday-pre="">2027.01.15 / BIRTHDAY MESSAGE</p>
-<div class="community-head"><div><span class="small-kicker">MESSAGES FROM EVERYONE</span><h2 class="section-title serif mikoto-line-heading" id="community-heading" style="--mikoto-line-em:9.15"><span class="mikoto-title-line"><span class="mikoto-title-chunk">お祝いの言葉を、</span></span><span class="mikoto-title-line"><span class="mikoto-title-chunk">みんなで届けよう。</span></span></h2></div><p class="section-lead" data-birthday-pre="">1月15日は春歌みことの誕生日！<br/>みこちゃんへの「おめでとう」や、日頃の感謝の気持ちを届けてみませんか？<br/>受付開始は2027年1月1日 午前0時（日本時間）です。<br/>お送りいただいたメッセージは、管理者による確認・承認後、1月15日午前0時（日本時間）から順次公開されます。</p><p class="section-lead" data-birthday-live="" hidden="">カウンターを押すだけでも、メッセージを送るだけでも大丈夫。<br/>あなたの「おめでとう」を残してみませんか？</p><p class="section-lead birthday-ended-note" data-birthday-ended="" hidden="">お祝いメッセージの受付は終了しました。<br/>みんなから届いたお祝いの言葉を、引き続きご覧いただけます。</p></div>
-<div class="community-grid"><div class="community-panel letters-board" data-birthday-reveal="" hidden=""><h3>みんなのお祝いメッセージ</h3>
-<div class="board-toolbar"><small>公開中 <strong id="birthday-message-total">—</strong> 件</small><button class="board-refresh" id="birthday-board-refresh" type="button">更新 ↻</button></div>
-<div aria-live="polite" class="board-list" id="birthday-board-list"><p class="board-empty">メッセージを読み込み中…</p></div>
-<button class="board-more" hidden="" id="birthday-board-more" type="button">さらに表示</button>
+<section id="community" aria-labelledby="community-heading"><div class="container">
+<div class="bday-invite" data-birthday-pre>
+<p class="bday-kicker">HARUKA MIKOTO　/　BIRTHDAY 2027</p>
+<h1><span>1月15日は、</span><span>春歌みことの誕生日！</span></h1>
+<p class="bday-release">誕生日特設ページは <strong>2027年1月15日 0:00 公開！</strong> <small>日本時間</small></p>
 </div>
-<div class="community-panel letter-form-panel" data-birthday-form=""><h3>お祝いメッセージを送る</h3><p>ニックネームと200文字以内のメッセージを送信できます。内容は管理者が確認・承認し、1月15日以降に公開されます。<br/>メッセージ受付期間：2027年1月1日 00:00〜2月14日 23:59（日本時間）</p>
-<form class="community-form" id="birthday-message-form">
-<label for="birthday-nickname">ニックネーム（1〜20文字）</label><input autocomplete="nickname" id="birthday-nickname" maxlength="20" name="nickname" placeholder="お名前・ハンドルネーム" required=""/>
-<label for="birthday-message-body">お祝いメッセージ（1〜200文字）</label><textarea id="birthday-message-body" maxlength="200" name="message" placeholder="春歌みことへのお祝いの言葉を入力" required=""></textarea>
-<div class="community-turnstile" id="birthday-turnstile">投稿認証を読み込んでいます…</div>
-<button class="button" disabled="" id="birthday-submit-button" type="submit">お祝いメッセージを送信する ♡</button>
-</form>
-<p aria-live="polite" class="community-status" id="birthday-submit-status" role="status">投稿受付状況を確認中…</p>
-<p>※承認された投稿のニックネーム・メッセージ本文・投稿日時は公開されます。<br/>※個人情報や、第三者を傷つける内容の投稿はご遠慮ください。<br/>※企画の趣旨に沿わないメッセージは、公開を見送る場合があります。</p>
+<p class="section-label" data-birthday-reveal hidden>02 / BIRTHDAY CARD</p>
+<div class="card-paper">
+<svg class="card-art" viewBox="0 0 250 225" aria-hidden="true">
+<path d="M15 97L125 12L235 97V209H15Z" fill="#c03d60"/>
+<rect x="36" y="27" width="178" height="160" rx="4" fill="#fff7e6" stroke="#d5a55e" stroke-width="3"/>
+<path d="M125 108C69 81 104 48 125 73C146 48 181 81 125 108" fill="#dc3959"/>
+<path fill="#ffa4ae" d="M15 97L125 157L235 97V209H15Z"/>
+<path fill="#f67890" d="M15 209L125 139L235 209Z"/>
+<circle cx="125" cy="151" r="23" fill="#ae2545" stroke="#ffdb9e" stroke-width="3"/>
+<text x="125" y="158" text-anchor="middle" font-size="21" font-family="Georgia,serif" fill="#ffedc6">M!</text>
+<path d="M24 3L28 19L44 23L28 27L24 43L20 27L4 23L20 19ZM228 32L232 47L247 51L232 55L228 70L224 55L209 51L224 47Z" fill="#d59a3e"/></svg>
+<div class="card-copy">
+<div class="bday-kicker">BIRTHDAY CARD　/　YOSETTI</div>
+<h2 id="community-heading"><span>みんなの想いを、</span><span>一枚の色紙に。</span></h2>
+<div data-birthday-pre>
+<p>春歌みことのファン「みこ充」の有志が、オンライン寄せ書き企画を実施中です！<br>いつも元気をくれるみこちゃんへ、あなたも「お誕生日おめでとう！」を届けませんか？</p>
+<a class="button" href="https://yosetti.com/mainyosegakis/invite?id=3391633&amp;sc=RMcm8" target="_blank" rel="noopener noreferrer">寄せ書きに参加する <span aria-hidden="true">↗</span></a>
+<small>外部サイト「YoseTTi」が開きます。受付状況や締切はリンク先でご確認ください。</small>
 </div>
-
-</div>
-</div>
-</section><section aria-labelledby="message-heading" class="section message-section" data-birthday-reveal="" hidden="" id="message"><div class="container"><p class="section-label">03 / BIRTHDAY LETTER</p><div class="message-layout"><div class="message-intro"><span class="small-kicker">A LETTER FOR MIKOTO</span><h2 class="section-title serif mikoto-line-heading" id="message-heading" style="--mikoto-line-em:7.15"><span class="mikoto-title-line"><span class="mikoto-title-chunk">ありがとうを、</span></span><span class="mikoto-title-line"><span class="mikoto-title-chunk">あなたへ。</span></span></h2><p class="section-lead">一年分の感謝と、これからの応援の気持ちを込めて。</p><p class="intro-note">ファンの想いを込めた、非公式ファンサイトからのお祝いのメッセージです。</p></div><div class="letter"><span class="letter-ribbon">SPECIAL LETTER</span><p class="letter-hello">Dear Mikoto,</p><p class="letter-opening">みこちゃん、お誕生日おめでとう！！</p><p class="letter-paragraph">去年は富岡製糸場でのライブから始まり、これまたたくさんのステージに立った一年だったね！<br/>自分でも思っていた以上にたくさんのライブに参加することができて、現地でみこちゃんに声援を送れたことを、とても嬉しく思っています！</p><p class="letter-paragraph">そして去年は、バーチャルピューロアンバサダーへの就任や、VRCという新たな活動の場の開拓など、新しい挑戦も印象的な一年だったね。</p><p class="letter-paragraph">そこで得た経験を自身の活動に取り入れて、ライブイベントでの初めてのお着替えや、VRC内でのイベント開催（MemoLink）など、これまでにない新しい景色をたくさん見せてくれて、本当にワクワクしました！</p><p class="letter-paragraph">今年も、みこちゃん自身が話していたように、たくさんのことに挑戦する一年になりそうだね！<br/>どんな企画やイベントが待っているのか、どんな新しい春歌みことの姿が見られるのか、今から楽しみで仕方ありません！</p><p class="letter-paragraph">去年はみこちゃんから、日々を楽しく、そして力強く生きるための活力をたくさんもらいました。<br/>今年もたくさんの元気をもらいながら、自分自身も精一杯、毎日を楽しんでいきたいと思っています！！</p><p class="letter-paragraph">そして、もらった元気や幸せを少しでも応援という形で返せるように、これからも自分なりに、精一杯春歌みことを応援していきたいと思います！</p><p class="letter-paragraph">みこちゃんにとって、新しい一年が、たくさんの挑戦と喜び、そして幸せにあふれますように！</p><p class="letter-paragraph">生まれてきてくれて、そして出会ってくれて、本当にありがとう。</p><p class="letter-ending">改めて、お誕生日おめでとう！！<br/>これからもよろしくね！！！</p><div aria-hidden="true" class="letter-flower">✿</div></div></div></div></section>
-<section aria-labelledby="ending-heading" class="ending" data-birthday-reveal="" hidden=""><p class="tiny">FROM ALL OF US, WITH LOVE</p><h2 id="ending-heading">生まれてきてくれてありがとう。</h2><p class="ending-wish">この一年も、たくさんの笑顔と歌に包まれますように。<br/>また来年も、みんなでお祝いできますように。</p><div aria-hidden="true" class="ending-divider">── ♡ ──</div><p>2027.01.15 · HARUKA MIKOTO FAN ARCHIVE</p></section>
+<div data-birthday-reveal hidden><p>春歌みことのファン「みこ充」の有志が、誕生日に合わせてオンライン寄せ書きを企画しました。企画してくださった皆さん、参加してくださった皆さん、ありがとうございます！</p>
+<a data-birthday-live hidden class="button" href="https://yosetti.com/mainyosegakis/invite?id=3391633&amp;sc=RMcm8" target="_blank" rel="noopener noreferrer">色紙企画を確認する ↗</a>
+<small data-birthday-live hidden>YoseTTiの招待ページに移動します。受付状況はリンク先でご確認ください。</small>
+<a class="button" data-birthday-ended hidden href="#memories">2026年の思い出へ ↓</a></div>
+</div></div></div></section>
+<section id="memories" data-birthday-reveal hidden aria-labelledby="memory-heading"><div class="container">
+<p class="section-label">03 / MEMORIES</p><h2 id="memory-heading">みこちゃんと過ごした、2026年。</h2>
+<ol class="moments"><li><time datetime="2026-01-31">01.31</time><h3>世界遺産で歌う日</h3><p>一年の始まりは、群馬県の富岡製糸場。世界遺産を舞台に、みこちゃんが歌声を届けました。</p></li>
+<li><time datetime="2026-03-29">03.29</time><h3>かっこいい女のコ、再集結！</h3><p>自身が主催する「かっこいい女のコ歌枠リレー」も第2回。配信から配信へ、歌でバトンをつなぎました。</p></li>
+<li><time datetime="2026-06-01">06.01</time><h3>大好きなサンリオの世界へ</h3><p>バーチャルピューロ公式アンバサダー2期生として活動開始。VRChatで、新しい仲間との出会いが待っていました。</p></li>
+<li><time datetime="2026-10-10">10.10</time><h3>白と黒、ふたりのドレス</h3><p>夢羽ヒメの初ワンマン「Miracle World」で、黒いドレスの3D新衣装を初披露。白いドレスのヒメちゃんと一緒に歌い、踊りました。</p></li>
+<li><time datetime="2026-11-27">11.27</time><h3>仲間とつくった「MemoLink」</h3><p>アンバサダー仲間とつくり上げた自主制作ライブ。出会いから半年、みんなで過ごした時間がひとつのステージになりました。</p></li>
+<li><time datetime="2026-12">12月</time><h3>ふたつの5周年</h3><p>シアーミュージックVの始動と「まって！レイニーレタス」の結成から5年。ギターを手に歩き始めたあの日から、もうこんなに！</p></li>
+</ol>
+<a href="history.html#hx-2026">HISTORYで2026年を振り返る ↗</a></div></section>
+<section aria-labelledby="message-heading" class="section message-section" data-birthday-reveal="" hidden="" id="message"><div class="container"><p class="section-label">04 / BIRTHDAY LETTER</p><div class="message-layout"><div class="message-intro"><span class="small-kicker">A LETTER FOR MIKOTO</span><h2 class="section-title serif mikoto-line-heading" id="message-heading" style="--mikoto-line-em:7.15"><span class="mikoto-title-line"><span class="mikoto-title-chunk">ありがとうを、</span></span><span class="mikoto-title-line"><span class="mikoto-title-chunk">あなたへ。</span></span></h2><p class="section-lead">一年分の感謝と、これからの応援の気持ちを込めて。</p><p class="intro-note">ファンサイト管理人から、みこちゃんへ。</p></div><!-- 04 / LETTER ART 「小さな野望」受領後、ここに figure id="letter-art" を追加 --><div class="letter"><span class="letter-ribbon">SPECIAL LETTER</span><p class="letter-hello">Dear Mikoto,</p><p class="letter-opening">みこちゃん、お誕生日おめでとう！！</p><p class="letter-paragraph">去年は富岡製糸場でのライブから始まり、これまたたくさんのステージに立った一年だったね！<br/>自分でも思っていた以上にたくさんのライブに参加することができて、現地でみこちゃんに声援を送れたことを、とても嬉しく思っています！</p><p class="letter-paragraph">そして去年は、バーチャルピューロアンバサダーへの就任や、VRCという新たな活動の場の開拓など、新しい挑戦も印象的な一年だったね。</p><p class="letter-paragraph">そこで得た経験を自身の活動に取り入れて、ライブイベントでの初めてのお着替えや、VRC内でのイベント開催（MemoLink）など、これまでにない新しい景色をたくさん見せてくれて、本当にワクワクしました！</p><p class="letter-paragraph">今年も、みこちゃん自身が話していたように、たくさんのことに挑戦する一年になりそうだね！<br/>どんな企画やイベントが待っているのか、どんな新しい春歌みことの姿が見られるのか、今から楽しみで仕方ありません！</p><p class="letter-paragraph">去年はみこちゃんから、日々を楽しく、そして力強く生きるための活力をたくさんもらいました。<br/>今年もたくさんの元気をもらいながら、自分自身も精一杯、毎日を楽しんでいきたいと思っています！！</p><p class="letter-paragraph">そして、もらった元気や幸せを少しでも応援という形で返せるように、これからも自分なりに、精一杯春歌みことを応援していきたいと思います！</p><p class="letter-paragraph">みこちゃんにとって、新しい一年が、たくさんの挑戦と喜び、そして幸せにあふれますように！</p><p class="letter-paragraph">生まれてきてくれて、そして出会ってくれて、本当にありがとう。</p><p class="letter-ending">改めて、お誕生日おめでとう！！<br/>これからもよろしくね！！！</p><div aria-hidden="true" class="letter-flower">✿</div></div></div></div></section>
+<section aria-labelledby="ending-heading" class="ending" data-birthday-reveal="" hidden=""><p class="tiny">FROM ALL OF US, WITH LOVE</p><h2 id="ending-heading">春歌みこと爆誕！！<span>大感謝祭！！！</span></h2><p class="ending-wish"><span>今年も最高の年に</span><span>なりますように！！！！</span></p><div aria-hidden="true" class="ending-divider">── ♡ ──</div><p>2027.01.15 · HARUKA MIKOTO FAN ARCHIVE</p></section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>当サイトは個人が制作・運営する非公式ファンサイトです。春歌みこと本人および所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="charm.html">CHARM ↗</a><a href="music.html">ACTIVITIES ↗</a></div></div><div class="footer-copyright">© 2026–2027 HARUKA MIKOTO FAN ARCHIVE / FAN-MADE</div></div></footer>
 <div aria-hidden="true" id="confetti-layer"></div>
 <script id="birthday-phase-controller">
 (()=>{'use strict';
  const START=Date.parse('2027-01-15T00:00:00+09:00');
- const COLLECT=Date.parse('2027-01-01T00:00:00+09:00');
+ 
  const END=Date.parse('2027-02-15T00:00:00+09:00');
  let phase='before', timer=null, serverMs=null, measuredAt=0;
- const isLocal=location.protocol==='file:';
- const currentTime=()=>isLocal?Date.now():serverMs===null?null:serverMs+(performance.now()-measuredAt);
- const phaseFor=t=>t===null||t<COLLECT?'before':t<START?'collecting':t<END?'open':'after';
+
+ const currentTime=()=>serverMs===null?Date.now():serverMs+(performance.now()-measuredAt);
+ const phaseFor=t=>t<START?'before':t<END?'open':'after';
  function render(){
    const next=phaseFor(currentTime());
    const changed=phase!==next;
@@ -241,11 +239,11 @@ body[data-birthday-phase="open"] .community-grid,body[data-birthday-phase="after
    document.querySelectorAll('[data-birthday-pre]').forEach(el=>el.hidden=revealed);
    document.querySelectorAll('[data-birthday-live]').forEach(el=>el.hidden=phase!=='open');
    document.querySelectorAll('[data-birthday-ended]').forEach(el=>el.hidden=phase!=='after');
-   document.querySelectorAll('[data-birthday-form]').forEach(el=>el.hidden=phase==='after');
+
    if(changed)window.dispatchEvent(new Event('birthday-phase-change'));
    clearTimeout(timer);
    const t=currentTime();
-   if(t!==null){const boundary=[COLLECT,START,END].find(x=>x>t);if(boundary)timer=setTimeout(render,Math.max(1,Math.min(2147483647,Math.ceil(boundary-t))));}
+   if(t!==null){const boundary=[START,END].find(x=>x>t);if(boundary)timer=setTimeout(render,Math.max(1,Math.min(2147483647,Math.ceil(boundary-t))));}
  }
  window.birthdayPhase={revealed:()=>phase==='open'||phase==='after',ended:()=>phase==='after',
    update(config){const now=Date.parse(config?.serverNow);if(!Number.isFinite(now))return;serverMs=now;measuredAt=performance.now();render();}};
@@ -302,7 +300,7 @@ async function loadSharedCount() {
       throw new Error(data.error || 'カウントの取得に失敗しました');
     }
     num.textContent = data.count.toLocaleString('ja-JP');
-    enabled = data.enabled === true;
+    enabled = data.enabled === true && !window.birthdayPhase.ended();
     if (!sending) {
       btn.disabled = !enabled;
       statusEl.textContent = enabled
@@ -323,7 +321,7 @@ async function loadSharedCount() {
 
 btn.disabled = true;
 btn.addEventListener('click', async () => {
-  if (!enabled || sending) return;
+  if (!enabled || sending || document.body.dataset.birthdayPhase!=="open") return;
   sending = true;
   btn.disabled = true;
   toast.textContent = 'お祝いを送信しています…';
@@ -361,62 +359,31 @@ btn.addEventListener('click', async () => {
   }
 });
 
+let burst=false;
+function birthdayBurst(){
+ if(!burst && document.body.dataset.birthdayPhase==='open' && !document.hidden){
+   burst=true;confetti();
+ }
+}
+birthdayBurst();
+window.addEventListener('birthday-phase-change',birthdayBurst);
+document.addEventListener('visibilitychange',birthdayBurst);
 loadSharedCount();
 window.addEventListener('birthday-phase-change',()=>{if(window.birthdayPhase.revealed())loadSharedCount();});
-setInterval(() => { if (!document.hidden && !sending) loadSharedCount(); }, 15000);
+setInterval(() => { if (!document.hidden && !sending && !window.birthdayPhase.ended()) loadSharedCount(); }, 15000);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !sending) loadSharedCount();
 });
 })();
 
 </script>
-<script>
-// STEP 6: Public, moderated birthday messages (independent from the cheer button).
-(()=>{'use strict';
-const PUBLIC_API='https://mikoto-birthday-api.h15170009.workers.dev';
-const form=document.getElementById('birthday-message-form');
-const submit=document.getElementById('birthday-submit-button');
-const status=document.getElementById('birthday-submit-status');
-const slot=document.getElementById('birthday-turnstile');
-const total=document.getElementById('birthday-message-total');
-const board=document.getElementById('birthday-board-list');
-const more=document.getElementById('birthday-board-more');
-let postingEnabled=false, widgetId=null,offset=0,widgetLoading=false,widgetInitialized=false,sendingMessage=false,lastNotice=0;
-const errors={MESSAGES_CLOSED:'現在、メッセージの受付は停止しています。',INVALID_MESSAGE:'入力文字数をご確認ください。',TURNSTILE_REQUIRED:'認証が完了していません。',TURNSTILE_FAILED:'認証に失敗しました。もう一度お試しください。',MESSAGE_RATE_LIMITED:'短時間に投稿が集中しています。少し経ってからお試しください。',MESSAGE_SECURITY_NOT_CONFIGURED:'投稿認証を利用できません。時間を置いて再度お試しください。',ORIGIN_OR_CONTENT_TYPE_NOT_ALLOWED:'このページからは投稿できません。'};
-function addMessage(m){const card=document.createElement('article');card.className='board-card';const h=document.createElement('strong');h.textContent=m.nickname;const t=document.createElement('time');if(m.publishedAt){const raw=m.publishedAt;const iso=/[zZ]|[+-]\d{2}:?\d{2}$/.test(raw)?raw:raw.replace(' ','T')+'Z';const dt=new Date(iso);t.textContent=Number.isNaN(dt.getTime())?raw:dt.toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'long',day:'numeric'});}const p=document.createElement('p');p.textContent=m.message;card.append(h,t,p);board.append(card);}
-let boardBusy=false;
-async function loadMessages(reset=true){if(location.protocol==='file:'||!window.birthdayPhase.revealed()||boardBusy)return;boardBusy=true;const requestedOffset=reset?0:offset;
- try{const r=await fetch(PUBLIC_API+'/api/messages?limit=8&offset='+requestedOffset,{cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error||'表示できません');if(!Array.isArray(data.messages))throw Error('messages');
- if(reset){board.replaceChildren();offset=0;}
- board.querySelector('.board-error')?.remove();
- total.textContent=Number(data.total).toLocaleString('ja-JP');for(const m of data.messages)addMessage(m);offset+=data.messages.length;more.hidden=offset>=data.total;if(!offset){const p=document.createElement('p');p.className='board-empty';p.textContent=window.birthdayPhase.ended()?'公開されたメッセージはありません。':'承認されたメッセージがここに届きます。';board.append(p);}}
- catch(e){if(!offset)board.replaceChildren();board.querySelector('.board-error')?.remove();const p=document.createElement('p');p.className='board-empty board-error';p.textContent='メッセージを取得できませんでした。「更新」で再度お試しください。';board.append(p);console.warn('Birthday messages unavailable:',e);}finally{boardBusy=false;}}
-function showAvailability(data){
- if(sendingMessage||Date.now()-lastNotice<10000)return;
- status.textContent=postingEnabled?(window.birthdayPhase.revealed()?'メッセージ受付中。投稿後、管理者による確認を行います。':'事前メッセージ受付中。承認された投稿は1月15日以降に公開されます。'):data.schedule?.phase==='after'?'メッセージ受付は終了しました。':data.schedule?.messagePhase==='before'?'2027年1月1日 0:00（日本時間）からメッセージを受け付けます。':data.schedule?.phase==='before'&&!data.schedule?.messagePhase?'現在、事前受付の準備中です。':'現在、メッセージ受付を一時停止しています。';
-}
-async function refreshPostingAvailability(){
- if(location.protocol==='file:'){status.textContent='このファイルはデザイン確認用です。投稿はGitHub Pages公開後に利用できます。';slot.textContent='ローカルHTMLでは認証を実行できません。';board.textContent='公開メッセージはGitHub Pages公開後に表示されます。';return;}
+<script id="birthday-clock">
+(async()=>{
+ if(location.protocol==='file:')return;
  try{
-   const r=await fetch(PUBLIC_API+'/api/config',{cache:'no-store'}),data=await r.json();if(!r.ok)throw Error('API_ERROR');
-   window.birthdayPhase.update(data);
-   postingEnabled=data.messagesEnabled===true&&!window.birthdayPhase.ended();
-   submit.disabled=!postingEnabled||!widgetInitialized||sendingMessage;
-   showAvailability(data);
-   if(!postingEnabled){if(!widgetLoading)slot.textContent='受付開始後に投稿認証を表示します。';return;}
-   if(!data.turnstileSiteKey){slot.textContent='投稿認証を利用できません。時間を置いて再度お試しください。';return;}
-   if(!widgetLoading){widgetLoading=true;const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.onload=()=>{slot.textContent='';try{widgetId=window.turnstile.render(slot,{sitekey:data.turnstileSiteKey,action:'birthday_message'});widgetInitialized=true;submit.disabled=!postingEnabled||sendingMessage;}catch(e){widgetLoading=false;slot.textContent='認証を表示できませんでした。ページを再読み込みしてください。';submit.disabled=true;console.warn('Turnstile error',e);}};script.onerror=()=>{widgetLoading=false;slot.textContent='認証を読み込めませんでした。再読み込みしてください。';submit.disabled=true;};document.head.append(script);}
- }catch(e){postingEnabled=false;submit.disabled=true;if(!sendingMessage)status.textContent='受付状況を確認できませんでした。自動で再確認します。';if(!widgetLoading)slot.textContent='現在、送信を一時停止しています。';}
-}
-form.addEventListener('submit',async ev=>{ev.preventDefault();if(!postingEnabled||!widgetInitialized||sendingMessage||window.birthdayPhase.ended())return;sendingMessage=true;submit.disabled=true;status.textContent='送信しています…';
- try{const token=window.turnstile.getResponse(widgetId);const r=await fetch(PUBLIC_API+'/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname:document.getElementById('birthday-nickname').value,message:document.getElementById('birthday-message-body').value,turnstileToken:token})});const data=await r.json();if(!r.ok)throw Error(errors[data.error]||'送信に失敗しました。');status.textContent='メッセージを受け付けました！管理者の承認後、1月15日以降に公開されます。';form.reset();}
- catch(e){status.textContent=e.message;}finally{sendingMessage=false;lastNotice=Date.now();if(widgetInitialized)window.turnstile.reset(widgetId);submit.disabled=!postingEnabled||window.birthdayPhase.ended();}});
-document.getElementById('birthday-board-refresh').addEventListener('click',()=>loadMessages(true));
-more.addEventListener('click',()=>loadMessages(false));
-refreshPostingAvailability().then(()=>{if(window.birthdayPhase.revealed()&&offset===0&&!boardBusy)loadMessages(true);});setInterval(()=>{if(!document.hidden&&offset<=8)loadMessages(true);},30000);
-window.addEventListener('birthday-phase-change',()=>{if(window.birthdayPhase.revealed())loadMessages(true);if(window.birthdayPhase.ended())submit.disabled=true;});
-setInterval(()=>{if(!document.hidden)refreshPostingAvailability();},15000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPostingAvailability();});
+  const r=await fetch('https://mikoto-birthday-api.h15170009.workers.dev/api/config',{cache:'no-store'});
+  if(r.ok)window.birthdayPhase.update(await r.json());
+ }catch(_){/* The local clock still controls the display. Server checks all cheers. */}
 })();
 </script>
 <button aria-label="ページの一番上へ戻る" class="site-back-to-top" hidden="" id="site-back-to-top" title="ページの一番上へ戻る" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 14l7-7 7 7"></path><path d="M12 7v12"></path></svg><span aria-hidden="true">TOP</span></button>
