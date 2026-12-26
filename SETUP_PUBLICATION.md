@@ -1,13 +1,13 @@
-# v0.9.77 公開モード切替
+# v0.9.86 公開モード切替
 
-この版は live 設定です。main への反映とデプロイが成功すると、2027年1月1日を待たず通常公開します。誕生日企画の期間設定は別です。
+この版は auto 設定です。2027年1月1日 0:00（日本時間）より前のビルドは準備中、それ以降のビルドは通常公開です。実際の切替はデプロイ完了時です。誕生日企画の期間設定は別です。
 
 ## GitHubへの反映
 1. 更新版ZIPを展開して階層を保ち、可能なら全変更を一度に main にコミットします。ZIPそのものはアップロードしません。
 2. 隠しフォルダ内の .github/workflows/youtube-pages.yml も必ず更新します。個別に変更する場合は config/publication.json を最後に反映します。
 3. Settings → Pages → Source は GitHub Actions。Actions → YouTube update and deploy Pages で最新の main の実行を確認します。実行がなければ Run workflow で main を選択します。
-4. Build publish directory のログで Publication mode: live、続いて Deploy to GitHub Pages の成功を確認します。YouTube取得失敗時は保存済みデータで公開します。公開後のJSON保存失敗は次の更新に影響するためログを確認してください。
-5. HOME、/about.html、/sitemap.xml の内容を確認します。古い表示が続く場合は最新のデプロイ先と独自ドメインの向き先、ブラウザやCDNのキャッシュを確認します。
+4. Build publish directory のログで公開前は Publication mode: preparing、公開後は Publication mode: live を確認し、Deploy to GitHub Pages の成功を確認します。YouTube取得失敗時は保存済みデータで公開します。公開後のJSON保存失敗は次の更新に影響するためログを確認してください。
+5. 公開前は準備中画面、公開後は HOME、/about.html、/sitemap.xml を確認します。古い表示が続く場合は最新のデプロイ先と独自ドメインの向き先、ブラウザやCDNのキャッシュを確認します。
 
 ## 切替操作
 `config/publication.json` の `mode` を変更し、main にコミットする。push による自動デプロイが完了すれば反映される。

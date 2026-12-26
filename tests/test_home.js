@@ -27,3 +27,19 @@ async function run(payload,local=false){
  window.MIKOTO_HOME_INTRO.start(true);assert.equal(starts,2);
  console.log('HOME playlist, fallback, intro and special return passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+// Exercise all JST boundaries, including a tab left open across midnight.
+{
+ const link=node();
+ let now=Date.parse('2026-12-31T23:59:59+09:00'), callback;
+ link.dataset={};
+ vm.runInNewContext(code('birthday-promo-clock'),{
+   document:{getElementById:()=>link,addEventListener(){}},window:{addEventListener(){}},
+   Date:{parse:Date.parse,now:()=>now},clearTimeout(){},setTimeout(fn,ms){callback=()=>{now+=ms;fn()}}
+ });
+ assert.equal(link.hidden,true);
+ callback();assert.equal(link.hidden,false);assert.match(link.querySelector('strong').textContent,/寄せ書き/);
+ callback();assert.equal(now,Date.parse('2027-01-15T00:00:00+09:00'));assert.match(link.querySelector('strong').textContent,/お祝い/);
+ callback();assert.equal(link.hidden,false);
+ callback();assert.equal(now,Date.parse('2027-02-15T00:00:00+09:00'));assert.equal(link.hidden,true);
+}

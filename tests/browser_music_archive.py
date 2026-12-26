@@ -47,6 +47,8 @@ try:
         page.set_content(html,wait_until='domcontentloaded')
         assert page.locator('#music-archive').is_visible()
         page.wait_for_function("!document.querySelector('#ma-search').disabled")
+        assert page.locator('#ma-player').is_visible() == (width > 780)
+        assert page.locator('#ma-search').bounding_box()['y'] < 700
         assert '準備中' in page.locator('#ma-songs').inner_text()
         # optional actual research file only for private local tests; no research data bundled.
         actual=os.environ.get('MIKOTO_TEST_CSV')
@@ -84,6 +86,7 @@ try:
         assert page.locator('.ma-columns span').all_text_contents()==['枠タイトル','配信日','曲名','歌手']
         page.locator('.ma-record').first.click()
         frame=page.locator('#ma-youtube-player');assert 'start=' in frame.get_attribute('src')
+        assert page.locator("#ma-player").is_visible()
         if not actual:assert 'start=90' in frame.get_attribute('src')
         assert 't=' in page.locator('#ma-external').get_attribute('href')
         page.wait_for_function('!!window.mockPlayerEvents');page.evaluate('window.mockPlayerEvents.onError({data:150})')
@@ -100,12 +103,13 @@ try:
             ['https://youtu.be/12345678901','夜歌枠','2025-12-01','00:01:30','アイドル','YOASOBI','あいどる','よあそび']])
         page.locator('#ma-file').set_input_files({'name':'and-or.csv','mimeType':'text/csv','buffer':b.getvalue().encode('utf-8-sig')})
         page.wait_for_function("document.querySelectorAll('.ma-song-button').length===2 && [...document.querySelectorAll('.ma-song-button')].every(e=>['青と夏','アイドル'].includes(e.dataset.song))")
-        assert sorted(page.locator('.ma-song-button').all_text_contents())==sorted(['青と夏（2曲）','アイドル（1曲）'])
+        assert sorted(page.locator('.ma-song-button').all_text_contents())==sorted(['青と夏（2回）','アイドル（1回）'])
         page.locator('#ma-search').fill('あおとなつ　20251201  朝活')
-        assert page.locator('.ma-song-button').all_text_contents()==['青と夏（1曲）']
+        assert page.locator('.ma-song-button').all_text_contents()==['青と夏（1回）']
         page.locator('.ma-song-button').click();assert page.locator('.ma-record').count()==1
         page.locator('#ma-search').fill('朝活 20251202');assert page.locator('.ma-song-button').count()==0 # not across separate performances
         page.locator('#ma-search').fill('あおとなつ よあそび');assert page.locator('.ma-song-button').count()==0
+        page.locator('#ma-filters summary').click()
         page.locator('#ma-mode label').filter(has_text='OR').click();assert page.locator('.ma-song-button').count()==2
         page.locator('#ma-search').fill('朝活 よあそび');assert page.locator('.ma-song-button').count()==2
         page.locator('.ma-song-button').filter(has_text='青と夏').click();assert page.locator('.ma-record').count()==1
@@ -126,23 +130,23 @@ try:
         assert '2曲 / 3件' in page.locator('#ma-count').inner_text()
         assert page.locator('#ma-mode input[value=and]').is_checked()
         page.locator('#ma-sort').select_option('count-desc')
-        assert page.locator('.ma-song-button').all_text_contents()==['青と夏（2曲）','アイドル（1曲）']
+        assert page.locator('.ma-song-button').all_text_contents()==['青と夏（2回）','アイドル（1回）']
         page.locator('#ma-sort').select_option('count-asc')
-        assert page.locator('.ma-song-button').all_text_contents()==['アイドル（1曲）','青と夏（2曲）']
+        assert page.locator('.ma-song-button').all_text_contents()==['アイドル（1回）','青と夏（2回）']
         page.locator('#ma-sort').select_option('latest')
-        assert page.locator('.ma-song-button').all_text_contents()==['青と夏（2曲）','アイドル（1曲）']
+        assert page.locator('.ma-song-button').all_text_contents()==['青と夏（2回）','アイドル（1回）']
         page.locator('#ma-sort').select_option('oldest')
-        assert page.locator('.ma-song-button').all_text_contents()==['アイドル（1曲）','青と夏（2曲）']
-        page.locator('#ma-filters summary').click()
+        assert page.locator('.ma-song-button').all_text_contents()==['アイドル（1回）','青と夏（2回）']
+        if not page.locator('#ma-from').is_visible(): page.locator('#ma-filters summary').click()
         page.locator('#ma-from').fill('2025-12-02')
-        assert page.locator('.ma-song-button').all_text_contents()==['青と夏（1曲）']
+        assert page.locator('.ma-song-button').all_text_contents()==['青と夏（1回）']
         assert '1曲 / 1件' in page.locator('#ma-count').inner_text()
         page.locator('#ma-to').fill('2025-12-01')
         assert '開始日は終了日以前' in page.locator('#ma-songs').inner_text()
         page.locator('#ma-from').fill('2025-12-01')
         assert '2曲 / 2件' in page.locator('#ma-count').inner_text()
         page.locator('#ma-search').fill('2025-12-01 -朝活')
-        assert page.locator('.ma-song-button').all_text_contents()==['アイドル（1曲）']
+        assert page.locator('.ma-song-button').all_text_contents()==['アイドル（1回）']
         page.locator('#ma-clear').click()
         assert page.locator('#ma-from').input_value()=='' and page.locator('#ma-to').input_value()==''
         assert page.locator('#ma-sort').input_value()=='name' and '2曲 / 3件' in page.locator('#ma-count').inner_text()

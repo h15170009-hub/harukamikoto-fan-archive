@@ -9,20 +9,26 @@ from test_youtube_sync import fixture_request, WEEKLY,COVERS
 root=Path(__file__).resolve().parents[1]
 config={'weekly':{'playlistId':WEEKLY,'limit':3},'covers':{'playlistId':COVERS,'limit':3}}
 data=sync.build_data(config,'mock-only-key',fixture_request,'2026-12-07T00:00:00Z')
-# This browser test injects a fake fetch implementation into a test-only HTML copy.
-prefix='<script>window.fetch=(url)=>Promise.resolve({ok:true,json:()=>Promise.resolve(window.__testData[String(url).includes("cover_top3")?"cover_top3.json":"weekly_picks.json"])}); window.__testData='+json.dumps(data,ensure_ascii=False)+';</script>'
+import os, mimetypes
+from urllib.parse import urlsplit
+def route_request(route):
+    u=urlsplit(route.request.url)
+    if u.hostname=='preview.test':
+        if u.path in ('/data/weekly_picks.json','/data/cover_top3.json'):
+            return route.fulfill(json=data[u.path.split('/')[-1]])
+        f=root/u.path.lstrip('/')
+        if f.is_file() and f.resolve().is_relative_to(root):
+            return route.fulfill(path=f,content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream')
+    route.abort()
 with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
     for width in (1280,390):
         page=browser.new_page(viewport={'width':width,'height':820})
+        page.route('**/*',route_request)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         for name in ('index.html','music.html'):
-            html=(root/name).read_text(encoding='utf-8')
-            html=html.replace('<script>',prefix+'<script>',1)
-            html=html.replace("location.protocol === 'http:' || location.protocol === 'https:'","true")
-            html=html.replace("location.protocol==='https:'||location.protocol==='http:'","true")
-            page.set_content(html,wait_until='domcontentloaded')
+            page.goto('https://preview.test/'+name,wait_until='domcontentloaded')
             if name=='index.html':
                 page.wait_for_function('document.querySelectorAll("#home-weekly-videos .is-ready").length===3')
                 titles=page.locator('#home-weekly-videos h4').all_text_contents()

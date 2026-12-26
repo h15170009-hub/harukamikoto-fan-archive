@@ -1116,7 +1116,13 @@ img { max-width:100%; display:block; }
 </script>
 
 <style id="music-archive-link-style">.music-archive-link-wrap{margin-top:18px}.music-archive-link{display:flex;align-items:center;gap:16px;padding:16px 21px;border:1px solid #e8c3cf;border-radius:9px;background:linear-gradient(110deg,#fff0f4,#f8e7ee);color:#9f264a;transition:background .2s,transform .2s}.music-archive-link:hover{background:#f8dce6;transform:translateY(-2px)}.music-archive-link strong{display:block;font:900 17px Arial,sans-serif;letter-spacing:.06em}.music-archive-link small{display:block;margin-top:5px;font-size:12px;color:#745461}.music-archive-link-icon{font-size:29px;line-height:1}.music-archive-link-arrow{margin-left:auto;font-size:22px}.music-archive-link:focus-visible{outline:3px solid #b72f50;outline-offset:3px}</style>
-<script>if(location.hash==="#music-archive")location.replace("music-archive.html");</script>
+<script>
+function openLegacyArchive() {
+  if(location.hash==="#music-archive") location.replace("music-archive.html");
+}
+window.addEventListener("hashchange",openLegacyArchive);
+openLegacyArchive();
+</script>
 <style id="archive-nav-style">@media(min-width:721px) and (max-width:1150px){.site-nav:not(.is-open){gap:8px}.site-nav:not(.is-open)>a{letter-spacing:.045em;font-size:10px}.header-inner{gap:12px}}</style>
 <style id="activities-v0945-style">
 .activities-music-panel[hidden],.entertainment-empty[hidden]{display:none!important}
@@ -1199,7 +1205,17 @@ img { max-width:100%; display:block; }
  #entertainment-grid .ent-wide .music-video-info{padding:clamp(18px,3vw,38px)}
 }
 @media(max-width:760px){#entertainment-grid{grid-template-columns:minmax(0,1fr)}.ent-heading strong{width:100%}}
-</style><style>#music-original-grid:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:650px){#music-original-grid:not(:empty){grid-template-columns:1fr}}</style></head>
+</style><style>#music-original-grid:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:650px){#music-original-grid:not(:empty){grid-template-columns:1fr}}</style><style>
+#music-tabs a[role="tab"]{padding:11px 5px}
+#music-tabs small{display:block;font:700 12px/1.5 system-ui,sans-serif;color:#745661;margin-top:2px}
+#music-tabs a[aria-selected="true"] small{color:white}
+@media(max-width:700px){
+ #music-tabs a[role="tab"]{flex-direction:column;gap:2px;padding:8px 1px}
+ #music-tabs strong{font-size:clamp(9px,2.7vw,12px);letter-spacing:0}
+ #music-tabs small{font-size:clamp(10px,2.9vw,12px)}
+}
+</style>
+</head>
 <body class="subpage music-page"><a class="skip-link" href="#main">本文へスキップ</a><header class="site-header" id="top"><div class="header-inner container"><a aria-label="トップへ" class="brand" href="index.html"><span class="brand-mark">M<span>!</span></span><span class="brand-words"><span class="brand-primary">HARUKA MIKOTO</span><strong>FAN ARCHIVE</strong><small>UNOFFICIAL FAN SITE</small></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="メインナビゲーション" class="site-nav" id="site-nav"><a href="about.html">ABOUT</a><a href="charm.html">CHARM</a><a href="music.html" aria-current="page">ACTIVITIES</a><a href="music-archive.html">MUSIC ARCHIVE</a><a href="history.html">HISTORY</a><a href="guide.html">FAN GUIDE</a><a class="nav-birthday" href="birthday.html">BIRTHDAY</a></nav></div></header><main id="main">
 <section class="music-hero"><div class="container music-hero-grid"><div class="music-hero-copy">
 <p class="music-breadcrumb"><a href="index.html">HOME</a> / ACTIVITIES</p>
@@ -1208,7 +1224,7 @@ img { max-width:100%; display:block; }
 <p>まずはオリジナル曲と歌ってみたから。<br/>ファンが選んだとっておきの歌枠や、思わず笑ってしまう企画動画もどうぞ！</p>
 
 </div><div aria-hidden="true" class="music-hero-art"><div class="music-vinyl"><div class="music-vinyl-center"><span class="vinyl-label-overline">HARUKA</span><strong>MIKOTO</strong><span class="vinyl-label-sub">ACTIVITIES</span><i class="vinyl-spindle"></i></div></div><span class="music-hero-note note-a">♫</span><span class="music-hero-note note-b">♪</span><span class="music-hero-ghost">ENJOY.</span></div></div></section>
-<div aria-label="活動コンテンツ" class="music-shortcuts container" id="music-tabs"><a href="#music-videos">01 <strong>MUSIC VIDEOS</strong></a><a href="#fan-select">02 <strong>FAN SELECT</strong></a><a href="#entertainment">03 <strong>ENTERTAINMENT</strong></a></div>
+<div aria-label="活動コンテンツ" class="music-shortcuts container" id="music-tabs"><a href="#music-videos">01 <span><strong>MUSIC VIDEOS</strong><small>楽曲・歌ってみた</small></span></a><a href="#fan-select">02 <span><strong>FAN SELECT</strong><small>ファン厳選</small></span></a><a href="#entertainment">03 <span><strong>ENTERTAINMENT</strong><small>企画・バラエティ</small></span></a></div>
 <div class="container music-archive-link-wrap"><a class="music-archive-link" href="music-archive.html"><span aria-hidden="true" class="music-archive-link-icon">⌕</span><span><strong>MUSIC ARCHIVE</strong><small>過去の歌枠から、聴きたい曲を探す。</small></span><span aria-hidden="true" class="music-archive-link-arrow">→</span></a></div>
 <section class="activities-music-panel" id="music-videos" aria-labelledby="music-videos-heading"><div class="container activity-section-intro"><p class="music-section-kicker">01 / MUSIC VIDEOS</p><h2 id="music-videos-heading">歌声を、<span>届ける。</span></h2><p>オリジナル曲と歌ってみた。春歌みことの多彩な歌声を、公式の動画と再生リストから楽しもう。</p></div>
 <section class="music-section music-original" id="originals"><div class="container">
@@ -1265,7 +1281,7 @@ img { max-width:100%; display:block; }
   <div class="music-section-heading"><div><p class="music-section-kicker">03 / ENTERTAINMENT</p><h2>歌っていない時も、<span>全力です。</span></h2><p>歌って、笑って、時には無茶をして。好きなことにも、苦手なことにも全力で挑戦する。そんな春歌みことの、もうひとつの魅力をご紹介。</p></div><a class="music-section-link" href="https://www.youtube.com/@mikoto_songs" target="_blank" rel="noopener noreferrer">公式YouTubeを見る ↗</a></div>
   <div class="music-grid" id="entertainment-grid" aria-live="polite"></div>
   <div class="entertainment-empty" id="entertainment-empty"><h3>おすすめ動画は準備中です。</h3><p id="entertainment-message">今後、ファン目線で選んだ企画や動画を紹介していきます。</p><a class="music-inline-link" href="https://www.youtube.com/@mikoto_songs/videos" target="_blank" rel="noopener noreferrer">公式の動画一覧を見る ↗</a></div>
-</div></section><section class="music-finale"><div class="container music-finale-inner"><div><span>KEEP EXPLORING</span><h2 class="mikoto-line-heading" style="--mikoto-line-em:9.15"><span class="mikoto-title-line"><span class="mikoto-title-chunk">あなたの</span><span class="mikoto-title-chunk">お気に入りは、</span></span><span class="mikoto-title-line"><span class="mikoto-title-chunk">見つかりましたか？</span></span></h2><p>歌や動画の向こうには、まだまだたくさんの魅力が待っています。<br/>もっと春歌みことを知ってみませんか？</p></div><a class="music-btn music-btn-primary" href="charm.html">春歌みことの魅力を知る <span>↗</span></a></div></section></main><footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>当サイトは個人が制作・運営する非公式ファンサイトです。春歌みこと本人および所属事務所とは関係ありません。</small></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="charm.html">CHARM ↗</a></div></div></footer><script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
+</div></section><section class="music-finale"><div class="container music-finale-inner"><div><span>KEEP EXPLORING</span><h2 class="mikoto-line-heading" style="--mikoto-line-em:9.15"><span class="mikoto-title-line"><span class="mikoto-title-chunk">あなたの</span><span class="mikoto-title-chunk">お気に入りは、</span></span><span class="mikoto-title-line"><span class="mikoto-title-chunk">見つかりましたか？</span></span></h2><p>歌や動画の向こうには、まだまだたくさんの魅力が待っています。<br/>もっと春歌みことを知ってみませんか？</p></div><a class="music-btn music-btn-primary" href="charm.html">春歌みことの魅力を知る <span>↗</span></a></div></section></main><footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="index.html">HARUKA MIKOTO <span>FAN ARCHIVE</span></a><p>あなたの日常を、もっと「みこ充」に。</p><small>当サイトは個人が制作・運営する非公式ファンサイトです。春歌みこと本人および所属事務所とは関係ありません。</small><div><a href="https://x.com/shimaken_mikoju?s=11" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:inherit;font-size:13px;line-height:1.65;text-decoration:underline;text-underline-offset:3px;padding:5px 0"><span style="display:inline-block">掲載内容の訂正・お問い合わせ</span> <span style="display:inline-block">管理人X @shimaken_mikoju ↗</span></a></div></div><div class="footer-links"><a href="index.html">HOME ↗</a><a href="about.html">ABOUT ↗</a><a href="charm.html">CHARM ↗</a></div></div></footer><script>// ABOUT・CHARM共通の小さなUIスクリプト。内容は各HTMLに直接記載。
 (() => {
   'use strict';
   const menuToggle = document.querySelector('#menu-toggle');

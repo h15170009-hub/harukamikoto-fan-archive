@@ -40,7 +40,8 @@ with sync_playwright() as p:
         assert page.locator('#music-videos').is_visible()
         assert page.locator('#originals').is_visible() and page.locator('#covers').is_visible()
         assert page.locator('#music-cover-grid article').count()==3
-        assert page.locator('#music-tabs a').all_text_contents()==['01 MUSIC VIDEOS','02 FAN SELECT','03 ENTERTAINMENT']
+        assert page.locator('#music-tabs strong').all_text_contents()==['MUSIC VIDEOS','FAN SELECT','ENTERTAINMENT']
+        assert page.locator('#music-tabs small').all_text_contents()==['楽曲・歌ってみた', 'ファン厳選', '企画・バラエティ']
         if os.environ.get('PREVIEW_DIR'):
             page.screenshot(path=str(Path(os.environ['PREVIEW_DIR'])/f'activities_{width}.png'),full_page=True)
         page.locator('#music-tab-fan-select').click()
@@ -66,9 +67,9 @@ with sync_playwright() as p:
         page.goto(ORIGIN+'index.html?page=music.html%23bad',wait_until='domcontentloaded')
         page.goto(ORIGIN+'index.html?page=music.html#fan-select',wait_until='domcontentloaded')
         frame=page.frame_locator('#mikoto-site-frame')
-        assert frame.locator('#fan-select').is_visible()
+        frame.locator('#fan-select').wait_for(state='visible')
         page.goto(ORIGIN+'index.html?page=music.html#music-archive',wait_until='domcontentloaded')
-        assert frame.locator('#music-archive').is_visible()
+        frame.locator('#music-archive').wait_for(state='visible')
         fixture=True
         page.goto(ORIGIN+'music.html?test=1#entertainment',wait_until='domcontentloaded')
         assert page.locator('#entertainment-grid article').count()==1

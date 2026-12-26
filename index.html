@@ -169,7 +169,7 @@ html.mikoto-subpage-active,html.mikoto-subpage-active body{overflow:hidden!impor
   .weekly-video-card a{grid-template-columns:40% 1fr;min-height:110px;}
   .weekly-video-thumb{min-height:108px;}
   .weekly-video-meta h4{font-size:12px;}
-  .home-foot{display:block;padding:2px 174px 2px 0;font-size:9px;line-height:1.8;}
+  .home-foot{display:block;padding:2px 0 76px 0;font-size:9px;line-height:1.8;}
   .home-foot p{margin:0 0 3px;}
   .mikoto-bgm-dock{right:9px;bottom:9px;}
   .mikoto-bgm-launch{padding:9px 13px;}
@@ -635,6 +635,22 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
 }
 </style>
 <link rel="stylesheet" href="assets/typography.css">
+<style>
+.home-copy{position:relative}
+#birthday-promo[hidden]{display:none}
+#birthday-promo{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ffb7c3;border-radius:10px;background:linear-gradient(110deg,#fff1db,#ffd5dd);color:#751c3a;padding:9px 14px;margin:0 0 14px;text-decoration:none;box-shadow:0 5px 20px #30001733;line-height:1.45}
+#birthday-promo[data-phase="open"]{background:linear-gradient(110deg,#ffe6ae,#ffb5cf)}
+#birthday-promo svg{flex:none;width:30px;height:30px;color:#bd214b}
+#birthday-promo small{display:block;font:900 10px/1.5 Arial,sans-serif;letter-spacing:.11em;color:#ad1840}
+#birthday-promo strong{display:block;font-size:14px;font-weight:900}
+#birthday-promo b{font-size:20px}
+#birthday-promo:hover{filter:brightness(1.06)}
+#birthday-promo:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(min-width:1080px){
+ #birthday-promo{position:absolute;right:0;top:34px;margin:0;z-index:2;gap:9px}
+}
+@media(max-width:370px){#birthday-promo{gap:7px;padding:8px}#birthday-promo strong{font-size:13px}}
+</style>
 </head>
 <body id="from-kotomi">
 <div class="mikoto-entry-veil" aria-hidden="true"><div class="mikoto-live-rig"><i class="mikoto-live-beam" style="--x:9%;--aim:-12%;--beam:#ff3b2675;--delay:.08s"></i><i class="mikoto-live-beam" style="--x:26%;--aim:7%;--beam:#ff70468d;--delay:.19s"></i><i class="mikoto-live-beam" style="--x:49%;--aim:24%;--beam:#ff3457ad;--delay:.12s"></i><i class="mikoto-live-beam" style="--x:74%;--aim:93%;--beam:#ff6d2599;--delay:.22s"></i><i class="mikoto-live-beam" style="--x:91%;--aim:112%;--beam:#ff383e84;--delay:.05s"></i></div><div class="mikoto-live-ring"></div><div class="mikoto-live-sparks"><i style="--x:9%;--y:74%;--size:3px;--drift:10px;--delay:0.3s"></i><i style="--x:16%;--y:45%;--size:2px;--drift:-8px;--delay:0.2s"></i><i style="--x:21%;--y:82%;--size:4px;--drift:12px;--delay:0.4s"></i><i style="--x:29%;--y:65%;--size:3px;--drift:-16px;--delay:0.23s"></i><i style="--x:33%;--y:31%;--size:2px;--drift:6px;--delay:0.16s"></i><i style="--x:42%;--y:83%;--size:3px;--drift:10px;--delay:0.36s"></i><i style="--x:47%;--y:20%;--size:2px;--drift:-3px;--delay:0.21s"></i><i style="--x:54%;--y:88%;--size:4px;--drift:-8px;--delay:0.46s"></i><i style="--x:62%;--y:71%;--size:3px;--drift:17px;--delay:0.31s"></i><i style="--x:68%;--y:35%;--size:2px;--drift:-9px;--delay:0.21s"></i><i style="--x:75%;--y:84%;--size:3px;--drift:10px;--delay:0.39s"></i><i style="--x:81%;--y:54%;--size:4px;--drift:-10px;--delay:0.18s"></i><i style="--x:87%;--y:74%;--size:2px;--drift:7px;--delay:0.32s"></i><i style="--x:93%;--y:36%;--size:3px;--drift:-6px;--delay:0.27s"></i><i style="--x:5%;--y:90%;--size:4px;--drift:14px;--delay:0.45s"></i><i style="--x:96%;--y:88%;--size:3px;--drift:-11px;--delay:0.43s"></i></div><div class="mikoto-live-logo"><span class="mikoto-live-mark">M!</span><span class="mikoto-live-name">HARUKA <b>MIKOTO</b></span><span class="mikoto-live-subtitle">FAN ARCHIVE</span></div><div class="mikoto-live-sweep"></div><span class="mikoto-live-skip">クリック・タップでスキップ</span></div>
@@ -657,6 +673,32 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
 <h1 class="home-title mikoto-line-heading" id="hero-title"><span class="title-line-one"><span class="mikoto-home-fit"><b>魂を、</b>震わせろ。</span></span><span class="title-line-two"><span class="mikoto-home-fit">心ごと、<em>歌え！</em></span></span></h1>
 <p class="home-description">多彩な歌声と豊かな表現力、そしてはじける笑顔。<br>トップオブリア充を目指して、今日も全力邁進中！<br><strong>そんな春歌みことの魅力を、あなたに。</strong></p>
 
+<a id="birthday-promo" hidden href="birthday.html">
+<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11h26v6H3zM5 17v11h22V17M16 11v17M16 11C2 11 6 -5 16 11C26 -5 30 11 16 11Z"/></svg>
+<span><small></small><strong></strong></span><b aria-hidden="true">→</b>
+</a>
+<script id="birthday-promo-clock">
+(()=>{
+ const link=document.getElementById('birthday-promo');
+ const dates=['2027-01-01','2027-01-15','2027-02-15'].map(day=>Date.parse(day+'T00:00:00+09:00'));
+ let timer;
+ function refresh(){
+   clearTimeout(timer);
+   const now=Date.now(), open=now>=dates[1];
+   link.hidden=now<dates[0]||now>=dates[2];
+   if(!link.hidden){
+     link.dataset.phase=open?'open':'before';
+     link.querySelector('small').textContent=open?'HAPPY BIRTHDAY 2027':'01.15  /  BIRTHDAY 2027';
+     link.querySelector('strong').textContent=open?'春歌みことをお祝いしよう！':'誕生日の寄せ書きに参加する';
+   }
+   const next=dates.find(t=>t>now);
+   if(next)timer=setTimeout(refresh,Math.min(next-now,2147483647));
+ }
+ refresh();
+ window.addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+})();
+</script>
 <section class="first-visit" aria-labelledby="first-visit-heading">
 <div class="first-visit-heading"><span>FIRST TIME HERE?</span><h2 id="first-visit-heading">春歌みことを初めて知るあなたへ。</h2></div>
 <div class="first-visit-actions">
@@ -705,7 +747,7 @@ html.mikoto-home-entering .home-archive-cta,html.mikoto-home-entering .home-quic
 </div>
 <p class="weekly-data-note" id="home-weekly-status" aria-live="polite">公式再生リストの動画を読み込み中…</p>
 </section>
-<div class="home-foot"><p><strong>HARUKA MIKOTO FAN ARCHIVE</strong> ／ 春歌みこと非公式ファンサイト</p></div>
+<div class="home-foot"><p><strong>HARUKA MIKOTO FAN ARCHIVE</strong> ／ 春歌みこと非公式ファンサイト</p><a href="https://x.com/shimaken_mikoju?s=11" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:inherit;font-size:11px;line-height:1.65;text-decoration:underline;text-underline-offset:3px;padding:5px 0"><span style="display:inline-block">掲載内容の訂正・お問い合わせ</span> <span style="display:inline-block">管理人X @shimaken_mikoju ↗</span></a></div>
 </div></section>
 </main>
 <iframe class="mikoto-site-frame" id="mikoto-site-frame" title="HARUKA MIKOTO FAN ARCHIVE ページ表示" hidden></iframe>
